@@ -17,7 +17,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { BOT_I18N } from "./i18n.ts";
 
 // номер сборки: бот называет его по /version и пишет в лог — сразу видно, развернулась ли новая версия
-const BOT_VERSION = "2026-12-12 · update37";
+const BOT_VERSION = "2026-12-12 · update40b";
 const BOT_TOKEN = Deno.env.get("TELEGRAM_BOT_TOKEN")!;
 const WEBHOOK_SECRET = Deno.env.get("BOT_WEBHOOK_SECRET") ?? "";
 const CRON_SECRET = Deno.env.get("CRON_SECRET") ?? "";
@@ -754,7 +754,7 @@ async function periodReports(p: any, d: string) {
 }
 
 // ---------------- питание: норма (как в приложении) и отчёты ----------------
-const KCAL_GOALS: Record<string, [string, number]> = { lose: ["снижение веса", 0.85], keep: ["поддержание веса", 1], gain: ["набор мышечной массы", 1.1] };
+const KCAL_GOALS: Record<string, [string, number]> = { lose: ["снижение веса", 0.85], cut: ["сушка", 0.8], keep: ["поддержание веса", 1], gain: ["набор мышечной массы", 1.1] };
 function ageFrom(b?: string) {
   if (!b) return 0; const d = new Date(b + "T12:00:00Z"), n = new Date();
   let a = n.getUTCFullYear() - d.getUTCFullYear();
@@ -767,22 +767,24 @@ async function foodNormOf(uid: string) {
   const w = +d.weight_kg || 0, h = +d.height_cm || 0, age = ageFrom(d.birth_date), act = +d.activity || 1.375;
   const goal = d.kcal_goal || (/похуд/i.test(d.goal || "") ? "lose" : /масс/i.test(d.goal || "") ? "gain" : "keep");
   const bmr = w && h && age && d.gender ? 10 * w + 6.25 * h - 5 * age + (d.gender === "male" ? 5 : -161) : 0;
-  const kcal = +d.kcal_target || (bmr ? Math.round(bmr * act * KCAL_GOALS[goal][1] / 10) * 10 : 0);
+  const kcal = +d.kcal_target || (bmr ? Math.round(bmr * act * (KCAL_GOALS[goal] ?? KCAL_GOALS.keep)[1] / 10) * 10 : 0);
   if (!kcal) return { kcal: 0, goal, p: 0 };
-  const pk = +d.protein_per_kg || (goal === "keep" ? 1.6 : 2), fk = +d.fat_per_kg || 0.9;   // своё БЖУ на кг веса, если задано
+  const pk = +d.protein_per_kg || (goal === "keep" ? 1.6 : goal === "cut" ? 2.2 : 2), fk = +d.fat_per_kg || (goal === "cut" ? 0.8 : 0.9);   // своё БЖУ на кг веса, если задано
   return { kcal, goal, p: Math.round(w ? w * pk : kcal * 0.25 / 4), f: Math.round(w ? w * fk : kcal * 0.3 / 9) };
 }
 // вода (N1): записи «Вода» / «Минеральная вода» в мл без калорий; норма — своя или 33 мл/кг (+0,5 л в день тренировки)
 const isWater = (r: any) => r.unit === "ml" && !(Number(r.kcal) > 0) && /^(вода|минеральная вода)/i.test(String(r.name ?? "").trim());
 async function waterOf(uid: string, d: string) {
-  const [{ data: rows }, { data: det }, { count: w }, { data: bw }] = await Promise.all([
+  const [{ data: rows }, { data: det }, { data: ws }, { data: bw }] = await Promise.all([
     admin.from("food_log").select("name,unit,grams,kcal").eq("user_id", uid).eq("date", d),
     admin.from("profile_details").select("weight_kg,water_goal_ml,water_remind").eq("user_id", uid).maybeSingle(),
-    admin.from("workouts").select("id", { count: "exact", head: true }).eq("participant_id", uid).eq("date", d),
+    admin.from("workouts").select("duration").eq("participant_id", uid).eq("date", d),
     admin.from("body_weights").select("weight_kg").eq("user_id", uid).lte("date", d).order("date", { ascending: false }).limit(1),
   ]);
   const weight = Number(bw?.[0]?.weight_kg) || Number(det?.weight_kg) || 0;
-  const norm = Number(det?.water_goal_ml) || ((weight ? Math.round(weight * 33 / 250) * 250 : 2000) + ((w ?? 0) > 0 ? 500 : 0));
+  // +0,5 л за каждый час тренировки (минимум 0,5 л в день тренировки) — как в приложении
+  const mins = (ws ?? []).reduce((a: number, r: any) => a + (Number(r.duration) || 0), 0), extra = (ws ?? []).length ? Math.max(500, Math.round(mins / 60 * 2) * 250) : 0;
+  const norm = Number(det?.water_goal_ml) || ((weight ? Math.round(weight * 33 / 250) * 250 : 2000) + extra);
   const drunk = (rows ?? []).filter(isWater).reduce((a: number, r: any) => a + (Number(r.grams) || 0), 0);
   return { norm, drunk, remind: det?.water_remind !== false };
 }
@@ -877,6 +879,81 @@ async function foodPeriodReports(p: any, d: string) {
 }
 
 // ---------------- расписание ----------------
+// ---------------- update40: напоминания о еде (обычный режим / интервальное голодание / Рамадан) ----------------
+// время восхода/захода Солнца (NOAA, точность ±2 мин): высота h° → минуты UTC; фаджр −18°, магриб −0,833°
+function sunUtc(date: string, lat: number, lon: number, h: number) {
+  const d = new Date(date + "T12:00:00Z"), N = Math.floor((d.getTime() - Date.UTC(d.getUTCFullYear(), 0, 0)) / 864e5), g = 2 * Math.PI / 365 * (N - 1);
+  const eqt = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  const decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  const la = lat * Math.PI / 180, c = (Math.sin(h * Math.PI / 180) - Math.sin(la) * Math.sin(decl)) / (Math.cos(la) * Math.cos(decl));
+  if (c > 1 || c < -1) return null;
+  const ha = Math.acos(c) * 180 / Math.PI, noon = 720 - 4 * lon - eqt;
+  return { rise: noon - 4 * ha, set: noon + 4 * ha };
+}
+const hm = (t: string) => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(t ?? "")); return m ? Math.min(1439, +m[1] * 60 + +m[2]) : -1; };
+const MEAL_SLOTS: Record<number, string[]> = { 2: ["10:00", "18:00"], 3: ["09:00", "13:30", "19:00"], 4: ["08:00", "12:00", "16:00", "20:00"], 5: ["08:00", "11:00", "14:00", "17:00", "20:00"], 6: ["08:00", "10:30", "13:00", "15:30", "18:00", "20:30"] };
+// напоминания на сегодня: [минуты UTC, текст]
+function mealSlots(plan: any, date: string): [number, string][] {
+  const tz = Number.isFinite(+plan.tz) ? Math.max(-720, Math.min(840, +plan.tz)) : 300, out: [number, string][] = [];
+  if (plan.mode === "ramadan") {
+    const lat = +plan.lat, lon = +plan.lon;
+    if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 66) return out;
+    const fajr = sunUtc(date, lat, lon, -18), mag = sunUtc(date, lat, lon, -0.833);
+    if (fajr) out.push([fajr.rise - 40, "🌙 Сухур: до начала поста около 40 минут ({t}). Время поесть и выпить воды — белок и медленные углеводы дольше держат сытость."]);
+    if (mag) out.push([mag.set, "🌇 Ифтар ({t}) — время разговеться. Начните с воды и лёгкой еды, не налегайте сразу на жирное и сладкое."]);
+  } else if (plan.mode === "if") {
+    const a = hm(plan.from), b = hm(plan.to);
+    if (a < 0 || b < 0) return out;
+    out.push([a - tz, "🍽 Окно питания открылось ({t}). Начните с белка и овощей."]);
+    out.push([b - 30 - tz, "⏳ Через 30 минут окно питания закроется. Если ещё не поели — сейчас самое время."]);
+  } else {
+    const n = Math.max(2, Math.min(6, Math.round(+plan.n) || 3));
+    for (const t of MEAL_SLOTS[n]) out.push([hm(t) - tz, "🍽 Время поесть ({t}). Не забудьте записать еду в дневник — так норма считается точнее."]);
+  }
+  return out.map(([m, t]) => [((Math.round(m) % 1440) + 1440) % 1440, t] as [number, string]);
+}
+async function mealReminders() {
+  const { data: rows } = await admin.from("profile_details").select("user_id,meal_plan").not("meal_plan", "is", null);
+  const on = (rows ?? []).filter((r: any) => r.meal_plan && r.meal_plan.on === true);
+  if (!on.length) return 0;
+  const now = new Date(), nowMin = now.getUTCHours() * 60 + now.getUTCMinutes(), bucket = Math.floor(nowMin / 15);
+  let sent = 0;
+  for (const r of on) {
+    const plan = r.meal_plan, tz = Number.isFinite(+plan.tz) ? +plan.tz : 300;
+    const localDate = new Date(now.getTime() + tz * 60000).toISOString().slice(0, 10);
+    const due = mealSlots(plan, localDate).filter(([m]) => Math.floor(m / 15) === bucket);
+    if (!due.length) continue;
+    const { data: p } = await admin.from("profiles").select("id,telegram_id,lang").eq("id", r.user_id).maybeSingle();
+    if (!p?.telegram_id) continue;
+    // обычный режим: недавно (2 ч) уже записали еду — не дёргаем
+    if (plan.mode !== "ramadan" && plan.skipIfLogged !== false) {
+      const { data: last } = await admin.from("food_log").select("created_at,name,unit,kcal").eq("user_id", p.id).gte("created_at", new Date(now.getTime() - 2 * 3600000).toISOString()).limit(20);
+      if ((last ?? []).some((x: any) => !isWater(x))) continue;
+    }
+    const lang = langOf(p);
+    for (const [m, t] of due) {
+      const lm = ((m + tz) % 1440 + 1440) % 1440, tt = String(Math.floor(lm / 60)).padStart(2, "0") + ":" + String(lm % 60).padStart(2, "0");
+      await send(p.telegram_id, L(lang, t, { t: tt }), appKb("🍽 Открыть калории", lang)); sent++; await sleep(40);
+    }
+  }
+  return sent;
+}
+// гонка шагов за неделю: я + принятые друзья (кто не скрыл шаги)
+async function stepsLeague(uid: string, from: string) {
+  const { data: fr } = await admin.from("friendships").select("requester_id,addressee_id").eq("status", "accepted").or(`requester_id.eq.${uid},addressee_id.eq.${uid}`);
+  const ids = [uid, ...new Set((fr ?? []).map((f: any) => f.requester_id === uid ? f.addressee_id : f.requester_id))].slice(0, 50);
+  const [{ data: ps }, { data: acts }] = await Promise.all([
+    admin.from("profiles").select("id,name,coach").in("id", ids),
+    admin.from("daily_activity").select("user_id,steps").in("user_id", ids).gte("date", from).lte("date", addDays(from, 6)),
+  ]);
+  const sum: Record<string, number> = {};
+  (acts ?? []).forEach((a: any) => { sum[a.user_id] = (sum[a.user_id] ?? 0) + (Number(a.steps) || 0); });
+  return (ps ?? []).filter((p: any) => p.id === uid || !p.coach?.stepsHide)
+    .map((p: any) => ({ name: String(p.name ?? "").slice(0, 40), steps: sum[p.id] ?? 0, me: p.id === uid }))
+    .sort((a: any, b: any) => b.steps - a.steps);
+}
+const mondayOf = (d: string) => { const x = new Date(d + "T12:00:00Z"), k = (x.getUTCDay() + 6) % 7; return addDays(d, -k); };
+
 async function recipients() {
   const { data } = await admin.from("profiles").select("*").not("telegram_id", "is", null).eq("reminders", true);
   return data ?? [];
@@ -977,6 +1054,7 @@ async function cron(kind: string) {
   }
 
   if (kind === "backup_month") return await monthlyBackups();
+  if (kind === "meals") return await mealReminders();
   if (kind === "morning") sent += await membershipReminders(); // напоминания об абонементе — всем, даже с выключенными напоминаниями
   const users = await recipients();
   const d = today();
@@ -989,6 +1067,15 @@ async function cron(kind: string) {
         sent += await periodReports(p, y).catch((e) => { console.log("REPORT_ERR", String(e)); return 0; });
         sent += await foodDaily(p, y).catch((e) => { console.log("FOOD_DAY_ERR", String(e)); return 0; });
         sent += await foodPeriodReports(p, y).catch((e) => { console.log("FOOD_REPORT_ERR", String(e)); return 0; });
+        // понедельник: итоги недельной гонки шагов с друзьями (если есть хотя бы один друг с шагами)
+        if (mondayOf(d) === d) {
+          const lg = await stepsLeague(p.id, addDays(d, -7)).catch(() => []);
+          if (lg.length > 1 && lg.some((x: any) => !x.me && x.steps > 0)) {
+            const medal = ["🥇", "🥈", "🥉"], place = lg.findIndex((x: any) => x.me) + 1;
+            const lines = lg.slice(0, 10).map((x: any, i: number) => `${medal[i] ?? (i + 1) + "."} ${x.me ? "<b>" + esc(x.name) + "</b>" : esc(x.name)} — ${x.steps.toLocaleString(LOCALE[lang] ?? "ru-RU")}`);
+            await send(p.telegram_id, L(lang, "👟 Гонка шагов за неделю — итоги") + "\n\n" + lines.join("\n") + "\n\n" + L(lang, place === 1 ? "Вы первый на этой неделе! 🔥" : "Ваше место: {n}. Новая неделя — новый шанс.", { n: place }), appKb("📊 Открыть статистику", lang)); sent++;
+          }
+        }
       }
       if (kind === "morning") {
         { const [n, t] = pick(MORNING_SET); await sendPhotoSafe(p.telegram_id, `${APP_URL}bot/morning/${n}.jpg`, L(lang, t)); }
@@ -1164,10 +1251,14 @@ async function onSteps(req: Request, body: any) {
   if (!Number.isFinite(steps) || steps < 0 || steps > 200000) return json({ error: "bad steps" }, 400);
   const d0 = today(), date = /^\d{4}-\d{2}-\d{2}$/.test(String(body.date ?? "")) ? String(body.date) : d0;
   if (date > d0 || date < addDays(d0, -3)) return json({ error: "bad date" }, 400);
-  const device = String(body.device ?? "phone").replace(/[^\p{L}\p{N} _.-]/gu, "").slice(0, 40) || "phone";
+  const device = String(body.device ?? "phone").replace(/[^\p{L}\p{N} _.#-]/gu, "").slice(0, 48) || "phone";
   const uid = tk.user_id;
+  // update40: у приложения Android к имени добавлен номер установки («Android SM-A55 #3fa2») — два одинаковых телефона больше не затирают друг друга;
+  // старую запись без номера за этот день убираем, чтобы этот же телефон не посчитался дважды
+  const hash = device.lastIndexOf(" #");
+  if (hash > 0) await admin.from("step_devices").delete().eq("user_id", uid).eq("date", date).eq("device", device.slice(0, hash));
   await admin.from("step_devices").upsert({ user_id: uid, date, device, steps, updated_at: new Date().toISOString() }, { onConflict: "user_id,date,device" });
-  const { data: all } = await admin.from("step_devices").select("steps").eq("user_id", uid).eq("date", date);
+  const { data: all } = await admin.from("step_devices").select("device,steps").eq("user_id", uid).eq("date", date);
   // несколько телефонов: по умолчанию складываем (телефоны носят по отдельности), по выбору человека — берём большее (stage44)
   const per = (all ?? []).map((r: any) => Number(r.steps) || 0);
   const best = (tk.merge ?? "sum") === "max" ? Math.max(steps, ...per) : Math.min(200000, per.reduce((a: number, b: number) => a + b, 0));
@@ -1176,7 +1267,59 @@ async function onSteps(req: Request, body: any) {
   const total = Math.max(best, Number(cur?.steps) || 0);
   await admin.from("daily_activity").upsert({ user_id: uid, date, kind: cur?.kind && cur.kind !== "none" ? cur.kind : "steps", steps: total }, { onConflict: "user_id,date" });
   await admin.from("step_tokens").update({ last_used_at: new Date().toISOString() }).eq("user_id", uid);
-  return json({ ok: true, date, steps: total });
+  const { data: pr } = await admin.from("profiles").select("coach").eq("id", uid).maybeSingle();
+  const goal = Number(pr?.coach?.stepsGoal) || 8000;
+  // история за 5 недель — для графика недели и серии в приложении (то же, что видно в дневнике)
+  const { data: hist } = await admin.from("daily_activity").select("date,steps").eq("user_id", uid).gte("date", addDays(d0, -34)).lte("date", d0);
+  const days = (hist ?? []).filter((r: any) => Number(r.steps) > 0).map((r: any) => String(r.date).slice(0, 10) + ":" + Math.round(Number(r.steps))).join(";");
+  return json({ ok: true, date, steps: total, goal, devices: (all ?? []).length, days });
+}
+
+async function tokenUser(req: Request, body: any, key: string, max: number) {
+  if (!await allowed("steps-ip:" + await ipKey(req), 300, 3600)) return null;
+  const token = String(body.token ?? "").trim().toLowerCase();
+  if (!/^[0-9a-f]{64}$/.test(token)) return null;
+  const th = await sha256hex(token);
+  if (!await allowed(key + th.slice(0, 20), max, 3600)) return null;
+  const { data: tk } = await admin.from("step_tokens").select("user_id").eq("token_hash", th).maybeSingle();
+  return tk?.user_id ?? null;
+}
+// { action: "steps_league", token } — гонка шагов недели для приложения Steps
+async function onStepsLeague(req: Request, body: any) {
+  const uid = await tokenUser(req, body, "steps-lg:", 30);
+  if (!uid) return json({ error: "bad token" }, 403);
+  const from = mondayOf(today());
+  return json({ ok: true, from, list: (await stepsLeague(uid, from)).slice(0, 20) });
+}
+// { action: "stairs", token, floors, date? } — подъём по лестнице (этажи за день, приложение присылает итог дня)
+async function onStairs(req: Request, body: any) {
+  const uid = await tokenUser(req, body, "stairs:", 30);
+  if (!uid) return json({ error: "bad token" }, 403);
+  const floors = Math.round(Number(body.floors));
+  if (!Number.isFinite(floors) || floors < 0 || floors > 500) return json({ error: "bad floors" }, 400);
+  const d0 = today(), date = /^\d{4}-\d{2}-\d{2}$/.test(String(body.date ?? "")) ? String(body.date) : d0;
+  if (date > d0 || date < addDays(d0, -3)) return json({ error: "bad date" }, 400);
+  const { data: cur } = await admin.from("daily_activity").select("kind,steps,floors").eq("user_id", uid).eq("date", date).maybeSingle();
+  await admin.from("daily_activity").upsert({ user_id: uid, date, kind: cur?.kind ?? "steps", steps: cur?.steps ?? 0, floors: Math.max(floors, Number(cur?.floors) || 0) }, { onConflict: "user_id,date" });
+  return json({ ok: true, floors: Math.max(floors, Number(cur?.floors) || 0) });
+}
+
+// { action: "steps_goal", token, goal } — цель шагов из приложения Android → профиль (та же «Норма шагов», что в мини-приложении)
+async function onStepsGoal(req: Request, body: any) {
+  if (!await allowed("steps-ip:" + await ipKey(req), 300, 3600)) return tooMany();
+  const token = String(body.token ?? "").trim().toLowerCase();
+  if (!/^[0-9a-f]{64}$/.test(token)) return json({ error: "bad token" }, 403);
+  const th = await sha256hex(token);
+  if (!await allowed("steps-goal:" + th.slice(0, 20), 20, 3600)) return tooMany();
+  const { data: tk } = await admin.from("step_tokens").select("user_id").eq("token_hash", th).maybeSingle();
+  if (!tk) return json({ error: "bad token" }, 403);
+  const goal = Math.round(Number(body.goal));
+  if (!Number.isFinite(goal) || goal < 1000 || goal > 50000) return json({ error: "bad goal" }, 400);
+  const { data: pr } = await admin.from("profiles").select("coach").eq("id", tk.user_id).maybeSingle();
+  if (!pr) return json({ error: "bad token" }, 403);
+  const coach = pr.coach && typeof pr.coach === "object" && !Array.isArray(pr.coach) ? pr.coach : {};
+  await admin.from("profiles").update({ coach: { ...coach, stepsGoal: goal } }).eq("id", tk.user_id);
+  return json({ ok: true, goal });
 }
 
 // ---------------- вход ----------------
@@ -1211,6 +1354,9 @@ Deno.serve(async (req) => {
     if (body.action === "backup") return await onBackup(req, body);
     if (body.action === "invoice") return await onInvoice(req, body);
     if (body.action === "steps") return await onSteps(req, body);
+    if (body.action === "steps_goal") return await onStepsGoal(req, body);
+    if (body.action === "steps_league") return await onStepsLeague(req, body);
+    if (body.action === "stairs") return await onStairs(req, body);
     if (body.action === "login_start") return await onLoginStart(req, body);
     if (body.action === "login_poll") return await onLoginPoll(req, body);
     if (body.action === "cron") {

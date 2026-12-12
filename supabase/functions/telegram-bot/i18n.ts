@@ -1,6 +1,14 @@
 // Переводы сообщений бота (сгенерировано). Ключ — русская фраза из index.ts, {x} — подстановки.
 export const BOT_I18N: Record<string, Record<string, string>> = {
  "uk": {
+  "🌙 Сухур: до начала поста около 40 минут ({t}). Время поесть и выпить воды — белок и медленные углеводы дольше держат сытость.": "🌙 Сухур: до початку посту близько 40 хвилин ({t}). Час поїсти й випити води — білок і повільні вуглеводи довше тримають ситість.",
+  "🌇 Ифтар ({t}) — время разговеться. Начните с воды и лёгкой еды, не налегайте сразу на жирное и сладкое.": "🌇 Іфтар ({t}) — час розговітися. Почніть з води й легкої їжі, не налягайте одразу на жирне й солодке.",
+  "🍽 Окно питания открылось ({t}). Начните с белка и овощей.": "🍽 Вікно харчування відкрилося ({t}). Почніть з білка й овочів.",
+  "⏳ Через 30 минут окно питания закроется. Если ещё не поели — сейчас самое время.": "⏳ Через 30 хвилин вікно харчування закриється. Якщо ще не поїли — саме час.",
+  "🍽 Время поесть ({t}). Не забудьте записать еду в дневник — так норма считается точнее.": "🍽 Час поїсти ({t}). Не забудьте записати їжу в щоденник — так норма рахується точніше.",
+  "👟 Гонка шагов за неделю — итоги": "👟 Перегони кроків за тиждень — підсумки",
+  "Вы первый на этой неделе! 🔥": "Ви перші цього тижня! 🔥",
+  "Ваше место: {n}. Новая неделя — новый шанс.": "Ваше місце: {n}. Новий тиждень — новий шанс.",
   "📦 Ежемесячная копия вашего дневника (тренировок в файле: {n}). Сохраните её. Если данные пропадут или вы перейдёте на новый аккаунт: Профиль → Настройки → «Резервная копия» → «Загрузить из файла» и выберите этот файл — всё восстановится.": "📦 Щомісячна копія вашого щоденника (тренувань у файлі: {n}). Збережіть її. Якщо дані зникнуть або ви перейдете на новий акаунт: Профіль → Налаштування → «Резервна копія» → «Завантажити з файлу» і виберіть цей файл — усе відновиться.",
   "Войти в Light Weight на новом устройстве?": "Увійти в Light Weight на новому пристрої?",
   "Устройство: {d}": "Пристрій: {d}",
@@ -380,6 +388,14 @@ export const BOT_I18N: Record<string, Record<string, string>> = {
   "{n} мес.": "{n} міс."
  },
  "en": {
+  "🌙 Сухур: до начала поста около 40 минут ({t}). Время поесть и выпить воды — белок и медленные углеводы дольше держат сытость.": "🌙 Suhoor: about 40 minutes until the fast begins ({t}). Time to eat and drink water — protein and slow carbs keep you full longer.",
+  "🌇 Ифтар ({t}) — время разговеться. Начните с воды и лёгкой еды, не налегайте сразу на жирное и сладкое.": "🌇 Iftar ({t}) — time to break the fast. Start with water and light food; go easy on fatty and sweet things at first.",
+  "🍽 Окно питания открылось ({t}). Начните с белка и овощей.": "🍽 Your eating window is open ({t}). Start with protein and vegetables.",
+  "⏳ Через 30 минут окно питания закроется. Если ещё не поели — сейчас самое время.": "⏳ Your eating window closes in 30 minutes. If you haven't eaten yet, now's the time.",
+  "🍽 Время поесть ({t}). Не забудьте записать еду в дневник — так норма считается точнее.": "🍽 Time to eat ({t}). Don't forget to log it in the diary — your targets will be more accurate.",
+  "👟 Гонка шагов за неделю — итоги": "👟 Weekly step race — results",
+  "Вы первый на этой неделе! 🔥": "You're first this week! 🔥",
+  "Ваше место: {n}. Новая неделя — новый шанс.": "Your place: {n}. New week, new chance.",
   "📦 Ежемесячная копия вашего дневника (тренировок в файле: {n}). Сохраните её. Если данные пропадут или вы перейдёте на новый аккаунт: Профиль → Настройки → «Резервная копия» → «Загрузить из файла» и выберите этот файл — всё восстановится.": "📦 Monthly backup of your diary (workouts in file: {n}). Keep it. If your data is lost or you move to a new account: Profile → Settings → “Backup” → “Load from file” and choose this file — everything will be restored.",
   "Войти в Light Weight на новом устройстве?": "Sign in to Light Weight on a new device?",
   "Устройство: {d}": "Device: {d}",
@@ -746,6 +762,14 @@ export const BOT_I18N: Record<string, Record<string, string>> = {
   "{n} мес.": "{n} mo"
  },
  "fr": {
+  "🌙 Сухур: до начала поста около 40 минут ({t}). Время поесть и выпить воды — белок и медленные углеводы дольше держат сытость.": "🌙 Suhour : environ 40 minutes avant le début du jeûne ({t}). Mangez et buvez de l'eau — protéines et glucides lents rassasient plus longtemps.",
+  "🌇 Ифтар ({t}) — время разговеться. Начните с воды и лёгкой еды, не налегайте сразу на жирное и сладкое.": "🌇 Iftar ({t}) — l'heure de rompre le jeûne. Commencez par de l'eau et un repas léger, sans vous jeter sur le gras et le sucré.",
+  "🍽 Окно питания открылось ({t}). Начните с белка и овощей.": "🍽 Votre fenêtre alimentaire est ouverte ({t}). Commencez par des protéines et des légumes.",
+  "⏳ Через 30 минут окно питания закроется. Если ещё не поели — сейчас самое время.": "⏳ Votre fenêtre alimentaire se ferme dans 30 minutes. Si vous n'avez pas mangé, c'est le moment.",
+  "🍽 Время поесть ({t}). Не забудьте записать еду в дневник — так норма считается точнее.": "🍽 C'est l'heure de manger ({t}). Pensez à le noter dans le journal pour un calcul plus précis.",
+  "👟 Гонка шагов за неделю — итоги": "👟 Course aux pas de la semaine — résultats",
+  "Вы первый на этой неделе! 🔥": "Vous êtes premier cette semaine ! 🔥",
+  "Ваше место: {n}. Новая неделя — новый шанс.": "Votre place : {n}. Nouvelle semaine, nouvelle chance.",
   "📦 Ежемесячная копия вашего дневника (тренировок в файле: {n}). Сохраните её. Если данные пропадут или вы перейдёте на новый аккаунт: Профиль → Настройки → «Резервная копия» → «Загрузить из файла» и выберите этот файл — всё восстановится.": "📦 Sauvegarde mensuelle de votre journal (séances dans le fichier : {n}). Conservez-la. En cas de perte ou de nouveau compte : Profil → Paramètres → « Sauvegarde » → « Charger depuis un fichier » et choisissez ce fichier — tout sera restauré.",
   "Войти в Light Weight на новом устройстве?": "Se connecter à Light Weight sur un nouvel appareil ?",
   "Устройство: {d}": "Appareil : {d}",
@@ -1112,6 +1136,14 @@ export const BOT_I18N: Record<string, Record<string, string>> = {
   "{n} мес.": "{n} mois"
  },
  "es": {
+  "🌙 Сухур: до начала поста около 40 минут ({t}). Время поесть и выпить воды — белок и медленные углеводы дольше держат сытость.": "🌙 Suhur: faltan unos 40 minutos para el ayuno ({t}). Hora de comer y beber agua: la proteína y los carbohidratos lentos sacian más.",
+  "🌇 Ифтар ({t}) — время разговеться. Начните с воды и лёгкой еды, не налегайте сразу на жирное и сладкое.": "🌇 Iftar ({t}): hora de romper el ayuno. Empieza con agua y algo ligero, sin lanzarte a lo graso y dulce.",
+  "🍽 Окно питания открылось ({t}). Начните с белка и овощей.": "🍽 Tu ventana de comidas está abierta ({t}). Empieza con proteína y verduras.",
+  "⏳ Через 30 минут окно питания закроется. Если ещё не поели — сейчас самое время.": "⏳ Tu ventana de comidas se cierra en 30 minutos. Si aún no has comido, es el momento.",
+  "🍽 Время поесть ({t}). Не забудьте записать еду в дневник — так норма считается точнее.": "🍽 Hora de comer ({t}). No olvides anotarlo en el diario: así la norma es más precisa.",
+  "👟 Гонка шагов за неделю — итоги": "👟 Carrera de pasos semanal: resultados",
+  "Вы первый на этой неделе! 🔥": "¡Eres el primero esta semana! 🔥",
+  "Ваше место: {n}. Новая неделя — новый шанс.": "Tu puesto: {n}. Nueva semana, nueva oportunidad.",
   "📦 Ежемесячная копия вашего дневника (тренировок в файле: {n}). Сохраните её. Если данные пропадут или вы перейдёте на новый аккаунт: Профиль → Настройки → «Резервная копия» → «Загрузить из файла» и выберите этот файл — всё восстановится.": "📦 Copia mensual de tu diario (entrenamientos en el archivo: {n}). Guárdala. Si pierdes los datos o cambias de cuenta: Perfil → Ajustes → «Copia de seguridad» → «Cargar desde archivo» y elige este archivo: todo se restaurará.",
   "Войти в Light Weight на новом устройстве?": "¿Iniciar sesión en Light Weight en un dispositivo nuevo?",
   "Устройство: {d}": "Dispositivo: {d}",
@@ -1478,6 +1510,14 @@ export const BOT_I18N: Record<string, Record<string, string>> = {
   "{n} мес.": "{n} meses"
  },
  "it": {
+  "🌙 Сухур: до начала поста около 40 минут ({t}). Время поесть и выпить воды — белок и медленные углеводы дольше держат сытость.": "🌙 Suhur: circa 40 minuti all'inizio del digiuno ({t}). Mangia e bevi acqua: proteine e carboidrati lenti saziano più a lungo.",
+  "🌇 Ифтар ({t}) — время разговеться. Начните с воды и лёгкой еды, не налегайте сразу на жирное и сладкое.": "🌇 Iftar ({t}): è ora di rompere il digiuno. Inizia con acqua e cibo leggero, senza esagerare con grassi e dolci.",
+  "🍽 Окно питания открылось ({t}). Начните с белка и овощей.": "🍽 La finestra alimentare è aperta ({t}). Inizia con proteine e verdure.",
+  "⏳ Через 30 минут окно питания закроется. Если ещё не поели — сейчас самое время.": "⏳ La finestra alimentare si chiude tra 30 minuti. Se non hai ancora mangiato, è il momento.",
+  "🍽 Время поесть ({t}). Не забудьте записать еду в дневник — так норма считается точнее.": "🍽 È ora di mangiare ({t}). Ricordati di registrarlo nel diario: così il calcolo è più preciso.",
+  "👟 Гонка шагов за неделю — итоги": "👟 Gara di passi della settimana — risultati",
+  "Вы первый на этой неделе! 🔥": "Sei primo questa settimana! 🔥",
+  "Ваше место: {n}. Новая неделя — новый шанс.": "Il tuo posto: {n}. Nuova settimana, nuova occasione.",
   "📦 Ежемесячная копия вашего дневника (тренировок в файле: {n}). Сохраните её. Если данные пропадут или вы перейдёте на новый аккаунт: Профиль → Настройки → «Резервная копия» → «Загрузить из файла» и выберите этот файл — всё восстановится.": "📦 Copia mensile del tuo diario (allenamenti nel file: {n}). Conservala. Se perdi i dati o passi a un nuovo account: Profilo → Impostazioni → «Backup» → «Carica da file» e scegli questo file: tutto verrà ripristinato.",
   "Войти в Light Weight на новом устройстве?": "Accedere a Light Weight su un nuovo dispositivo?",
   "Устройство: {d}": "Dispositivo: {d}",
@@ -1844,6 +1884,14 @@ export const BOT_I18N: Record<string, Record<string, string>> = {
   "{n} мес.": "{n} mesi"
  },
  "uz": {
+  "🌙 Сухур: до начала поста около 40 минут ({t}). Время поесть и выпить воды — белок и медленные углеводы дольше держат сытость.": "🌙 Saharlik: ro'za boshlanishiga taxminan 40 daqiqa ({t}). Ovqatlanib, suv iching — oqsil va sekin uglevodlar to'qlikni uzoqroq saqlaydi.",
+  "🌇 Ифтар ({t}) — время разговеться. Начните с воды и лёгкой еды, не налегайте сразу на жирное и сладкое.": "🌇 Iftor ({t}) — og'iz ochish vaqti. Suv va yengil taomdan boshlang, darrov yog'li va shirinlarga berilmang.",
+  "🍽 Окно питания открылось ({t}). Начните с белка и овощей.": "🍽 Ovqatlanish oynasi ochildi ({t}). Oqsil va sabzavotlardan boshlang.",
+  "⏳ Через 30 минут окно питания закроется. Если ещё не поели — сейчас самое время.": "⏳ 30 daqiqadan keyin ovqatlanish oynasi yopiladi. Hali ovqatlanmagan bo'lsangiz — ayni vaqti.",
+  "🍽 Время поесть ({t}). Не забудьте записать еду в дневник — так норма считается точнее.": "🍽 Ovqat vaqti ({t}). Ovqatni kundalikka yozishni unutmang — me'yor aniqroq hisoblanadi.",
+  "👟 Гонка шагов за неделю — итоги": "👟 Haftalik qadamlar poygasi — natijalar",
+  "Вы первый на этой неделе! 🔥": "Bu hafta birinchisiz! 🔥",
+  "Ваше место: {n}. Новая неделя — новый шанс.": "O'rningiz: {n}. Yangi hafta — yangi imkoniyat.",
   "📦 Ежемесячная копия вашего дневника (тренировок в файле: {n}). Сохраните её. Если данные пропадут или вы перейдёте на новый аккаунт: Профиль → Настройки → «Резервная копия» → «Загрузить из файла» и выберите этот файл — всё восстановится.": "📦 Kundaligingizning oylik nusxasi (fayldagi mashgʻulotlar: {n}). Uni saqlab qoʻying. Maʼlumotlar yoʻqolsa yoki yangi akkauntga oʻtsangiz: Profil → Sozlamalar → «Zaxira nusxa» → «Fayldan yuklash» va shu faylni tanlang — hammasi tiklanadi.",
   "Войти в Light Weight на новом устройстве?": "Light Weight’ga yangi qurilmada kirasizmi?",
   "Устройство: {d}": "Qurilma: {d}",
@@ -2210,6 +2258,14 @@ export const BOT_I18N: Record<string, Record<string, string>> = {
   "{n} мес.": "{n} oy"
  },
  "tr": {
+  "🌙 Сухур: до начала поста около 40 минут ({t}). Время поесть и выпить воды — белок и медленные углеводы дольше держат сытость.": "🌙 Sahur: oruca yaklaşık 40 dakika ({t}). Yemek ve su vakti — protein ve yavaş karbonhidratlar daha uzun tok tutar.",
+  "🌇 Ифтар ({t}) — время разговеться. Начните с воды и лёгкой еды, не налегайте сразу на жирное и сладкое.": "🌇 İftar ({t}) — orucu açma vakti. Su ve hafif yiyeceklerle başlayın, hemen yağlı ve tatlıya yüklenmeyin.",
+  "🍽 Окно питания открылось ({t}). Начните с белка и овощей.": "🍽 Yeme pencereniz açıldı ({t}). Protein ve sebzeyle başlayın.",
+  "⏳ Через 30 минут окно питания закроется. Если ещё не поели — сейчас самое время.": "⏳ Yeme pencereniz 30 dakika içinde kapanacak. Henüz yemediyseniz tam zamanı.",
+  "🍽 Время поесть ({t}). Не забудьте записать еду в дневник — так норма считается точнее.": "🍽 Yemek vakti ({t}). Günlüğe kaydetmeyi unutmayın — hedefler daha doğru hesaplanır.",
+  "👟 Гонка шагов за неделю — итоги": "👟 Haftalık adım yarışı — sonuçlar",
+  "Вы первый на этой неделе! 🔥": "Bu hafta birincisiniz! 🔥",
+  "Ваше место: {n}. Новая неделя — новый шанс.": "Sıranız: {n}. Yeni hafta, yeni şans.",
   "📦 Ежемесячная копия вашего дневника (тренировок в файле: {n}). Сохраните её. Если данные пропадут или вы перейдёте на новый аккаунт: Профиль → Настройки → «Резервная копия» → «Загрузить из файла» и выберите этот файл — всё восстановится.": "📦 Günlüğünüzün aylık yedeği (dosyadaki antrenman: {n}). Saklayın. Veriler kaybolursa veya yeni hesaba geçerseniz: Profil → Ayarlar → “Yedek” → “Dosyadan yükle” ve bu dosyayı seçin — her şey geri yüklenir.",
   "Войти в Light Weight на новом устройстве?": "Light Weight’e yeni bir cihazdan giriş yapılsın mı?",
   "Устройство: {d}": "Cihaz: {d}",
@@ -2576,6 +2632,14 @@ export const BOT_I18N: Record<string, Record<string, string>> = {
   "{n} мес.": "{n} ay"
  },
  "zh": {
+  "🌙 Сухур: до начала поста около 40 минут ({t}). Время поесть и выпить воды — белок и медленные углеводы дольше держат сытость.": "🌙 封斋饭：距斋戒开始约40分钟（{t}）。该吃饭喝水了——蛋白质和慢碳水更耐饿。",
+  "🌇 Ифтар ({t}) — время разговеться. Начните с воды и лёгкой еды, не налегайте сразу на жирное и сладкое.": "🌇 开斋（{t}）——该开斋了。先喝水吃清淡食物，别马上吃油腻和甜食。",
+  "🍽 Окно питания открылось ({t}). Начните с белка и овощей.": "🍽 进食窗口已开启（{t}）。先吃蛋白质和蔬菜。",
+  "⏳ Через 30 минут окно питания закроется. Если ещё не поели — сейчас самое время.": "⏳ 进食窗口将在30分钟后关闭。还没吃的话，现在正是时候。",
+  "🍽 Время поесть ({t}). Не забудьте записать еду в дневник — так норма считается точнее.": "🍽 该吃饭了（{t}）。别忘了记到日记里——这样标准算得更准。",
+  "👟 Гонка шагов за неделю — итоги": "👟 每周步数比赛——结果",
+  "Вы первый на этой неделе! 🔥": "本周你是第一！🔥",
+  "Ваше место: {n}. Новая неделя — новый шанс.": "你的名次：{n}。新的一周，新的机会。",
   "📦 Ежемесячная копия вашего дневника (тренировок в файле: {n}). Сохраните её. Если данные пропадут или вы перейдёте на новый аккаунт: Профиль → Настройки → «Резервная копия» → «Загрузить из файла» и выберите этот файл — всё восстановится.": "📦 你的日记月度备份（文件中的训练：{n}）。请保存。如果数据丢失或换了新账户：个人资料 → 设置 →“备份”→“从文件加载”，选择此文件即可全部恢复。",
   "Войти в Light Weight на новом устройстве?": "要在新设备上登录 Light Weight 吗？",
   "Устройство: {d}": "设备：{d}",
@@ -2942,6 +3006,14 @@ export const BOT_I18N: Record<string, Record<string, string>> = {
   "{n} мес.": "{n} 个月"
  },
  "ja": {
+  "🌙 Сухур: до начала поста около 40 минут ({t}). Время поесть и выпить воды — белок и медленные углеводы дольше держат сытость.": "🌙 スフール：断食開始まで約40分（{t}）。食事と水分を — タンパク質と遅い炭水化物は腹持ちが良いです。",
+  "🌇 Ифтар ({t}) — время разговеться. Начните с воды и лёгкой еды, не налегайте сразу на жирное и сладкое.": "🌇 イフタール（{t}）— 断食明けの時間です。水と軽い食事から始め、脂っこい物や甘い物はすぐに食べ過ぎないで。",
+  "🍽 Окно питания открылось ({t}). Начните с белка и овощей.": "🍽 食事時間が始まりました（{t}）。タンパク質と野菜から。",
+  "⏳ Через 30 минут окно питания закроется. Если ещё не поели — сейчас самое время.": "⏳ あと30分で食事時間が終わります。まだなら今がチャンスです。",
+  "🍽 Время поесть ({t}). Не забудьте записать еду в дневник — так норма считается точнее.": "🍽 食事の時間です（{t}）。日記に記録すると目標がより正確になります。",
+  "👟 Гонка шагов за неделю — итоги": "👟 週間歩数レース — 結果",
+  "Вы первый на этой неделе! 🔥": "今週は1位です！🔥",
+  "Ваше место: {n}. Новая неделя — новый шанс.": "あなたの順位：{n}位。新しい週、新しいチャンス。",
   "📦 Ежемесячная копия вашего дневника (тренировок в файле: {n}). Сохраните её. Если данные пропадут или вы перейдёте на новый аккаунт: Профиль → Настройки → «Резервная копия» → «Загрузить из файла» и выберите этот файл — всё восстановится.": "📦 日記の月次バックアップ（ファイル内のトレーニング：{n}）。保存しておいてください。データが消えたり新しいアカウントに移る場合：プロフィール → 設定 →「バックアップ」→「ファイルから読み込む」でこのファイルを選ぶと全て復元されます。",
   "Войти в Light Weight на новом устройстве?": "新しい端末でLight Weightにログインしますか？",
   "Устройство: {d}": "端末：{d}",
@@ -3308,6 +3380,14 @@ export const BOT_I18N: Record<string, Record<string, string>> = {
   "{n} мес.": "{n} か月"
  },
  "ko": {
+  "🌙 Сухур: до начала поста около 40 минут ({t}). Время поесть и выпить воды — белок и медленные углеводы дольше держат сытость.": "🌙 수후르: 금식 시작까지 약 40분 ({t}). 식사하고 물을 드세요 — 단백질과 느린 탄수화물이 포만감을 오래 줍니다.",
+  "🌇 Ифтар ({t}) — время разговеться. Начните с воды и лёгкой еды, не налегайте сразу на жирное и сладкое.": "🌇 이프타르 ({t}) — 금식을 마칠 시간. 물과 가벼운 음식부터 시작하고 기름지고 단 음식은 천천히.",
+  "🍽 Окно питания открылось ({t}). Начните с белка и овощей.": "🍽 식사 창이 열렸어요 ({t}). 단백질과 채소부터 드세요.",
+  "⏳ Через 30 минут окно питания закроется. Если ещё не поели — сейчас самое время.": "⏳ 30분 후 식사 창이 닫혀요. 아직 안 드셨다면 지금이 좋아요.",
+  "🍽 Время поесть ({t}). Не забудьте записать еду в дневник — так норма считается точнее.": "🍽 식사 시간이에요 ({t}). 일지에 기록하면 목표가 더 정확해져요.",
+  "👟 Гонка шагов за неделю — итоги": "👟 주간 걸음 레이스 — 결과",
+  "Вы первый на этой неделе! 🔥": "이번 주 1등이에요! 🔥",
+  "Ваше место: {n}. Новая неделя — новый шанс.": "내 순위: {n}위. 새로운 주, 새로운 기회.",
   "📦 Ежемесячная копия вашего дневника (тренировок в файле: {n}). Сохраните её. Если данные пропадут или вы перейдёте на новый аккаунт: Профиль → Настройки → «Резервная копия» → «Загрузить из файла» и выберите этот файл — всё восстановится.": "📦 일기 월간 백업(파일 속 운동: {n}). 보관해 두세요. 데이터가 사라지거나 새 계정으로 옮길 때: 프로필 → 설정 → '백업' → '파일에서 불러오기'에서 이 파일을 선택하면 모두 복원돼요.",
   "Войти в Light Weight на новом устройстве?": "새 기기에서 Light Weight에 로그인할까요?",
   "Устройство: {d}": "기기: {d}",

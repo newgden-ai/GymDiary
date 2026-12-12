@@ -6,24 +6,47 @@ import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.os.Bundle;
 import android.widget.RemoteViews;
 
-/** Виджет на рабочий стол: шаги за сегодня и полоса до цели. */
+/** Виджет на рабочий стол. Оформление выбирается в настройках самого виджета (долгое нажатие → «Настроить»). */
 public class StepsWidget extends AppWidgetProvider {
-    @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) { updateAll(c); }
+    @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) { for (int id : ids) update(c, m, id); }
+
+    @Override public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, Bundle o) { update(c, m, id); }
+
+    @Override public void onDeleted(Context c, int[] ids) {
+        android.content.SharedPreferences.Editor e = StepStore.prefs(c).edit();
+        for (int id : ids) e.remove("wstyle_" + id).remove("wbg_" + id);
+        e.apply();
+    }
+
+    static String style(Context c, int id) { return StepStore.prefs(c).getString("wstyle_" + id, "ring"); }
+    static int bg(Context c, int id) { return StepStore.prefs(c).getInt("wbg_" + id, 0); }
 
     static void updateAll(Context c) {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         int[] ids = m.getAppWidgetIds(new ComponentName(c, StepsWidget.class));
-        if (ids == null || ids.length == 0) return;
-        int steps = StepStore.effective(c), goal = Math.max(1, StepStore.goal(c));
-        RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_steps);
-        v.setTextViewText(R.id.w_steps, StepStore.fmt(steps));
-        v.setTextViewText(R.id.w_goal, steps >= goal ? "цель выполнена" : "из " + StepStore.fmt(goal));
-        v.setTextViewText(R.id.w_label, "шаги сегодня");
-        v.setProgressBar(R.id.w_bar, 100, Math.min(100, steps * 100 / goal), false);
-        PendingIntent pi = PendingIntent.getActivity(c, 1, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-        v.setOnClickPendingIntent(R.id.w_root, pi);
-        m.updateAppWidget(ids, v);
+        if (ids == null) return;
+        for (int id : ids) update(c, m, id);
+    }
+
+    static void update(Context c, AppWidgetManager m, int id) {
+        Bundle o = m.getAppWidgetOptions(id);
+        float d = c.getResources().getDisplayMetrics().density;
+        String st = style(c, id);
+        int wdp = o == null ? 0 : o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0);
+        int hdp = o == null ? 0 : o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
+        if (wdp <= 0) wdp = "strip".equals(st) ? 250 : 150;
+        if (hdp <= 0) hdp = "strip".equals(st) ? 70 : 150;
+        // ограничиваем размер картинки: виджету хватает, а памяти и батареи меньше
+        float k = Math.min(1f, 520f / Math.max(wdp * d, hdp * d));
+        int w = Math.round(wdp * d * k), h = Math.round(hdp * d * k);
+        RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_img);
+        v.setImageViewBitmap(R.id.w_img, WidgetArt.draw(c, st, w, h, StepStore.account(c), StepStore.goal(c), StepStore.week(c), bg(c, id), StepStore.streak(c)));
+        v.setContentDescription(R.id.w_img, "Шаги сегодня: " + StepStore.account(c));
+        PendingIntent pi = PendingIntent.getActivity(c, id, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        v.setOnClickPendingIntent(R.id.w_img, pi);
+        m.updateAppWidget(id, v);
     }
 }

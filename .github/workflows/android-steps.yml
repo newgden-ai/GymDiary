@@ -1,7 +1,7 @@
-# Сборка Android-приложения «LW Шаги» (папка android-steps). Запускается сама при изменении этой папки
-# или вручную: GitHub → Actions → «Android — LW Шаги» → Run workflow.
-# Готовый файл: Releases → «LW Шаги (Android)» → lightweight-steps.apk
-name: Android — LW Шаги
+# Сборка Android-приложения «Light Weight Steps» (папка android-steps). Запускается сама при изменении этой папки
+# или вручную: GitHub → Actions → «Android — Light Weight Steps» → Run workflow.
+# Готовый файл: Releases → «Light Weight Steps (Android)» → lightweight-steps.apk
+name: Android — Light Weight Steps
 on:
   push:
     paths:
@@ -37,6 +37,8 @@ jobs:
           STEPS_KEYSTORE_PASS: ${{ secrets.STEPS_KEYSTORE_PASS }}
         run: gradle -p android-steps assembleRelease --no-daemon --stacktrace
       - run: cp android-steps/app/build/outputs/apk/release/app-release.apk lightweight-steps.apk
+      # номер сборки — приложение само проверяет его и обновляется
+      - run: echo '{"code":${{ github.run_number }}}' > steps-version.json
       - uses: actions/upload-artifact@v4
         with:
           name: lightweight-steps
@@ -45,7 +47,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: steps-latest
-          name: LW Шаги (Android)
+          name: Light Weight Steps (Android)
           body: Приложение для подсчёта шагов Light Weight. Скачайте lightweight-steps.apk на телефон Android и установите.
-          files: lightweight-steps.apk
+          files: |
+            lightweight-steps.apk
+            steps-version.json
           make_latest: false

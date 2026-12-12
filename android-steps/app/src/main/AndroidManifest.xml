@@ -8,9 +8,14 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.health.READ_STEPS" />
     <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND" />
+    <uses-permission android:name="android.permission.health.READ_HEART_RATE" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <uses-feature android:name="android.hardware.sensor.stepcounter" android:required="false" />
     <queries>
         <package android:name="com.google.android.apps.healthdata" />
+        <!-- чтобы показать названия приложений, которые пишут шаги в Health Connect -->
+        <intent><action android:name="android.intent.action.MAIN" /></intent>
     </queries>
 
     <application
@@ -24,6 +29,11 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".WidgetConfigActivity" android:exported="true" android:label="Оформление виджета">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
         </activity>
         <!-- Health Connect: экран «зачем приложению шаги» (Android 13 и старше) -->
@@ -44,6 +54,8 @@
             </intent-filter>
         </activity-alias>
         <service android:name=".StepService" android:exported="false" android:foregroundServiceType="health" />
+        <receiver android:name=".StairsReceiver" android:exported="false" />
+        <receiver android:name=".UpdateReceiver" android:exported="false" />
         <receiver android:name=".BootReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

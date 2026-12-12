@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">LW Шаги</string>
-    <string name="widget_name">Шаги Light Weight</string>
+    <string name="app_name">Light Weight Steps</string>
+    <string name="widget_name">Light Weight Steps</string>
 </resources>

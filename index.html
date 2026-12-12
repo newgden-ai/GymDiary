@@ -97,9 +97,32 @@ h1,h2,h3{margin:0 0 8px;font-weight:600;}
 .w-actions{position:sticky;bottom:-18px;margin:12px -18px -18px;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--border);border-radius:0 0 14px 14px;z-index:3;}
 .big-finish{width:100%;padding:12px;font-size:16px;font-weight:700;}
 .resend-btn{margin-top:4px}
+.w-bar{position:sticky;top:0;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-18px -18px 6px;padding:10px 12px;background:var(--surface);border-radius:14px 14px 0 0;border-bottom:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
+.w-xb{width:40px;height:40px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.w-xb:active{transform:scale(.94)}
+.w-bar-r{display:flex}
+.w-del{color:var(--danger,#e3262e)!important;background:var(--surface2)!important}
+.w-foot{display:flex;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}.w-foot .btn{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.ex-card{position:relative}.ex-x-corner{position:absolute;top:2px;right:2px;z-index:1}.ex-card>.row{padding-right:30px}
+.food-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.food-set-btn{display:inline-flex;align-items:center;gap:6px}
+.meal-h[data-food=mealToggle]{cursor:pointer;-webkit-tap-highlight-color:transparent}.meal-tt{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}.meal-tt .meal-t{flex:none}.meal-n{font-size:12.5px;white-space:nowrap}.meal-h .meal-k{white-space:nowrap}
+.meal-chev{display:inline-block;margin-left:6px;color:var(--text-dim);font-size:20px;line-height:1;transition:transform .2s}.meal.open .meal-chev{transform:rotate(90deg)}
+.meal:not(.open) .meal-h{margin-bottom:0}
+.act-tabs{display:flex;gap:4px;flex-wrap:wrap}.act-bars{display:inline-flex;align-items:center;padding:5px 8px!important}
+.act-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.act-kpis div{background:var(--surface2);border-radius:12px;padding:8px 10px;min-width:0}.act-kpis span{display:block;font-size:12px;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.act-kpis b{font-size:17px}.act-tabs button{padding:5px 10px;font-size:12.5px}
 .tsw{display:flex;gap:6px;margin:10px 0 2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tsw::-webkit-scrollbar{display:none}
 .tsw-b{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer;position:relative}
-.tsw-b i{width:9px;height:9px;border-radius:50%}.tsw-b.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.pf-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.pf-acts .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 4px;font-size:12.5px;line-height:1.2;text-align:center;white-space:normal;min-height:62px;cursor:pointer}
+.fold-flat>.card{background:none!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
+.fold-flat>.card>h3:first-child,.fold-flat>.card>.row:first-child>h3{display:none}
+.fold-flat>.card>.row:first-child:has(>h3){justify-content:flex-end!important}
+.pname-row{flex-wrap:nowrap;gap:6px}.pname-row input{flex:1 1 auto;min-width:0}.pname-row select,.pname-row .btn{flex:none}
+.fr-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fr-panel{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.fr-list{padding:4px 14px}.fr-row{position:relative;padding:12px 100px 12px 0;border-bottom:1px solid var(--border);min-height:68px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}.fr-right small{font-size:11px}.fr-row:last-child{border-bottom:0}
+.fr-row .fr-meta{margin-top:4px}.fr-row .fr-meta:empty{display:none}.fr-right{position:absolute;right:0;top:50%;transform:translateY(-50%);line-height:1.25;font-size:12.5px;text-align:right}.fr-right b{font-size:15px;color:var(--text)}
+.tsw-add{font-size:18px;font-weight:700;padding:5px 14px}.tsw-pick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px;padding:8px;border-radius:14px;background:var(--surface2)}
+.tsw-b i{width:9px;height:9px;border-radius:50%}.tsw-b.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent,#111)}
 .tsw-b u{position:absolute;top:3px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--text-dim)}.tsw-b u.g{background:var(--success,#4caf50)}.tsw-b u.d{background:var(--accent)}
 .res-row{display:flex;gap:8px;align-items:stretch}.res-row input{flex:1 1 auto;min-width:0}
 .res-ok{flex:0 0 46px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -341,7 +364,7 @@ body,button,input,select,textarea{font-family:var(--app-font,'Manrope'),-apple-s
 .mc-day span{position:relative;z-index:1;}
 .mc-day.other{opacity:.35;}
 .mc-day.w{color:#fff;}
-.mc-day.w span{text-shadow:0 1px 2px rgba(0,0,0,.35);}
+.mc-day.w span{text-shadow:0 1px 1px rgba(0,0,0,.3);}
 .mc-day.act{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent);}
 .mc-day.none{background:color-mix(in srgb,var(--lw-red,#e3262e) 13%,transparent);color:var(--lw-red,#e3262e);}
 .mc-day.today:not(.w){box-shadow:inset 0 0 0 2px var(--ink,var(--text));}
@@ -378,8 +401,11 @@ body,button,input,select,textarea{font-family:var(--app-font,'Manrope'),-apple-s
 .dp-actions .btn{justify-content:center;height:46px;border-radius:14px;}
 
 /* ===== питание: карусель колец и карточки приёмов пищи ===== */
-.kcar{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:0 0 6px;}
-.kcar-c{flex:none;}
+.kcar{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:4px;margin:0 0 6px;}
+.kcar>.kmini:first-child{justify-self:start;margin-top:6px}.kcar>.kmini:last-child{justify-self:end;margin-top:6px}
+.kcar .kmini svg{width:46px;height:46px}
+.kcar-c{position:relative}.kc-today{position:absolute;left:50%;top:24%;transform:translateX(-50%);z-index:2;border:0;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:700;background:var(--surface2);color:var(--text);cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.kcar-c{flex:none;justify-self:center}
 .kcar .kring{margin:0 auto;}
 .kmini{flex:none;width:66px;border:none;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text-dim);font-size:11.5px;font-weight:700;cursor:pointer;opacity:.85;}
 .kmini.ph{visibility:hidden;}
@@ -534,7 +560,8 @@ html[data-tid]:not([data-theme="dark"]):not([data-brand="dark"]){--icon-red-hi:#
 /* отметка маркером */
 html[data-tid] .mc-day.mk{background:transparent!important;color:var(--text)!important;}
 .mc-day.mk .mk-svg{position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px);overflow:visible;pointer-events:none;}
-.mc-day.mk span{position:relative;z-index:1;text-shadow:0 1px 3px rgba(0,0,0,.65);}
+.mc-day.mk span{position:relative;z-index:1;text-shadow:0 1px 1px rgba(0,0,0,.45);}
+:root[data-theme="light"] .mc-day.mk span,:root[data-theme="light"] .mc-day.w span{text-shadow:none;-webkit-font-smoothing:antialiased}
 html[data-tid] .mc-day.mk.sel,html[data-tid] .mc-day.mk.today{box-shadow:none!important;}
 /* «Тёмный графит»: почти чёрный, кнопки и выделения — полированный металл */
 [data-tid="lw-carbon"] .btn.primary,[data-tid="lw-carbon"] .dp-play:not(.lock),[data-tid="lw-carbon"] .meal-add,[data-tid="lw-carbon"] .bottomnav button.active,[data-tid="lw-carbon"] .mc-day.sel:not(.w):not(.mk){background:linear-gradient(180deg,#F7F7F9 0%,#C9CACF 55%,#9C9DA3 100%)!important;color:#0B0B0C!important;}
@@ -575,6 +602,10 @@ body:has(#modalRoot .overlay:not(.g-overlay)) #bottomnav{display:none!important;
 .st-tx b{font-size:14.5px;font-weight:800;}
 .st-tx span{font-size:11.5px;opacity:.65;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .st-card{margin-bottom:10px;}
+.st-look{padding:4px 14px}.sl-row{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 0;border:0;border-bottom:1px solid var(--border);background:none;color:var(--text);text-align:left;font:inherit;cursor:pointer;box-sizing:border-box}.sl-row:last-child{border-bottom:0}
+.sl-row>b{font-size:15px;font-weight:800;flex:1;min-width:0}.sl-v{margin-left:auto;display:flex;gap:6px;align-items:center;color:var(--muted);font-size:13px;white-space:nowrap}.sl-row select{margin-left:auto;background:var(--surface2);border:none;border-radius:10px;padding:7px 8px;font-weight:600;color:var(--text)}
+.sl-row .sr-ic{width:34px;height:34px;border-radius:11px;background:var(--surface2);display:flex;align-items:center;justify-content:center;flex:0 0 34px}.sl-row .sr-ic .mi{width:20px;height:20px}
+.acc-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.acc-grid .st-tile{min-width:0;flex-direction:row;align-items:center;justify-content:flex-start;min-height:66px;gap:10px;padding:10px 12px;border-radius:18px}.acc-grid .st-ic{width:34px;height:34px;flex:0 0 34px;border-radius:11px}.acc-grid .st-ic .mi{width:20px;height:20px}.acc-grid .st-tx b{font-size:13.5px;line-height:1.15;white-space:normal}.acc-grid .st-tx span{font-size:11px}
 .lnk{border:none;background:none;color:var(--text-dim);font-weight:700;font-size:13px;cursor:pointer;padding:0;}
 .pal-strip{display:flex;gap:10px;margin-top:12px;overflow-x:auto;padding:4px 2px 6px;scrollbar-width:none;}
 .pal-strip::-webkit-scrollbar{display:none;}
@@ -702,6 +733,49 @@ ul.advice{padding-left:18px;margin:6px 0}ul.advice li{margin:5px 0;line-height:1
 .g-set{font-size:18px;font-weight:800;margin:4px 0 2px}.g-task{font-size:14.5px;margin-bottom:4px;line-height:1.35}
 .g-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 8px;align-items:end}.g-form input{font-size:20px;padding:9px;font-weight:700}
 .g-go{display:flex;align-items:center;justify-content:center;gap:8px;background:#1faa59;color:#fff;text-align:center;font-weight:800;font-size:20px;border-radius:12px;padding:10px;margin-bottom:10px;animation:gpulse .5s ease 2 alternate}@keyframes gpulse{to{transform:scale(1.04)}}
+/* update40: кольцо отдыха (зелёное, «дышит» 4 сек вдох / 4 выдох), переработка, отдых в шапке, заметки */
+.g-rest-l{color:#7fd6a8;font-weight:700;letter-spacing:.6px;text-transform:uppercase;font-size:13px}
+.g-ring{position:relative;width:min(230px,62vw);aspect-ratio:1;margin:12px auto 14px}
+.g-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.g-ring circle{fill:none;stroke-width:14;stroke-linecap:round}.g-ring .tr{stroke:rgba(60,207,135,.16)}.g-ring .pr{stroke:#3ccf87;transition:stroke-dashoffset 1s linear,stroke .3s}
+.g-ring .br{position:absolute;inset:17%;border-radius:50%;background:radial-gradient(circle,rgba(60,207,135,.34),rgba(60,207,135,.06) 70%);animation:gBreath 8s ease-in-out infinite}
+.g-ring .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(40px,13vw,54px);font-weight:800;font-variant-numeric:tabular-nums;color:var(--text)}
+.g-ring.end .br{animation:gPulse .5s ease-in-out infinite alternate}.g-ring.over .pr{stroke:#f0a040}.g-ring.over .br{background:radial-gradient(circle,rgba(240,160,64,.3),transparent 70%)}.g-ring.over .num{color:#f0a040}
+@keyframes gBreath{0%,100%{transform:scale(.84)}50%{transform:scale(1.04)}}@keyframes gPulse{to{transform:scale(1.08)}}
+.g-over{margin:0 0 8px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,#f0a040 14%,var(--surface2));font-size:13px}.g-over b{color:#f0a040;font-variant-numeric:tabular-nums}
+.g-note{margin:6px 0;padding:8px 10px;border-radius:10px;background:var(--surface2);font-size:13px;cursor:pointer}.g-note.prev{color:var(--muted)}
+.act-fs{border:0;background:var(--surface2);color:var(--text);border-radius:9px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.af-ov{padding:0!important;align-items:stretch!important}.af-modal{width:100vw!important;max-width:none!important;min-height:100%;border-radius:0!important;box-sizing:border-box;padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px))!important}
+.af-head{display:flex;align-items:center;gap:6px;margin-bottom:10px}.af-head b{flex:1;text-align:center;font-size:16px}.af-x{position:static}
+.af-chart{margin:12px 0 6px;color:var(--text)}.af-day{margin-top:10px;padding:12px;border-radius:14px;background:var(--surface2);display:flex;flex-direction:column;gap:6px}.af-day>span{display:flex;align-items:center;gap:6px}
+.af-w{display:flex;justify-content:space-between;gap:8px;border:0;border-radius:10px;padding:9px 10px;background:var(--surface);color:var(--text);font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.wg-calc{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--surface2);font-size:13px;line-height:1.45}.wg-calc.warn{background:color-mix(in srgb,#f0a040 16%,var(--surface2))}
+.lg-row{display:grid;grid-template-columns:28px minmax(0,1fr) 30% auto;align-items:center;gap:8px;padding:6px 0;font-size:14px}.lg-row.me .lgx-n{font-weight:800}.lg-p{text-align:center;font-weight:800}.lgx-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lg-b{height:8px;border-radius:4px;background:var(--surface2);overflow:hidden}.lg-b i{display:block;height:100%;border-radius:4px;background:var(--accent)}.lg-row.me .lg-b i{background:linear-gradient(90deg,#650E15,#E3262E)}
+.iv-run{transition:background .4s}.iv-work{background:radial-gradient(circle at 50% 40%,#3a0c10,#140b0d 70%)!important}.iv-rest{background:radial-gradient(circle at 50% 40%,#0f2a1c,#0c1410 70%)!important}.iv-prep{background:#141417!important}
+.iv-lab{font-weight:800;letter-spacing:.8px;text-transform:uppercase;font-size:13px;margin-top:10px}.iv-work .iv-lab{color:#ff8a8f}.iv-rest .iv-lab{color:#7fd6a8}.iv-name{font-size:20px;font-weight:800;margin:6px 0 2px;min-height:26px}
+.iv-work .g-ring .tr{stroke:rgba(227,38,46,.18)}.iv-work .g-ring .pr{stroke:#E3262E}.iv-work .g-ring .br{background:radial-gradient(circle,rgba(227,38,46,.32),rgba(227,38,46,.05) 70%);animation:ivBeat .9s ease-in-out infinite}
+.iv-prep .g-ring .pr{stroke:#e6d3b3}.iv-prep .g-ring .tr{stroke:rgba(230,211,179,.15)}.iv-prep .g-ring .br{background:none}.iv-paused .g-ring .br{animation:none}
+@keyframes ivBeat{0%,100%{transform:scale(.88)}30%{transform:scale(1.02)}}
+.onb-ol{overflow-wrap:anywhere;text-align:left;margin:10px 0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.4}.onb-ol li{padding-left:2px}.onb-ol .btn{margin-left:4px;vertical-align:middle}
+.onb-key{display:flex;gap:6px;margin:6px 0 2px}.onb-key input{flex:1;min-width:0;font-family:monospace;font-size:11.5px}
+.md-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0 8px}
+.md-b{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 6px;border-radius:14px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);font-size:11.5px;font-weight:700;line-height:1.1;cursor:pointer;transition:transform .15s}
+.md-b .md-ico{width:36px;height:36px;filter:saturate(.45) opacity(.8);transition:filter .2s,transform .2s}.md-b.on{border-color:var(--accent);color:var(--text);background:color-mix(in srgb,var(--accent) 14%,var(--surface2))}.md-b.on .md-ico{filter:none;transform:scale(1.12)}
+.md-b:active{transform:scale(.95)}
+.g-rec-row{display:flex;gap:8px;align-items:stretch}.g-rec-row .big-finish{flex:1;margin:0}
+.g-pen{width:52px;min-width:52px;border-radius:14px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:20px}
+.g-note-in,.ex-note-in{width:100%;min-height:80px;box-sizing:border-box}
+.ex-note-b{position:absolute;top:2px;right:32px;z-index:1;font-size:15px}.ex-note-b.on{color:var(--accent)}.ex-card>.row{padding-right:62px}
+.ex-note{margin:4px 0 2px;font-size:12.5px;cursor:pointer;color:var(--text)}.ex-note.prev{color:var(--muted)}
+.w-rest{display:flex;align-items:center;gap:6px;flex:1;min-width:0;justify-content:center}
+.w-rest .wr-ring{width:26px;height:26px;flex:0 0 26px}.w-rest svg{width:100%;height:100%;transform:rotate(-90deg)}.w-rest circle{fill:none;stroke-width:3.2;stroke-linecap:round}.w-rest .tr{stroke:rgba(60,207,135,.2)}.w-rest .pr{stroke:#3ccf87;transition:stroke-dashoffset 1s linear}
+.w-rest .wr-t{display:flex;flex-direction:column;line-height:1.05}.w-rest small{font-size:10.5px;color:var(--muted)}.w-rest b{font-size:18px;font-variant-numeric:tabular-nums}
+.w-rest button{border:0;background:var(--surface2);color:var(--text);border-radius:9px;padding:5px 7px;font-size:12px;font-weight:700}
+.w-bar:has(.w-rest) .w-play>span:last-child{display:none}.w-rest{margin-left:4px}
+.w-rest .wr-go{background:var(--accent);color:var(--on-accent,#111)}
+.w-rest.over .pr{stroke:#f0a040}.w-rest.over b{color:#f0a040}
+@media (prefers-reduced-motion:reduce){.g-ring .br{animation:none}}
 .g-rest{text-align:center;padding:20px 0;flex:1}.g-rest-num{font-size:64px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent);margin:6px 0 12px}
 .g-big{font-size:24px;font-weight:800;text-align:center;margin:20px 0 6px}
 .g-alt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px;margin-bottom:6px;border:1px solid var(--border);border-radius:12px;background:var(--surface);flex-wrap:wrap}
@@ -911,6 +985,7 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);}
   .bottomnav{z-index:60;}
   .overlay{bottom:calc(58px + env(safe-area-inset-bottom,0px));padding:10px 6px;}
   .modal{padding:14px 12px;margin:0 0 20px;}
+  .w-bar{margin:-14px -12px 6px}
   .set-row{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 32px;}
   .set-row .set-note{grid-column:2/4;grid-row:2;}
   .set-row.cardio{grid-template-columns:28px repeat(3,minmax(0,1fr)) 32px;}
@@ -1472,6 +1547,25 @@ const Storage = (function(){
       if(!syncAll.warned){ syncAll.warned = true; toast('Не удалось сохранить на сервер: '+(e.message||e)+'. Повторим автоматически.'); setTimeout(()=>{ syncAll.warned=false; save(); }, 8000); } }
   }
   function isGlobalExercise(e){ return e.ownerId === null || e.ownerId === undefined; }
+  // идущая тренировка: подтягиваем правки с другого устройства (телефон ↔ компьютер). Свои неотправленные правки не перетираем.
+  async function pullLive(ids){
+    if(!client || isOffline() || !ids.length) return [];
+    const {data, error} = await client.from('workouts').select('*').in('id', ids); if(error || !data) return [];
+    const changed = [];
+    data.forEach(r=>{
+      const remote = workoutToDb(workoutFromDb(r)), rs = JSON.stringify(remote);
+      const si = snapshot.workouts.findIndex(x=>x.id===r.id), snap = si>=0 ? JSON.stringify(snapshot.workouts[si]) : null;
+      if(snap === rs) return;                                            // на сервере ничего нового
+      const li = DB.workouts.findIndex(x=>x.id===r.id);
+      if(li>=0 && snap && JSON.stringify(workoutToDb(DB.workouts[li])) !== snap) return;   // у нас есть неотправленное — сначала отправим своё
+      const w = workoutFromDb(r);
+      if(li>=0) DB.workouts[li] = w; else DB.workouts.push(w);
+      if(si>=0) snapshot.workouts[si] = remote; else snapshot.workouts.push(remote);
+      changed.push(r.id);
+    });
+    if(changed.length) persist();
+    return changed;
+  }
 
   // резервная копия: только свои данные (тренировки, шаблоны, свои упражнения, вес, личные данные, активность, питание)
   async function backupObject(){
@@ -1545,7 +1639,7 @@ const Storage = (function(){
   const flush = ()=>{ clearTimeout(saveTimer); return syncAll(); };
   // настройки упрощённого режима (уровень, программа) — в profiles.coach; нет колонки (не выполнен stage27) — остаются в браузере
   function saveCoach(c){ const cl = Auth.getClient(); if(!cl || !selfId) return; cl.from('profiles').update({coach:c}).eq('id', selfId).then(()=>{}, ()=>{}); }
-  return { workoutFromDb, exerciseFromDb, load, save, flush, saveCoach, bootOffline, persistNow, reloadSocial, exportJSON, importJSON, uid: ()=> (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2,10)) };
+  return { workoutFromDb, exerciseFromDb, load, save, flush, pullLive, saveCoach, bootOffline, persistNow, reloadSocial, exportJSON, importJSON, uid: ()=> (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2,10)) };
 })();
 
 /* ===================== CALC MODULE (tonnage) ===================== */
@@ -2188,6 +2282,17 @@ const PRESET_THEMES = [
     D:{bg:'#09090A', surface:'#151517', surface2:'#202023', border:'#2B2B2F'}},
   {id:'lw-cherry', design:'lw', brand:true, forceDark:true, name:'Чистая вишня', kind:'Light Weight', accent:'#650E15', accent2:'#4B0A0E', dark:'#650E15', on:'#000000',
     D:{bg:'#141213', surface:'#211D1F', surface2:'#2B2629', border:'#342E31'}},
+  // светлые варианты фирменных тем: те же кнопки, что в тёмных
+  {id:'lw-champagne-l', design:'lw', brand:true, forceLight:true, name:'Шампань светлая', kind:'Light Weight · светлая', accent:'#C9AE84', accent2:'#650E15', dark:'#C9AE84', on:'#2A1F14',
+    L:{bg:'#F6F2EC', surface:'#FFFFFF', surface2:'#EFE9E0', border:'#E3DBCF'}, D:{bg:'#F6F2EC', surface:'#FFFFFF', surface2:'#EFE9E0', border:'#E3DBCF'}},
+  {id:'lw-copper-l', design:'lw', brand:true, forceLight:true, name:'Медь светлая', kind:'Light Weight · светлая', accent:'#C27C48', accent2:'#650E15', dark:'#C27C48', on:'#FFFFFF',
+    L:{bg:'#F7F1EC', surface:'#FFFFFF', surface2:'#F0E6DD', border:'#E6D8CB'}, D:{bg:'#F7F1EC', surface:'#FFFFFF', surface2:'#F0E6DD', border:'#E6D8CB'}},
+  {id:'lw-lavender-l', design:'lw', brand:true, forceLight:true, name:'Лаванда светлая', kind:'Light Weight · светлая', accent:'#6F67E0', accent2:'#650E15', dark:'#6F67E0', on:'#FFFFFF',
+    L:{bg:'#F3F2FA', surface:'#FFFFFF', surface2:'#E9E8F6', border:'#DCDAEE'}, D:{bg:'#F3F2FA', surface:'#FFFFFF', surface2:'#E9E8F6', border:'#DCDAEE'}},
+  {id:'lw-ice-l', design:'lw', brand:true, forceLight:true, name:'Лёд светлый', kind:'Light Weight · светлая', accent:'#2F8FB8', accent2:'#650E15', dark:'#2F8FB8', on:'#FFFFFF',
+    L:{bg:'#F0F5F8', surface:'#FFFFFF', surface2:'#E4EDF2', border:'#D5E2EA'}, D:{bg:'#F0F5F8', surface:'#FFFFFF', surface2:'#E4EDF2', border:'#D5E2EA'}},
+  {id:'lw-cherry-l', design:'lw', brand:true, forceLight:true, name:'Вишня светлая', kind:'Light Weight · светлая', accent:'#650E15', accent2:'#4B0A0E', dark:'#650E15', on:'#FFFFFF',
+    L:{bg:'#F7F2F2', surface:'#FFFFFF', surface2:'#F0E6E6', border:'#E6D6D7'}, D:{bg:'#F7F2F2', surface:'#FFFFFF', surface2:'#F0E6E6', border:'#E6D6D7'}},
   // R7 светло-серая фирменная: фон #F2F2F0, белые плашки с рамкой, графитовые кнопки, логотип — наш красный
   {id:'lw-light', design:'lw', brand:true, forceLight:true, name:'Светло-серая', kind:'Light Weight · светлая', accent:'#2B2B2F', accent2:'#650E15', dark:'#2B2B2F', on:'#FFFFFF',
     L:{bg:'#F2F2F0', surface:'#FFFFFF', surface2:'#ECECE9', border:'#DFDFDA'}, D:{bg:'#F2F2F0', surface:'#FFFFFF', surface2:'#ECECE9', border:'#DFDFDA'}},
@@ -2389,6 +2494,7 @@ function renderMain(){
   requestAnimationFrame(()=>{ window.scrollTo(0, same ? y : 0); if(same) keepAnchor();
     m.querySelectorAll('.ach-chips').forEach((el,i)=>{ if(hx[i]) el.scrollLeft = hx[i];
       const on = el.querySelector('.on'); if(on && (on.offsetLeft < el.scrollLeft || on.offsetLeft+on.offsetWidth > el.scrollLeft+el.clientWidth)) el.scrollLeft = on.offsetLeft - 8; }); });
+  const keepX = [...m.querySelectorAll('[data-keepx]')].map(e=>[e.dataset.keepx, e.scrollLeft]);
   if(State.view!=='calendar') m.style.minHeight = '';
   if(State.view==='calendar'){ m.innerHTML = viewCalendar(); fitCalTitle(); requestAnimationFrame(calCollapseInit); if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ fitCalTitle(); calCollapseInit(); }); }
   else if(State.view==='history') m.innerHTML = viewHistory();
@@ -2405,6 +2511,7 @@ function renderMain(){
   else if(State.view==='admin') m.innerHTML = viewAdmin();
   else if(State.view==='food') m.innerHTML = viewFood();
   applyTheme();
+  keepX.forEach(([k,x])=>{ const e = m.querySelector(`[data-keepx="${k}"]`); if(e) e.scrollLeft = x; });   // полоса палитры не прыгает в начало
   hydrateCertImages();
 }
 
@@ -2601,7 +2708,7 @@ function dayPanel(ds, noTitle){
       ${State.pickDay?`<div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:8px">${P.days.map(x=>`<button class="btn sm" data-gm="start" data-day="${x.id}">${esc(x.title)}</button>`).join('')}</div>`:''}`
       : c.minimal && !P && ds===today ? `<div class="dp-prog"><div><b>${trn('Программа не выбрана')}</b><span class="muted">${trn('приложение подскажет упражнения и веса')}</span></div><button class="btn sm primary" data-gm="ask">Выбрать</button></div>` : ''}
     ${!items.length && !nd ? `<div class="dp-empty muted">${ds<today?'Тренировок не было':'Нет тренировок в этот день'}</div>` : ''}
-    <div class="dp-actions"><button class="btn primary" data-add-day="${ds}">+ тренировку</button><button class="btn" data-nav="templates">Шаблон</button></div>
+    <div class="dp-actions"><button class="btn primary" data-add-day="${ds}">+ тренировку</button><button class="btn" data-nav="templates">Шаблон</button>${ds===dstr(new Date())?`<button class="btn" data-ivl-open="${ds}">⏱ ${trn('Интервалы')}</button>`:''}</div>
   </div>`;
 }
 function viewCalendar(){
@@ -2627,7 +2734,7 @@ function viewCalendar(){
     body = `<div class="mcal-wrap"><div class="mcal"><div class="mc-top"><button class="mc-arr" data-cal-nav="prev" aria-label="prev">‹</button>${(()=>{ const td = new Date(), monday = x => { const q = parseD(x); q.setDate(q.getDate()-(q.getDay()+6)%7); return dstr(q); };
       const away = y!==td.getFullYear() || m!==td.getMonth() || monday(sel)!==monday(today);
       return `<div class="mc-ttl ${away?'mc-away':''}" data-cal-nav="today"><b class="cal-title" data-no-tr>${header}</b>${away ? `<span class="mc-today" role="button" aria-label="${trn('К сегодняшнему дню')}"><small>${trn('СЕГ')}</small>${td.getDate()}</span>` : ''}</div>`; })()}<button class="mc-arr" data-cal-nav="next" aria-label="next">›</button></div><div class="mc-head">${WEEKDAYS.map(w=>`<span>${w}</span>`).join('')}</div><div class="mc-gbox"><div class="mc-grid">${cells}</div></div>
-      <div class="mc-legend"><span><i class="lg-w" style="background:${pColor(selfParticipantId())}"></i>${trn('тренировка')}</span><span><i class="lg-s"></i>${TT('шаги ≥ {n}', {n:fmtNum(stepsGoal())})}</span><span><i class="lg-n"></i>${trn('без активности')}</span></div></div></div>
+      <div class="mc-legend"><span><i class="lg-w" style="background:${pColor(selfParticipantId())}"></i>${trn('тренировка')}</span><span><i class="lg-s"></i>${TT('шаги ≥ {n}', {n:fmtNum(stepsGoal())})}</span><span><i class="lgx-n"></i>${trn('без активности')}</span></div></div></div>
       ${daySummary(sel)}
       ${dayPanel(sel)}`;
   } else if(State.calMode==='week'){
@@ -2799,28 +2906,38 @@ function renderModalInner(root){
   else if(State.modal.kind==='onboard') root.innerHTML = renderOnboarding();
   else if(State.modal.kind==='guidedWhy') root.innerHTML = renderGuidedWhy();
   else if(State.modal.kind==='links') root.innerHTML = renderLinksModal();
+  else if(State.modal.kind==='actFull') root.innerHTML = renderActFull();
+  else if(State.modal.kind==='ivl') root.innerHTML = renderIvl();
+  if(Rest.t) Rest.draw();   // отдых в шапке тренировки переживает перерисовку
 }
 
 // тренер: переключение между своей тренировкой и тренировками подопечных за тот же день — прямо в редакторе (до 3 подопечных)
-function switchPeople(w){
+function myTraineeIds(){
   const me = selfParticipantId();
-  const ids = [...new Set((DB.trainerLinks||[]).filter(l=>l.trainer_id===me && l.active!==false && (l.status||'accepted')==='accepted').map(l=>l.trainee_id))]
+  return [...new Set((DB.trainerLinks||[]).filter(l=>l.trainer_id===me && l.active!==false && (l.status||'accepted')==='accepted').map(l=>l.trainee_id))]
     .filter(id=>(DB.participants||[]).some(p=>p.id===id));
+}
+// в переключателе — только те, у кого тренировка на этот день уже запущена (и не завершена), + текущий человек и «Я»
+function switchPeople(w){
+  const me = selfParticipantId(), ids = myTraineeIds();
   if(!ids.length) return [];
-  const busy = id => DB.workouts.some(x=>x.participantId===id && x.date===w.date) ? 1 : 0;
-  let pick = ids.sort((a,b)=>busy(b)-busy(a) || String(pName(a)).localeCompare(String(pName(b)))).slice(0,3);
-  if(w.participantId!==me && !pick.includes(w.participantId)) pick = [w.participantId, ...pick.slice(0,2)];
-  return [me, ...pick];
+  const live = id => DB.workouts.some(x=>x.participantId===id && x.date===w.date && x.startedAt && x.status!=='done');
+  const list = ids.filter(id=>live(id) || id===w.participantId || (State.tswAdded||[]).includes(id));
+  return [me, ...list];
 }
 function traineeSwitch(w){
-  const list = switchPeople(w); if(list.length < 2) return '';
-  return `<div class="tsw" role="tablist">${list.map(id=>{ const p = (DB.participants||[]).find(x=>x.id===id) || {}, on = id===w.participantId;
+  const ids = myTraineeIds(); if(!ids.length) return '';
+  const list = switchPeople(w), more = ids.filter(id=>!list.includes(id));
+  const chip = id => { const p = (DB.participants||[]).find(x=>x.id===id) || {}, on = id===w.participantId;
     const has = DB.workouts.find(x=>x.participantId===id && x.date===w.date);
-    return `<button class="tsw-b ${on?'on':''}" data-tsw="${id}" role="tab" aria-selected="${on}"><i style="background:${p.color||'var(--accent)'}"></i><span>${id===selfParticipantId()?trn('Я'):esc(String(p.name||'').split(' ')[0].slice(0,14))}</span>${has&&!on?`<u class="${has.status==='done'?'d':has.startedAt?'g':''}"></u>`:''}</button>`; }).join('')}</div>`;
+    return `<button class="tsw-b ${on?'on':''}" data-tsw="${id}" role="tab" aria-selected="${on}"><i style="background:${p.color||'var(--accent)'}"></i><span>${id===selfParticipantId()?trn('Я'):esc(String(p.name||'').split(' ')[0].slice(0,14))}</span>${has&&!on?`<u class="${has.status==='done'?'d':has.startedAt?'g':''}"></u>`:''}</button>`; };
+  return `<div class="tsw" role="tablist">${list.map(chip).join('')}${more.length?`<button class="tsw-b tsw-add" data-tsw-add="1" title="${trn('Добавить на тренировку')}" aria-label="${trn('Добавить на тренировку')}">+</button>`:''}</div>
+    ${State.tswPick ? `<div class="tsw-pick">${more.map(id=>{ const p = (DB.participants||[]).find(x=>x.id===id)||{}; return `<button class="tsw-b" data-tsw="${id}"><i style="background:${p.color||'var(--accent)'}"></i><span>${esc(String(p.name||''))}</span></button>`; }).join('')}</div>` : ''}`;
 }
 function pName(id){ const p = (DB.participants||[]).find(x=>x.id===id); return p ? p.name : ''; }
 function switchTrainee(pid){
-  const m = State.modal; if(!m || m.kind!=='workout' || m.w.participantId===pid) return;
+  State.tswPick = false; State.tswAdded = [...new Set([...(State.tswAdded||[]), pid])];
+  const m = State.modal; if(!m || m.kind!=='workout' || m.w.participantId===pid){ renderModal(); return; }
   const date = m.w.date; autosaveWorkout(true);
   const ws = DB.workouts.filter(x=>x.participantId===pid && x.date===date);
   const pickW = ws.find(x=>x.startedAt && x.status!=='done') || ws.find(x=>x.status!=='done') || ws[ws.length-1];
@@ -2833,12 +2950,13 @@ function renderWorkoutModal(){
   const total = Calc.workoutTonnage(w);
   const mg = Calc.muscleBreakdown(w, DB.exercises);
   return `<div class="overlay" data-close-overlay="1"><div class="modal" data-stop>
+    <div class="w-bar"><button class="w-xb" data-close-editor="1" title="${trn('Закрыть')}" aria-label="${trn('Закрыть')}">✕</button>
+      <span class="w-bar-r">${w.status==='done' ? '' : plannedLock(w) ? `<button class="btn w-play w-lock" data-gm="go" title="Тренировка запланирована"><span class="w-play-ico">🔒</span><span><small>Запланирована</small><br>${esc(plannedLock(w))}</span></button>` : `<button class="btn primary w-play" data-gm="go"><span class="w-play-ico">${PLAY_ICO}</span><span>${w.startedAt?'Продолжить':'Начать'}</span></button>`}</span></div>
     <div class="w-head">
-      <div class="w-head-l"><button class="btn sm ghost w-x" data-close-editor="1" title="Закрыть">✕</button>
+      <div class="w-head-l">
         <h2 style="margin:0">${isNew?'Новая тренировка':'Редактирование'}</h2>
         <span class="muted autosave-note">✓ сохраняется автоматически</span>
         <span class="pill ${w.status==='done'?'st-done':'st-plan'}">${w.status==='done'?'выполнена':w.startedAt?'идёт':(w.date>dstr(new Date())?'запланирована':'не завершена')}</span></div>
-      ${w.status==='done' ? '' : plannedLock(w) ? `<button class="btn w-play w-lock" data-gm="go" title="Тренировка запланирована"><span class="w-play-ico">🔒</span><span><small>Запланирована</small><br>${esc(plannedLock(w))}</span></button>` : `<button class="btn primary w-play" data-gm="go"><span class="w-play-ico">${PLAY_ICO}</span><span>${w.startedAt?'Продолжить':'Начать'}</span></button>`}
     </div>
     ${traineeSwitch(w)}
     ${w.startedAt?`<div class="muted w-times">⏱ ${esc(TT('Начало {a}', {a:fmtClock(w.startedAt)}))}${w.finishedAt?' · '+esc(TT('окончание {b} · {m} мин', {b:fmtClock(w.finishedAt), m:w.duration||''})):''}</div>`:''}
@@ -2875,16 +2993,12 @@ function renderWorkoutModal(){
     </div>
 
     <div class="field" style="margin-top:10px"><label>Заметки</label><textarea data-w="notes">${esc(w.notes||'')}</textarea></div>
-    <div class="field"><label>Результат / самочувствие</label><div class="res-row"><input type="text" data-w="result" value="${esc(w.result||'')}"><button class="res-ok" data-result-ok="1" title="Сохранить" aria-label="Сохранить">${ICON('check','flat')}</button></div></div>
-    ${w.status==='done' ? `<button class="btn finish big-finish resend-btn" data-finish-workout="1">${ICON('send','flat')+' '+trn('Отправить итог в бот ещё раз')}</button>` : ''}
-
-    <div class="w-actions">
-      ${w.status!=='done' && (w.startedAt || (w.date===dstr(new Date()) && hasFilledSets(w))) ? `<button class="btn finish big-finish" data-finish-workout="1">${ICON('check','flat')+' '+trn('Завершить тренировку')}</button>` : ''}
-      <div class="w-actions-row w-actions-3">
-        ${!isNew?'<button class="btn danger w-ico" data-delete-workout="1" title="Удалить тренировку">🗑</button>':''}
-        <button class="btn primary w-close" data-close-editor="1">Закрыть</button>
-        <button class="btn w-ico" data-save-as-template="1" title="Сохранить в шаблоны">${ICON('star','flat')}</button>
-      </div>
+    <div class="field"><label>Результат / самочувствие</label>${moodRow(w, 'data-mood')}<div class="res-row"><input type="text" data-w="result" value="${esc(w.result||'')}"><button class="res-ok" data-result-ok="1" title="Сохранить" aria-label="Сохранить">${ICON('check','flat')}</button></div></div>
+    ${w.status==='done' ? `<button class="btn finish big-finish resend-btn" data-finish-workout="1">${ICON('send','flat')+' '+trn('Отправить итог в бот ещё раз')}</button>`
+      : (w.startedAt || (w.date===dstr(new Date()) && hasFilledSets(w))) ? `<button class="btn finish big-finish resend-btn" data-finish-workout="1">${ICON('check','flat')+' '+trn('Завершить тренировку')}${w.participantId!==selfParticipantId()?' · '+esc(String(pName(w.participantId)||'').split(' ')[0]):''}</button>` : ''}
+    <div class="w-foot">
+      <button class="btn w-ico" data-save-as-template="1" title="Сохранить в шаблоны">${ICON('star','flat')} ${trn('В шаблоны')}</button>
+      ${!isNew?`<button class="btn w-ico w-del" data-delete-workout="1" title="Удалить тренировку">🗑 ${trn('Удалить')}</button>`:''}
     </div>
   </div></div>`;
 }
@@ -2944,7 +3058,7 @@ function renderBlockCard(b,bi,w,units){
         <span class="muted" data-live="bt${bi}">${nf(convW(bTon,units))} ${unitLabel(units)}</span>
         <button class="btn sm ghost mv" data-move-block="${bi}.-1" title="Выше" ${bi===0?'disabled':''}>↑</button>
         <button class="btn sm ghost mv" data-move-block="${bi}.1" title="Ниже" ${bi===w.blocks.length-1?'disabled':''}>↓</button>
-        <button class="btn sm danger" data-remove-block="${bi}">✕</button>
+        <button class="ex-x" data-remove-block="${bi}" title="${trn('Убрать блок')}" aria-label="${trn('Убрать блок')}">✕</button>
       </div>
     </div>
     ${b.kind==='superset'?`<div class="ss-pair">${names.length?names.map((n,i)=>`<span class="ss-tag">${L}${i+1}</span> ${esc(n)}`).join(' <b>+</b> '):'Добавьте 2–3 упражнения — они выполняются подряд без отдыха'}</div>`:''}
@@ -2969,6 +3083,8 @@ function renderExerciseCard(ex,bi,ei,w,units){
   const nEx = b.exercises.length, first = bi===0 && ei===0, last = bi===w.blocks.length-1 && ei===nEx-1;
   const bestTxt = best ? (isCardio ? `${fmtNum(+best.set.distance||0)} км${best.set.time?` за ${best.set.time} мин`:''}` : `${convW(best.set.weight,units)}×${best.set.reps}`) : '';
   return `<div class="ex-card ${isDrop?'dropset':''}" data-ex="${bi}.${ei}">
+    <button class="ex-x ex-x-corner" data-remove-exercise="${bi}.${ei}" title="Убрать упражнение" aria-label="Убрать упражнение">✕</button>
+    <button class="ex-x ex-note-b ${ex.note?'on':''}" data-ex-note-open="${bi}.${ei}" title="${trn('Заметка к упражнению')}" aria-label="${trn('Заметка к упражнению')}">✎</button>
     <div class="row" style="justify-content:space-between">
       <div class="row">${L?`<span class="ss-tag">${L}</span>`:''}${exThumb(info,46)}<b>${esc(info.name)}</b>${isDrop?`<span class="drop-badge">${DROP_IC}${trn('дроп-сет')}</span>`:''}${helpBtn(info.name)}${bestTxt?`<span class="best-pill" title="Лучший подход — ${fmtDateShort(best.date)}">🏆 ${bestTxt}</span>`:''}</div>
       <div class="row">
@@ -2976,9 +3092,11 @@ function renderExerciseCard(ex,bi,ei,w,units){
         ${!isCardio && !isBodyweightEx(info)?`<label class="muted" title="Тоннаж = свой вес + отягощение. Можно просто написать в весе «+4»"><input type="checkbox" data-withbw="${bi}.${ei}" ${ex.withBw?'checked':''}> + свой вес</label>`:''}
         <button class="btn sm ghost mv" data-move-ex="${bi}.${ei}.-1" title="Выше" ${first?'disabled':''}>↑</button>
         <button class="btn sm ghost mv" data-move-ex="${bi}.${ei}.1" title="Ниже" ${last?'disabled':''}>↓</button>
-        <button class="ex-x" data-remove-exercise="${bi}.${ei}" title="Убрать упражнение" aria-label="Убрать упражнение">✕</button>
       </div>
     </div>
+    ${(()=>{ const k = bi+'.'+ei, open = State.exNoteOpen===k, pn = ex.note ? '' : lastExNote(ex.exerciseId, w.participantId, w.id);
+      if(open) return `<textarea class="ex-note-in" data-ex-note="${k}" maxlength="300" placeholder="${esc(pn||trn('Заметка: сиденье 4, хват шире…'))}">${esc(ex.note||'')}</textarea>`;
+      return ex.note ? `<div class="ex-note" data-ex-note-open="${k}">✎ ${esc(ex.note)}</div>` : pn ? `<div class="ex-note prev" data-ex-note-open="${k}">✎ ${trn('прошлый раз:')} ${esc(pn)}</div>` : ''; })()}
     ${(()=>{ if(isCardio || isStatic || ex.sets.some(setDone) || w.participantId!==selfParticipantId()) return ''; const r = recommendFor(ex.exerciseId, ex.target||'8–12', w.id);
       return r.why && prev ? `<div class="g-why ed-rec">${ICON('bulb','flat sm')} ${r.weight>0?`<b data-no-tr>${nf(convW(r.weight,units))} ${u}</b> — `:''}${esc(r.why)}</div>` : ''; })()}
     ${prev?`<div class="muted"><span>Пред.:</span> <span data-no-tr>${prev.sets.map(s=>isCardio?`${s.time||''}${s.distance?(' '+s.distance+'км'):''}`:`${convW(s.weight,units)}×${s.reps}`).join(', ')} (${fmtDateShort(prev.date)})</span></div>`:''}
@@ -3162,6 +3280,8 @@ function handleModalClick(e, ds){
     if(ds.addBlock!==undefined){ w.blocks.push(blankBlock(ds.addBlock)); renderModal(); return true; }
     if(ds.removeBlock!==undefined){ w.blocks.splice(+ds.removeBlock,1); renderModal(); return true; }
     if(ds.addExercise!==undefined){ modal.pendingBlock = ds.addExercise==='new' ? 'new' : +ds.addExercise; modal.kind='exercisePicker'; modal.query=''; modal._back={w,isNew:modal.isNew,recurRule:modal.recurRule}; renderModal(); return true; }
+    if(ds.mood!==undefined){ const inp = document.querySelector('#modalRoot [data-w=result]'); if(inp) w.result = inp.value.trim(); const was = moodOf(w); setMood(w, was===ds.mood ? '' : ds.mood); autosaveWorkout(); renderModalKeep(); return true; }
+    if(ds.exNoteOpen!==undefined){ State.exNoteOpen = State.exNoteOpen===ds.exNoteOpen ? null : ds.exNoteOpen; renderModalKeep(); if(State.exNoteOpen) setTimeout(()=>{ const t = document.querySelector('#modalRoot [data-ex-note="'+State.exNoteOpen+'"]'); if(t) t.focus(); }, 30); return true; }
     if(ds.removeExercise!==undefined){ const [bi,ei]=pathGet(ds.removeExercise); w.blocks[bi].exercises.splice(ei,1); renderModal(); return true; }
     if(ds.addSet!==undefined){
       const [bi,ei]=pathGet(ds.addSet); const blk=w.blocks[bi];
@@ -3194,6 +3314,7 @@ function handleModalClick(e, ds){
     if(ds.finishWorkout!==undefined){ finishWorkout(); return true; }
     if(ds.resultOk!==undefined){ resultOk(); return true; }
     if(ds.tsw!==undefined){ switchTrainee(ds.tsw); return true; }
+    if(ds.tswAdd!==undefined){ State.tswPick = !State.tswPick; renderModal(); return true; }
     if(ds.step!==undefined){ const p = ds.step.split('.'); stepSet(p.slice(0,3).join('.'), p[3], +p[4]); return true; }
     if(ds.setDone!==undefined){ doneSet(ds.setDone); return true; }
     if(ds.setOpen!==undefined){ const [bi,ei,si] = ds.setOpen.split('.'); const k = setKey(modal.w,bi,ei,si); State.openSets = State.openSets||{}; State.openSets[k] = !State.openSets[k]; modal.curSet = ds.setOpen; renderModalKeep(); return true; }
@@ -3333,6 +3454,20 @@ function handleModalChange(e, ds){
   return false;
 }
 
+// время записи подхода: длительность тренировки = от начала до последнего записанного подхода
+function stampSet(el){
+  const m = State.modal, p = el.dataset.set.split('.'); if(!m || m.kind!=='workout' || el.value.trim()==='') return;
+  const b = m.w.blocks[+p[0]], ex = b && b.exercises[+p[1]], st = ex && ex.sets[+p[2]];
+  if(st && setDoneAny(st)){ const first = !st.at; st.at = new Date().toISOString();
+    if(first && p[3]==='reps' && Rest.t){ const r = Rest.settle(); if(r!=null) st.rest = r; } }
+}
+// заметка к упражнению с прошлой тренировки (настройка тренажёра, хват…)
+function lastExNote(exId, pid, skipId){
+  const ws = DB.workouts.filter(x=>x.id!==skipId && x.participantId===pid).sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||'')));
+  for(const x of ws) for(const b of (x.blocks||[])) for(const e of (b.exercises||[])) if(e.exerciseId===exId && e.note) return e.note;
+  return '';
+}
+function lastSetAt(w){ let t = 0; (w.blocks||[]).forEach(b=>(b.exercises||[]).forEach(ex=>(ex.sets||[]).forEach(s=>{ const v = s.at ? Date.parse(s.at) : 0; if(v>t) t = v; }))); return t; }
 // записали повторения подхода (поле покинули) — сам запускается отдых блока; в суперсете/круговой — после последнего упражнения круга
 function restAfterSet(el){
   const m = State.modal, parts = el.dataset.set.split('.');
@@ -3447,7 +3582,9 @@ async function finishWorkout(){
   if(!w.startedAt && !w.finishedAt && !(Number(w.duration)>0) && w.status!=='done' && w.date===dstr(new Date()) && /^\d{1,2}:\d{2}/.test(w.time||'')){
     const [h,mi] = w.time.split(':').map(Number), st = parseD(w.date); st.setHours(h, mi, 0, 0); const mins = (Date.now()-st)/60000;
     if(mins > 0 && mins <= 360) w.startedAt = st.toISOString(); }
-  if(w.startedAt && !w.finishedAt){ w.finishedAt = new Date().toISOString(); w.duration = Math.max(1, Math.round((Date.parse(w.finishedAt)-Date.parse(w.startedAt))/60000)); }
+  if(w.startedAt && !w.finishedAt){ const ls = lastSetAt(w), st0 = Date.parse(w.startedAt);
+    // конец — время последнего записанного подхода (если он позже начала), иначе — момент нажатия «Завершить»
+    w.finishedAt = new Date(ls > st0 ? ls : Date.now()).toISOString(); w.duration = Math.max(1, Math.round((Date.parse(w.finishedAt)-st0)/60000)); }
   if(w.shared===undefined || w.shared===null) w.shared = !!coach().shareAll;   // показ друзьям — по настройке в профиле
   w.status = 'done';
   const idx = DB.workouts.findIndex(x=>x.id===w.id); if(idx<0) DB.workouts.push(w); else DB.workouts[idx]=w;
@@ -3830,24 +3967,13 @@ function viewParticipants(){
   const offers = (DB.trainerLinks||[]).filter(l=>l.trainee_id===me && l.status==='pending');
   const nameOf = id => (F.find(f=>f.other_id===id)||{}).name || 'Участник';
   return `<div class="topbar"><h2>Участники</h2></div>
-  <div class="grid2" style="margin-bottom:10px">
-    <div class="card">
-      <h3>Мой код</h3>
-      <div class="muted">Скопируйте и отправьте другу в Telegram — он вставит код у себя.</div>
-      <div class="row" style="margin-top:8px;flex-wrap:wrap">
-        <code class="invite-code grow">${esc(DB.me.inviteCode||'—')}</code>
-        <button class="btn primary" data-copy-code="1">Скопировать</button>
-      </div>
-    </div>
-    <div class="card">
-      <h3>Добавить участника</h3>
-      <div class="muted">Вставьте код, который прислал друг.</div>
-      <div class="row" style="margin-top:8px;flex-wrap:wrap">
-        <input type="text" id="friendCode" class="grow" placeholder="Код друга" autocomplete="off" style="flex:1 1 100%;min-width:0;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--surface)">
-        <button class="btn" data-paste-code="1">Вставить</button>
-        <button class="btn primary" data-add-friend="1">Добавить</button>
-      </div>
-    </div>
+  <div class="card fr-card" style="margin-bottom:10px">
+    <div class="fr-btns"><button class="btn ${State.frPanel==='code'?'primary':''}" data-fr-panel="code">${trn('Мой код')}</button><button class="btn ${State.frPanel==='add'?'primary':''}" data-fr-panel="add">${trn('Добавить друга')}</button></div>
+    ${State.frPanel==='code' ? `<div class="fr-panel"><div class="muted">${trn('Скопируйте и отправьте другу в Telegram — он вставит код у себя.')}</div>
+      <div class="row" style="margin-top:8px;flex-wrap:nowrap;gap:8px"><code class="invite-code grow">${esc(DB.me.inviteCode||'—')}</code><button class="btn primary" data-copy-code="1">${trn('Копировать')}</button></div></div>` : ''}
+    ${State.frPanel==='add' ? `<div class="fr-panel"><div class="muted">${trn('Вставьте код, который прислал друг.')}</div>
+      <div class="row" style="margin-top:8px;flex-wrap:nowrap;gap:6px"><input type="text" id="friendCode" class="grow" placeholder="${trn('Код друга')}" autocomplete="off" style="flex:1 1 auto;min-width:0;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--surface)">
+        <button class="btn" data-paste-code="1">${trn('Вставить')}</button><button class="btn primary" data-add-friend="1">${trn('Добавить')}</button></div></div>` : ''}
   </div>
   ${incoming.length||offers.length?`<div class="card" style="margin-bottom:10px"><h3>Ждут вашего ответа</h3>
     ${incoming.map(f=>`<div class="req-row"><span class="grow"><b>${esc(f.name)}</b> <span class="muted">хочет добавить вас в участники</span></span>
@@ -3860,20 +3986,40 @@ function viewParticipants(){
   ${outgoing.length?`<div class="card" style="margin-bottom:10px"><h3>Отправленные заявки</h3>
     ${outgoing.map(f=>`<div class="req-row"><span class="grow"><b>${esc(f.name)}</b> <span class="muted">ещё не подтвердил</span></span>
       <button class="btn sm" data-remove-friend="${f.other_id}">Отменить</button></div>`).join('')}</div>`:''}
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">
+  ${leagueCard()}
+  <div class="card fr-list">
   ${DB.participants.map(p=>{
-    const wCount = DB.workouts.filter(w=>w.participantId===p.id).length;
+    // update40: сколько тренировок проведено за последние 30 дней (запланированные не считаем)
+    const from30 = dstr(new Date(Date.now()-29*864e5)), wCount = DB.workouts.filter(w=>w.participantId===p.id && w.status==='done' && w.date>=from30).length;
     const canSee = p.id===me || (linkWith(p.id).asTrainer||{}).active;
-    return `<div class="card" data-open-participant="${p.id}" style="cursor:pointer">
+    return `<div class="fr-row" data-open-participant="${p.id}" style="cursor:pointer">
       <div class="row">${p.id===me || (linkWith(p.id).asTrainer||{}).active ? `<button class="color-dot cd-btn ${State.colorOpen===p.id?'on':''}" style="background:${colorBg(p.id===me ? (coach().myColor||p.color) : p.color)}" data-color-open="${p.id}" title="Изменить цвет"></button>` : `<span class="color-dot" style="background:${colorBg(p.color)}"></span>`}<b>${esc(p.name)}</b></div>
-      <div class="muted">${canSee? wCount+' тренировок' : 'тренировки видны только тренеру'}</div>
-      <div style="margin-top:4px">${roleBadges(p.id)}</div>
+      <div class="fr-meta">${roleBadges(p.id)}</div>
+      <span class="fr-right muted">${canSee ? `<b data-no-tr>${wCount}</b> ${trn(plural(wCount,'тренировка','тренировки','тренировок'))}<br><small>${trn('за 30 дней')}</small>` : ''}</span>
       ${State.colorOpen!==p.id ? '' : p.id===me ? `<div class="swatches" title="Ваш цвет в календаре">${[''].concat(TRAINEE_COLORS).map(c=>`<span class="swatch ${(coach().myColor||'')===c?'on':''} ${c?'':'sw-def'}" style="background:${c?colorBg(c):'var(--work,var(--accent))'}" data-self-color="${c}" title="${c?'':'по умолчанию (зелёный)'}"></span>`).join('')}</div>`
         : (linkWith(p.id).asTrainer||{}).active?`<div class="swatches" title="Цвет в вашем календаре">${TRAINEE_COLORS.map(c=>`<span class="swatch ${p.color===c?'on':''}" style="background:${colorBg(c)}" data-trainee-color="${linkWith(p.id).asTrainer.id}|${c}"></span>`).join('')}</div>`:''}
     </div>`;
   }).join('')}
   </div>`;
 }
+// update40: гонка шагов недели с друзьями (rpc friends_steps_week; кто скрыл шаги — не виден)
+function leagueCard(){
+  const off = State.lgOff||0, mon = parseD(weekKeyOf(dstr(new Date()))); mon.setDate(mon.getDate()+7*off); const from = dstr(mon), key = from;
+  State.league = State.league || {};
+  const L = State.league[key];
+  if(L===undefined){ State.league[key] = 'loading'; const c = Auth.getClient(); if(c) c.rpc('friends_steps_week', {p_from: from}).then(({data, error})=>{ State.league[key] = error ? 'n/a' : (data||[]); if(State.view==='participants') renderMain(); }, ()=>{ State.league[key] = 'n/a'; }); }
+  if(L==='n/a') return '';
+  const list = Array.isArray(L) ? L : [], mx = Math.max(1, ...list.map(x=>+x.steps||0)), medal = ['🥇','🥈','🥉'];
+  const to = new Date(mon); to.setDate(to.getDate()+6);
+  const rows = !Array.isArray(L) ? `<div class="muted">${trn('Загрузка…')}</div>` : list.length < 2 ? `<div class="muted" style="font-size:13px">${trn('Добавьте друзей — и соревнуйтесь, кто больше пройдёт за неделю. Итоги — в понедельник в чате с ботом.')}</div>`
+    : list.map((x,i)=>`<div class="lg-row ${x.me?'me':''}"><span class="lg-p">${medal[i]||i+1}</span><span class="lgx-n">${esc(x.name||'')}</span><span class="lg-b"><i style="width:${Math.round((+x.steps||0)/mx*100)}%"></i></span><b data-no-tr>${nf(+x.steps||0)}</b></div>`).join('');
+  return `<div class="card lg-card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h3 style="margin:0">👟 ${trn('Гонка шагов')}</h3>
+    <span class="row" style="gap:4px;flex-wrap:nowrap"><button class="btn sm ghost" data-lg="-1">‹</button><span class="muted" style="font-size:12.5px;white-space:nowrap">${off===0?trn('эта неделя'):fmtDateShort(from)+' – '+fmtDateShort(dstr(to))}</span><button class="btn sm ghost" data-lg="1" ${off>=0?'disabled':''}>›</button></span></div>
+    <div style="margin-top:8px">${rows}</div>
+    <label class="row" style="gap:8px;margin-top:10px;font-size:12.5px;color:var(--muted)"><input type="checkbox" data-lg-hide="1" ${coach().stepsHide?'checked':''}> ${trn('Скрыть мои шаги от друзей')}</label></div>`;
+}
+document.addEventListener('click', e=>{ const b = e.target.closest('[data-lg]'); if(b && !b.disabled){ State.lgOff = Math.min(0, (State.lgOff||0) + (+b.dataset.lg)); renderMain(); return; }
+  const h = e.target.closest('[data-lg-hide]'); if(h){ const c = coach(); c.stepsHide = !!h.checked || undefined; if(!c.stepsHide) delete c.stepsHide; saveCoach(); State.league = {}; toast(h.checked ? trn('Друзья не видят ваши шаги') : trn('Друзья видят ваши шаги в гонке')); } });
 function viewFriendProfile(p){
   const {asTrainee, asTrainer} = linkWith(p.id);
   return `<div class="topbar"><button class="btn ghost" data-back-participants="1">← Назад</button><h2>${esc(p.name)}</h2></div>
@@ -3937,6 +4083,14 @@ function monthKeyOf(ds){ return ds.slice(0,7); }
 function groupSumBy(workouts, keyFn){ const m={}; workouts.forEach(w=>{ const k=keyFn(w.date); m[k]=(m[k]||0)+Calc.workoutTonnage(w); }); return m; }
 function avgOfValues(obj){ const vals=Object.values(obj); return vals.length? vals.reduce((a,b)=>a+b,0)/vals.length : 0; }
 
+// свёрнутый раздел профиля: внутри — обычная карточка без своего заголовка
+function pf(key, title, html){
+  if(!html) return '';
+  const open = !!(State.pf||{})[key];
+  return `<details class="fold pfold" data-pf="${key}" ${open?'open':''}><summary class="fold-sum">${title}</summary><div class="fold-body fold-flat">${html}</div></details>`;
+}
+document.addEventListener('toggle', e=>{ const d = e.target; if(!d.matches || !d.matches('details[data-pf]')) return; State.pf = State.pf || {}; State.pf[d.dataset.pf] = d.open; }, true);
+document.addEventListener('click', e=>{ const b = e.target.closest('[data-mem-edit]'); if(!b) return; const c = b.closest('.mem-card'); c.querySelector('.mem-edit').classList.toggle('hidden'); c.querySelector('.mem-view').classList.toggle('hidden'); });
 function viewParticipantProfile(pid){
   const p = DB.participants.find(x=>x.id===pid);
   if(!p) { State.participantProfile=null; return viewParticipants(); }
@@ -3961,19 +4115,23 @@ function viewParticipantProfile(pid){
     <div><div class="muted">Общий тоннаж</div><div class="big" style="font-size:20px;font-weight:700">${nf(convW(totalT,units))} ${unitLabel(units)}</div></div>
     <div><div class="muted">Цвет</div><span class="color-dot" style="background:${colorBg(p.color)}"></span></div>
   </div>
-  ${p.id===selfParticipantId() ? `<div class="row" style="margin-bottom:10px">
+  ${p.id===selfParticipantId() ? `<div class="row pname-row" style="margin-bottom:10px">
     <input type="text" id="editPname" value="${esc(p.name)}" style="padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)">
     <select id="editPcolor">${PALETTE.map(c=>`<option value="${c}" ${p.color===c?'selected':''} style="background:${c}">цвет</option>`).join('')}</select>
     <button class="btn sm" data-save-participant="${p.id}">Сохранить</button>
   </div>` : `<div class="row" style="margin-bottom:10px">${roleBadges(p.id)}
     <button class="btn sm" data-drop-link="${linkWith(p.id).asTrainer.id}">Перестать тренировать</button>
     <button class="btn sm ghost del-link" data-remove-friend="${p.id}">Удалить</button></div>`}
-  ${detailsCard(p.id)}
-  ${measCard(p.id)}
-  ${photosCard(p.id)}
-  ${certsCard(p.id)}
-  ${achievementsCard(workouts, p.id)}
-  <div class="card" style="margin-bottom:10px">
+  ${p.id===selfParticipantId() ? `<div class="pf-acts">
+    <button class="btn" data-meas="new">${ICON('mark','flat sm')}<span>${trn('Замеры')}</span></button>
+    <label class="btn" for="progPhotoIn">${ICON('camera','flat sm')}<span>${trn('Фото прогресса')}</span></label>
+    <button class="btn" data-add-cert="1">${ICON('trophy','flat sm')}<span>${trn('Сертификат')}</span></button></div>` : ''}
+  ${pf('details', p.id===selfParticipantId()?trn('Личные данные'):trn('Данные участника'), detailsCard(p.id))}
+  ${pf('meas', trn('Замеры тела'), measCard(p.id))}
+  ${pf('photos', trn('Фото прогресса'), photosCard(p.id))}
+  ${pf('certs', trn('Сертификаты соревнований'), certsCard(p.id))}
+  ${pf('ach', trn('Достижения'), achievementsCard(workouts, p.id))}
+  ${pf('pstat', trn('Личная статистика'), `<div class="card" style="margin-bottom:10px">
     <h3>Личная статистика</h3>
     <table><tbody>
       <tr><td>Лучший тоннаж за тренировку</td><td><b>${nf(convW(bestWorkoutT,units))} ${unitLabel(units)}</b></td></tr>
@@ -3982,10 +4140,10 @@ function viewParticipantProfile(pid){
       <tr><td>Средний тоннаж за месяц</td><td><b>${nf(convW(avgMonthT,units))} ${unitLabel(units)}</b></td></tr>
       ${Object.keys(groupBest).sort((a,b)=>groupBest[b]-groupBest[a]).map(g=>`<tr><td>Лучший тоннаж — ${MG[g]||g}</td><td><b>${nf(convW(groupBest[g],units))} ${unitLabel(units)}</b></td></tr>`).join('') || `<tr><td colspan="2" class="muted">Нет данных по группам мышц</td></tr>`}
     </tbody></table>
-  </div>
-  <table><thead><tr><th>Дата</th><th>Название</th><th>Тоннаж</th></tr></thead><tbody>
+  </div>`)}
+  ${pf('wlist', TT('Тренировки ({n})', {n:workouts.length}), `<table><thead><tr><th>Дата</th><th>Название</th><th>Тоннаж</th></tr></thead><tbody>
   ${workouts.map(w=>`<tr><td>${fmtDateShort(w.date)}</td><td><a href="#" data-open-workout="${w.id}">${esc(w.name)}</a></td><td>${nf(convW(Calc.workoutTonnage(w),units))}</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Нет тренировок</td></tr>'}
-  </tbody></table>`;
+  </tbody></table>`)}`;
 }
 
 /* ===================== STATISTICS VIEW ===================== */
@@ -4005,7 +4163,7 @@ function smoothPath(P){
   return d;
 }
 function glowChart(series, labels, opts){
-  opts = opts||{}; const W = 340, H = opts.H || 150, top = 26, bot = labels && labels.length ? 26 : 8, n = Math.max(...series.map(s=>s.vals.length));
+  opts = opts||{}; const W = opts.W || 340, H = opts.H || 150, top = 26, bot = labels && labels.length ? 26 : 8, n = Math.max(...series.map(s=>s.vals.length));
   if(n < 2) return '';
   const X = i => 14 + i*(W-28)/(n-1), id = 'g'+(++glowId);
   let defs = `<filter id="${id}f" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>`, body = '';
@@ -4029,6 +4187,9 @@ function glowChart(series, labels, opts){
   if(labels && labels.length){ const every = Math.ceil(labels.length/8);
     labels.forEach((l,i)=>{ if(i%every && i!==labels.length-1) return; const on = opts.active===i;
       body += `<rect x="${X(i)-2.5}" y="${H-bot+5}" width="5" height="${on?10:6}" rx="2.5" fill="currentColor" opacity="${on?.9:.35}"/><text x="${X(i)}" y="${H-3}" font-size="10" font-weight="${on?800:600}" text-anchor="middle" fill="currentColor" opacity="${on?.95:.55}">${esc(l)}</text>`; }); }
+  if(opts.hit){ const sw = (W-28)/Math.max(1,n-1); opts.hit.forEach((k,i)=>{ const on = opts.sel===k;
+    if(on) body += `<line x1="${X(i)}" x2="${X(i)}" y1="${top-10}" y2="${H-bot}" stroke="currentColor" opacity=".35" stroke-dasharray="2 3"/>`;
+    body += `<rect x="${(X(i)-sw/2).toFixed(1)}" y="0" width="${sw.toFixed(1)}" height="${H}" fill="transparent" data-act-day="${k}" style="cursor:pointer"/>`; }); }
   return `<svg class="glow-chart" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;overflow:visible"><defs>${defs}</defs>${body}</svg>`;
 }
 const shortD = ds => { const d = parseD(ds); return d.toLocaleDateString(I18N.locale,{weekday:'short'}).replace('.','').slice(0,2); };
@@ -4048,17 +4209,159 @@ function activityCard(pid, list, period){
   const stepDays = sv.filter(v=>v>0), avg = stepDays.length ? Math.round(stepDays.reduce((a,b)=>a+b,0)/stepDays.length) : 0;
   const todayAct = (DB.activity||[]).find(a=>a.user_id===pid && a.date===td);
   const trainedToday = DB.workouts.some(w=>w.participantId===pid && w.date===td && (w.status==='done' || hasFilledSets(w)));
-  return `<div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Активность</h3>
-      <span class="muted"><span>${weekly?'по неделям':'по дням'}</span></span></div>
-    <div style="margin-top:8px">${glowChart([{vals:sv, color:'var(--accent)', color2:'var(--accent)', fmt:v=>TT('{n} шагов', {n:kFmt(v)})}, {vals:tv, color:'var(--work,var(--accent2))', color2:'var(--work,var(--accent2))', fmt:v=>kFmt(convW(v,DB.settings.units))+' '+trn(unitLabel(DB.settings.units))}], keys.map(k=>weekly?fmtDateShort(k):shortD(k)), {H:160, active:keys.length-1}) || '<div class="muted">Недостаточно данных для графика</div>'}</div>
-    <div class="row act-legend"><span><i style="background:var(--work,var(--accent2))"></i>Тоннаж</span><span><i style="background:var(--accent)"></i>Шаги</span>${avg?`<span class="muted" style="margin-left:auto"><span>в среднем</span> <b data-no-tr>${fmtNum(avg)}</b> <span>шагов в день</span></span>`:''}</div>
+  const av = State.actView || 'all';
+  // дни с тренировкой — отмечаем на графике шагов
+  const wdays = new Set(list.filter(w=>w.status==='done' || hasFilledSets(w)).map(w=>weekly ? weekKeyOf(w.date) : w.date));
+  const wIdx = keys.map((k,i)=>wdays.has(k)?i:-1).filter(i=>i>=0);
+  const sumSteps = sv.reduce((a,b)=>a+b,0), wSteps = keys.reduce((a,k,i)=>a+(wdays.has(k)?sv[i]:0),0);
+  const serSteps = {vals:sv, color:'var(--accent)', color2:'var(--accent)', fmt:v=>TT('{n} шагов', {n:kFmt(v)}), marks:wIdx, markColor:'var(--cherry,#650E15)'}, serTon = {vals:tv, color:'var(--work,var(--accent2))', color2:'var(--work,var(--accent2))', fmt:v=>kFmt(convW(v,DB.settings.units))+' '+trn(unitLabel(DB.settings.units))};
+  return `<div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><h3 style="margin:0;display:flex;align-items:center;gap:8px">Активность <button class="act-fs" data-act-full="${pid}" title="${trn('На весь экран')}" aria-label="${trn('На весь экран')}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+      <div class="q-row act-tabs">${[['all','Всё'],['steps','Шаги'],['work','Тренировки']].map(([k,l])=>`<button class="q-chip ${av===k?'on':''}" data-act-view="${k}">${trn(l)}</button>`).join('')}<button class="q-chip act-bars ${State.actBars?'on':''}" data-act-bars="1" title="${trn('Столбики')}" aria-label="${trn('Столбики')}"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="1.5" y="7" width="3" height="7.5" rx="1" fill="currentColor"/><rect x="6.5" y="3" width="3" height="11.5" rx="1" fill="currentColor"/><rect x="11.5" y="5" width="3" height="9.5" rx="1" fill="currentColor"/></svg></button></div></div>
+    <div class="muted" style="font-size:12.5px;margin-top:4px">${trn(weekly?'по неделям':'по дням')}</div>
+    <div style="margin-top:8px">${State.actBars ? stepBars(keys, sv, wdays, weekly) : (glowChart(av==='steps' ? [serSteps] : av==='work' ? [serTon] : [serSteps, serTon], keys.map(k=>weekly?fmtDateShort(k):shortD(k)), {H:160, active:keys.length-1}) || '<div class="muted">Недостаточно данных для графика</div>')}</div>
+    <div class="row act-legend">${State.actBars ? `<span><i style="background:var(--accent)"></i>${trn('Шаги')}</span><span><i style="background:linear-gradient(#e3262e,#650E15)"></i>${trn('день с тренировкой')}</span>` : `${av!=='steps'?'<span><i style="background:var(--work,var(--accent2))"></i>Тоннаж</span>':''}${av!=='work'?'<span><i style="background:var(--accent)"></i>Шаги</span>':''}${av!=='work'&&wIdx.length?`<span><i style="background:var(--cherry,#650E15);border-radius:50%"></i>${trn('день с тренировкой')}</span>`:''}`}</div>
+    ${sumSteps ? `<div class="act-kpis"><div><span>${trn('всего шагов')}</span><b data-no-tr>${nf(sumSteps)}</b></div><div><span>${trn('в дни тренировок')}</span><b data-no-tr style="color:var(--danger,#e3262e)">${nf(wSteps)}</b></div><div><span>${trn('в среднем за день')}</span><b data-no-tr>${nf(avg)}</b></div></div>` : ''}
     ${me ? `<div class="steps-in ${trainedToday?'':'steps-ask'}">${trainedToday?'':`<div style="font-weight:700;margin-bottom:6px">Сегодня без тренировки — сколько шагов вы прошли?</div>`}
       <div class="row" style="gap:6px;flex-wrap:nowrap"><select id="stepsDay" style="flex:none">${[0,1,2].map(i=>{ const d = dstr(new Date(today.getFullYear(),today.getMonth(),today.getDate()-i)); return `<option value="${d}">${i===0?'Сегодня':i===1?'Вчера':fmtDateShort(d)}</option>`; }).join('')}</select>
         <input id="stepsIn" type="text" inputmode="numeric" placeholder="${todayAct&&todayAct.steps?todayAct.steps:'8000'}" aria-label="${trn('шагов')}" style="flex:1;min-width:72px;text-align:center">
         <button class="btn primary" data-steps-save="1">Записать</button></div></div>${stepsAutoHtml()}` : ''}
   </div>`;
 }
-// N7 шаги с телефона автоматически: личный ключ + «Команды» (iPhone) или приложение «LW Шаги» (Android) → функция бота (action "steps")
+// второй вид графика шагов: столбики по дням, дни с тренировкой — вишнёвым, линия цели
+// update40: интервалы и бои — раунды работа/отдых, один таймер на всех выбранных (я + подопечные), после — запись в дневник каждому
+const IVL_PRESETS = [['box','Бокс',3,180,60],['mma','ММА',3,300,60],['tabata','Табата',8,20,10],['hiit','HIIT',10,40,20],['bag','Мешок',5,120,45],['shadow','Бой с тенью',6,120,30]];
+let ivlTimer = null, ivlAudio = null, ivlLock = null;
+function ivlSegs(m){ const out = [{t:'prep', d:+m.prep||0, r:0}]; for(let r=1;r<=m.rounds;r++){ out.push({t:'work', d:m.work, r}); if(r<m.rounds && m.rest>0) out.push({t:'rest', d:m.rest, r}); } return out.filter(x=>x.d>0); }
+function ivlState(m){ const el = ((m.paused||Date.now()) - m.t0 - (m.pausedSum||0))/1000, segs = ivlSegs(m); let acc = 0;
+  for(let i=0;i<segs.length;i++){ if(el < acc + segs[i].d) return {i, seg:segs[i], left:acc+segs[i].d-el, segs, el}; acc += segs[i].d; }
+  return {i:segs.length, seg:null, left:0, segs, el}; }
+function ivlBeep(f, ms){ try{ ivlAudio = ivlAudio || new (window.AudioContext||window.webkitAudioContext)(); const o = ivlAudio.createOscillator(), g = ivlAudio.createGain(); o.frequency.value = f; o.connect(g); g.connect(ivlAudio.destination); g.gain.setValueAtTime(.25, ivlAudio.currentTime); g.gain.exponentialRampToValueAtTime(.001, ivlAudio.currentTime + ms/1000); o.start(); o.stop(ivlAudio.currentTime + ms/1000); }catch(e){} }
+function ivlBuzz(p){ try{ const h = window.Telegram && Telegram.WebApp.HapticFeedback; h && (p==='end' ? h.notificationOccurred('success') : h.impactOccurred('heavy')); }catch(e){} try{ navigator.vibrate && navigator.vibrate(p==='end'?[300,100,300]:[150]); }catch(e){} }
+function ivlTick(){
+  const m = State.modal; if(!m || m.kind!=='ivl' || m.phase!=='run'){ clearInterval(ivlTimer); ivlTimer = null; return; }
+  const S = ivlState(m);
+  if(!S.seg){ ivlBeep(660, 700); ivlBuzz('end'); m.phase = 'done'; m.endAt = Date.now(); clearInterval(ivlTimer); ivlTimer = null; try{ ivlLock && ivlLock.release(); }catch(e){} renderModal(); return; }
+  const sec = Math.ceil(S.left);
+  if(S.i !== m.lastI){ if(m.lastI!=null){ ivlBeep(S.seg.t==='work'?880:520, 450); ivlBuzz(); } m.lastI = S.i; m.lastSec = null; renderModal(); return; }
+  if(!m.paused && sec<=3 && sec>0 && m.lastSec!==sec){ m.lastSec = sec; ivlBeep(740, 120); }
+  const num = document.getElementById('ivNum'), pr = document.getElementById('ivPr');
+  if(num) num.textContent = fmtTime(sec); if(pr){ const c = 2*Math.PI*98; pr.style.strokeDashoffset = (c*(1 - S.left/S.seg.d)).toFixed(1); }
+}
+function renderIvl(){
+  const m = State.modal, me = selfParticipantId(), people = [me, ...myTraineeIds()];
+  const head = `<div class="g-top"><button class="btn sm ghost" data-ivl="close">✕ ${trn('Выйти')}</button><b class="g-title">${esc(trn(m.name||'Интервалы'))}</b><span></span></div>`;
+  if(m.phase==='setup'){
+    const fld = (k, l, v, unit) => `<label class="sf"><span>${l}</span><input type="text" inputmode="numeric" data-ivl-f="${k}" value="${v}"><small class="muted">${unit||''}</small></label>`;
+    return `<div class="overlay g-overlay"><div class="modal g-modal" data-stop>${head}<div class="g-body"><div class="g-scroll">
+      <div class="q-row wrap">${IVL_PRESETS.map(([id,l,r,w,rs])=>`<button class="q-chip ${m.preset===id?'on':''}" data-ivl-preset="${id}">${trn(l)} <small>${r}×${fmtTime(w)}</small></button>`).join('')}</div>
+      <div class="grid2" style="gap:8px;margin-top:12px">${fld('rounds', trn('Раунды'), m.rounds)}${fld('prep', trn('Подготовка, сек'), m.prep)}${fld('work', trn('Работа, сек'), m.work)}${fld('rest', trn('Отдых, сек'), m.rest)}</div>
+      <div class="field" style="margin-top:10px"><label>${trn('Упражнения по раундам (необязательно, через запятую)')}</label><input type="text" data-ivl-f="names" value="${esc(m.names||'')}" placeholder="${esc(trn('Мешок, Бой с тенью, Скакалка'))}"></div>
+      ${people.length>1?`<div class="field"><label>${trn('Кто тренируется (один таймер на всех)')}</label><div class="q-row wrap">${people.map(id=>`<button class="q-chip ${m.who.includes(id)?'on':''}" data-ivl-who="${id}">${esc(id===me?trn('Я'):pName(id))}</button>`).join('')}</div></div>`:''}
+      <div class="muted" style="font-size:12.5px">${TT('Всего: {t}', {t:fmtTime(ivlSegs(m).reduce((a,x)=>a+x.d,0))})} · ${trn('звук и вибрация за 3 секунды до смены')}</div></div>
+      <button class="btn primary big-finish" data-ivl="start">▶ ${trn('Старт')}</button></div></div></div>`; }
+  if(m.phase==='done'){ const min = Math.max(1, Math.round(((m.endAt||Date.now()) - m.t0 - (m.pausedSum||0))/60000));
+    return `<div class="overlay g-overlay"><div class="modal g-modal" data-stop>${head}<div class="g-body"><div class="g-scroll"><div class="g-big">🔥 ${trn('Готово!')}</div>
+      <div class="muted" style="text-align:center">${TT('Раундов: {r} · {m} мин', {r:m.doneRounds||m.rounds, m:min})}</div></div>
+      <button class="btn finish big-finish" data-ivl="save">${ICON('check','flat')} ${m.who.length>1?TT('Записать в дневник ({n})', {n:m.who.length}):trn('Записать в дневник')}</button>
+      <button class="btn ghost" data-ivl="close" style="margin-top:6px">${trn('Не записывать')}</button></div></div></div>`; }
+  const S = ivlState(m), seg = S.seg || {t:'work', d:1, r:m.rounds}, work = seg.t==='work', prep = seg.t==='prep';
+  const names = String(m.names||'').split(',').map(x=>x.trim()).filter(Boolean), exName = names.length ? names[(seg.r-1+names.length)%names.length] : '';
+  const nx = S.segs[S.i+1], nxName = nx && names.length ? names[(nx.r-1)%names.length] : '';
+  const C = +(2*Math.PI*98).toFixed(1);
+  return `<div class="overlay g-overlay"><div class="modal g-modal iv-run ${work?'iv-work':prep?'iv-prep':'iv-rest'} ${m.paused?'iv-paused':''}" data-stop>${head}<div class="g-body" style="text-align:center">
+    <div class="iv-lab">${prep ? trn('Приготовьтесь') : work ? TT('Раунд {r} / {n} · работа', {r:seg.r, n:m.rounds}) : trn('Отдых')}</div>
+    <div class="iv-name">${work ? esc(exName || trn(m.name||'Работа')) : prep ? esc(exName || '') : trn('дыши · пей воду')}</div>
+    <div class="g-ring iv-ring"><span class="br"></span><svg viewBox="0 0 230 230"><circle cx="115" cy="115" r="98" class="tr"/><circle id="ivPr" cx="115" cy="115" r="98" class="pr" stroke-dasharray="${C}" stroke-dashoffset="${(C*(1-S.left/seg.d)).toFixed(1)}"/></svg><div id="ivNum" class="num" data-no-tr>${fmtTime(Math.ceil(S.left))}</div></div>
+    <div class="muted">${nx ? (nx.t==='rest' ? TT('дальше: отдых {t}', {t:fmtTime(nx.d)}) : TT('дальше: {x}', {x:nxName || TT('раунд {r}', {r:nx.r})})) : trn('последний раунд!')}</div>
+    <div class="row" style="justify-content:center;gap:10px;margin-top:auto;padding-bottom:14px"><button class="btn" data-ivl="skip">⏭ ${trn('Дальше')}</button><button class="btn primary" data-ivl="pause">${m.paused?'▶ '+trn('Продолжить'):'⏸ '+trn('Пауза')}</button><button class="btn ghost" data-ivl="stop">⏹ ${trn('Стоп')}</button></div>
+  </div></div></div>`;
+}
+document.addEventListener('click', e=>{
+  const o = e.target.closest('[data-ivl-open]'); if(o){ const P = IVL_PRESETS[0]; State.modal = {kind:'ivl', phase:'setup', date:o.dataset.ivlOpen, preset:P[0], name:P[1], rounds:P[2], work:P[3], rest:P[4], prep:10, names:'', who:[selfParticipantId()]}; renderModal(); return; }
+  const m = State.modal; if(!m || m.kind!=='ivl') return;
+  const p = e.target.closest('[data-ivl-preset]'); if(p){ const P = IVL_PRESETS.find(x=>x[0]===p.dataset.ivlPreset); Object.assign(m, {preset:P[0], name:P[1], rounds:P[2], work:P[3], rest:P[4]}); renderModal(); return; }
+  const w = e.target.closest('[data-ivl-who]'); if(w){ const id = w.dataset.ivlWho; m.who = m.who.includes(id) ? m.who.filter(x=>x!==id) : m.who.concat(id); if(!m.who.length) m.who = [selfParticipantId()]; renderModal(); return; }
+  const b = e.target.closest('[data-ivl]'); if(!b) return; const a = b.dataset.ivl;
+  if(a==='close'){ clearInterval(ivlTimer); ivlTimer = null; try{ ivlLock && ivlLock.release(); }catch(x){} State.modal = null; renderModal(); return; }
+  if(a==='start'){ if(!(m.rounds>=1 && m.work>=5)) return toast(trn('Проверьте раунды и время работы'));
+    m.phase = 'run'; m.t0 = Date.now(); m.pausedSum = 0; m.paused = null; m.lastI = null; ivlBeep(880, 200);
+    try{ navigator.wakeLock && navigator.wakeLock.request('screen').then(l=>{ ivlLock = l; }, ()=>{}); }catch(x){}
+    clearInterval(ivlTimer); ivlTimer = setInterval(ivlTick, 250); renderModal(); return; }
+  if(a==='pause'){ if(m.paused){ m.pausedSum += Date.now() - m.paused; m.paused = null; } else m.paused = Date.now(); renderModal(); return; }
+  if(a==='skip'){ const S = ivlState(m); if(S.seg) m.t0 -= S.left*1000; ivlTick(); return; }
+  if(a==='stop'){ const S = ivlState(m); m.doneRounds = Math.max(0, (S.seg ? S.seg.r - (S.seg.t==='work'?1:0) : m.rounds)); if(m.paused){ m.pausedSum += Date.now()-m.paused; m.paused = null; } m.phase = 'done'; m.endAt = Date.now(); clearInterval(ivlTimer); ivlTimer = null; renderModal(); return; }
+  if(a==='save'){ const min = Math.max(1, Math.round((m.endAt - m.t0 - (m.pausedSum||0))/60000)), r = m.doneRounds!=null ? m.doneRounds : m.rounds;
+    const note = TT('Раунды: {r} × {w} работа / {s} отдых', {r, w:fmtTime(m.work), s:fmtTime(m.rest)}) + (m.names ? ' · '+m.names : '');
+    m.who.forEach(pid=>{ DB.workouts.push({id:Storage.uid(), date:m.date, time:nowTimeFor(m.date), duration:min, name:`${trn(m.name||'Интервалы')} ${r}×${fmtTime(m.work)}`, participantId:pid, createdBy:selfParticipantId(), type:'cardio', blocks:[], notes:note, result:'', recurringId:null, status:'done', startedAt:new Date(m.t0).toISOString(), finishedAt:new Date(m.endAt).toISOString()}); });
+    Storage.save(); State.modal = null; renderModal(); renderMain(); toast(trn('Записано в дневник')); return; }
+});
+document.addEventListener('input', e=>{ const f = e.target.closest && e.target.closest('[data-ivl-f]'); const m = State.modal; if(!f || !m || m.kind!=='ivl') return; const k = f.dataset.ivlF;
+  if(k==='names') m.names = f.value.slice(0, 200); else { const v = parseInt(f.value, 10); m[k] = Number.isFinite(v) ? Math.max(0, Math.min(k==='rounds'?50:3600, v)) : 0; m.preset = null; } });
+// update40: активность на весь экран — месяц/неделя/3 мес/год, листание, нажатие на день — подробности
+function actSeries(pid, from, to, weekly){
+  const keys = [];
+  for(let d=parseD(from); dstr(d)<=to; d.setDate(d.getDate()+1)){ const k = weekly ? weekKeyOf(dstr(d)) : dstr(d); if(!keys.includes(k)) keys.push(k); }
+  const ton = {}, st = {}, list = DB.workouts.filter(w=>w.participantId===pid && w.date>=from && w.date<=to);
+  list.forEach(w=>{ const k = weekly ? weekKeyOf(w.date) : w.date; ton[k] = (ton[k]||0) + Calc.workoutTonnage(w); });
+  (DB.activity||[]).filter(a=>a.user_id===pid && Number(a.steps)>0 && a.date>=from && a.date<=to).forEach(a=>{ const k = weekly ? weekKeyOf(a.date) : a.date; st[k] = (st[k]||0) + Number(a.steps); });
+  const wdays = new Set(list.filter(w=>w.status==='done' || hasFilledSets(w)).map(w=>weekly ? weekKeyOf(w.date) : w.date));
+  return {keys, sv:keys.map(k=>st[k]||0), tv:keys.map(k=>ton[k]||0), wdays, list};
+}
+function actRange(per, off){
+  const t = new Date(); let a, b;
+  if(per==='week'){ const d0 = parseD(weekKeyOf(dstr(t))); a = new Date(d0); a.setDate(a.getDate()+7*off); b = new Date(a); b.setDate(b.getDate()+6); }
+  else if(per==='3m'){ a = new Date(t.getFullYear(), t.getMonth()-2+3*off, 1); b = new Date(t.getFullYear(), t.getMonth()+1+3*off, 0); }
+  else if(per==='year'){ a = new Date(t.getFullYear()+off, 0, 1); b = new Date(t.getFullYear()+off, 11, 31); }
+  else { a = new Date(t.getFullYear(), t.getMonth()+off, 1); b = new Date(t.getFullYear(), t.getMonth()+off+1, 0); }
+  const to = dstr(b) > dstr(t) ? dstr(t) : dstr(b);
+  const title = per==='year' ? String(a.getFullYear()) : per==='week' ? fmtDateShort(dstr(a))+' – '+fmtDateShort(dstr(b)) : per==='3m' ? a.toLocaleDateString(I18N.locale,{month:'short'})+' – '+b.toLocaleDateString(I18N.locale,{month:'short', year:'numeric'}) : a.toLocaleDateString(I18N.locale,{month:'long', year:'numeric'});
+  return {from:dstr(a), to, title};
+}
+function renderActFull(){
+  const m = State.modal, R = actRange(m.per, m.off), weekly = m.per==='3m' || m.per==='year', S = actSeries(m.pid, R.from, R.to, weekly), av = m.view || 'all';
+  const wIdx = S.keys.map((k,i)=>S.wdays.has(k)?i:-1).filter(i=>i>=0), goal = Number(coach().stepsGoal)||8000;
+  const serS = {vals:S.sv, color:'var(--accent)', color2:'var(--accent)', fmt:v=>TT('{n} шагов', {n:kFmt(v)}), marks:wIdx, markColor:'var(--cherry,#650E15)'}, serT = {vals:S.tv, color:'var(--work,var(--accent2))', color2:'var(--work,var(--accent2))', fmt:v=>kFmt(convW(v,DB.settings.units))+' '+trn(unitLabel(DB.settings.units))};
+  const lab = S.keys.map(k=>weekly ? fmtDateShort(k) : String(parseD(k).getDate()));
+  const wide = Math.max(340, Math.min(900, (window.innerWidth||400)-40)), H = Math.round(Math.min(window.innerHeight*0.5, wide*0.5));
+  const chart = S.sv.some(v=>v>0) || S.tv.some(v=>v>0) ? glowChart(av==='steps' ? [serS] : av==='work' ? [serT] : [serS, serT], lab, {W:wide, H:Math.max(180,H), norm: !weekly && av!=='work' ? {v:goal, max:Math.max(1,...S.sv)} : null, hit:S.keys, sel:m.day}) : `<div class="muted" style="padding:40px 0;text-align:center">${trn('Нет данных за этот период')}</div>`;
+  const sum = S.sv.reduce((a,b)=>a+b,0), days = S.sv.filter(v=>v>0).length;
+  let det = '';
+  if(m.day){ const i = S.keys.indexOf(m.day), ws = S.list.filter(w=>weekly ? weekKeyOf(w.date)===m.day : w.date===m.day);
+    det = `<div class="af-day"><b>${weekly ? trn('Неделя с')+' '+fmtDateShort(m.day) : fmtDate(m.day)}</b><span>${ICON('steps')} ${nf(S.sv[i]||0)}${!weekly && S.sv[i]>=goal ? ' ✓' : ''}</span>${(()=>{ const fl = (DB.activity||[]).filter(x=>x.user_id===m.pid && (weekly ? weekKeyOf(x.date)===m.day : x.date===m.day)).reduce((t,x)=>t+(+x.floors||0),0); return fl ? `<span>🪜 ${TT('{n} этажей по лестнице', {n:fl})}</span>` : ''; })()}
+      ${ws.length ? ws.map(w=>`<button class="af-w" data-open-workout="${w.id}">${esc(w.name||trn('Тренировка'))}<span class="muted">${w.duration?w.duration+' '+trn('мин')+' · ':''}${nf(convW(Calc.workoutTonnage(w),DB.settings.units))} ${trn(unitLabel(DB.settings.units))}</span></button>`).join('') : `<span class="muted">${trn('без тренировки')}</span>`}</div>`; }
+  return `<div class="overlay af-ov"><div class="modal af-modal" data-stop>
+    <div class="af-head"><button class="btn sm ghost" data-af="prev" aria-label="‹">‹</button><b>${trn('Активность')} · ${esc(R.title)}</b><button class="btn sm ghost" data-af="next" ${m.off>=0?'disabled':''} aria-label="›">›</button><button class="ex-x af-x" data-close-modal="1" aria-label="${trn('Закрыть')}">✕</button></div>
+    <div class="q-row wrap">${[['week','Неделя'],['month','Месяц'],['3m','3 мес.'],['year','Год']].map(([k,l])=>`<button class="q-chip ${m.per===k?'on':''}" data-af-per="${k}">${trn(l)}</button>`).join('')}<span class="q-sep"></span>${[['steps','Шаги'],['work','Тренировки'],['all','Всё']].map(([k,l])=>`<button class="q-chip ${av===k?'on':''}" data-af-view="${k}">${trn(l)}</button>`).join('')}</div>
+    <div class="af-chart">${chart}</div>
+    <div class="act-kpis"><div><span>${trn('всего шагов')}</span><b data-no-tr>${nf(sum)}</b></div><div><span>${trn('тренировок')}</span><b data-no-tr>${S.list.filter(w=>w.status==='done').length}</b></div><div><span>${trn('в среднем за день')}</span><b data-no-tr>${nf(days?Math.round(sum/days):0)}</b></div></div>
+    ${det || `<div class="muted" style="font-size:12.5px;margin-top:8px">${trn('Нажмите на день — шаги и тренировки. Телефон можно повернуть.')}</div>`}
+  </div></div>`;
+}
+document.addEventListener('click', e=>{
+  const f = e.target.closest('[data-act-full]'); if(f){ State.modal = {kind:'actFull', pid:f.dataset.actFull, per:'month', off:0, view:State.actView||'all', day:null}; renderModal(); return; }
+  const m = State.modal; if(!m || m.kind!=='actFull') return;
+  const a = e.target.closest('[data-af],[data-af-per],[data-af-view],[data-act-day]'); if(!a) return;
+  if(a.dataset.af==='prev') m.off--; else if(a.dataset.af==='next' && m.off<0) m.off++;
+  else if(a.dataset.afPer){ m.per = a.dataset.afPer; m.off = 0; }
+  else if(a.dataset.afView) m.view = a.dataset.afView;
+  else if(a.dataset.actDay) m.day = m.day===a.dataset.actDay ? null : a.dataset.actDay;
+  if(a.dataset.af || a.dataset.afPer) m.day = null;
+  renderModal();
+});
+function stepBars(keys, sv, wdays, weekly){
+  const n = keys.length; if(!n || !sv.some(v=>v>0)) return '<div class="muted">'+trn('Недостаточно данных для графика')+'</div>';
+  const goal = weekly ? 0 : (Number(coach().stepsGoal)||8000), W = 340, H = 170, bot = 150, mx = Math.max(goal*1.15, ...sv, 1);
+  const bw = Math.max(3, Math.min(16, (W-8)/n*0.62)), step = (W-8)/n, y = v => bot - (v/mx)*(bot-12), gid = 'sb'+(++glowId);
+  let h = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3a43"/><stop offset="1" stop-color="#7a1019"/></linearGradient></defs>`;
+  if(goal) h += `<line x1="0" x2="${W}" y1="${y(goal).toFixed(1)}" y2="${y(goal).toFixed(1)}" stroke="currentColor" stroke-dasharray="3 5" opacity=".3"/><text x="${W-2}" y="${(y(goal)-4).toFixed(1)}" font-size="10" text-anchor="end" fill="currentColor" opacity=".5">${nf(goal)}</text>`;
+  const every = Math.ceil(n/8);
+  keys.forEach((k,i)=>{ const v = sv[i], x = 4 + i*step + (step-bw)/2, wd = wdays.has(k);
+    if(v>0) h += `<rect x="${x.toFixed(1)}" y="${y(v).toFixed(1)}" width="${bw.toFixed(1)}" height="${(bot-y(v)).toFixed(1)}" rx="${Math.min(4,bw/2).toFixed(1)}" fill="${wd?`url(#${gid})`:'var(--accent)'}" opacity="${i===n-1?1:.88}"><title>${weekly?fmtDateShort(k):shortD(k)} · ${nf(v)}</title></rect>`;
+    if(i%every===0 || i===n-1) h += `<text x="${(x+bw/2).toFixed(1)}" y="${bot+14}" font-size="10" text-anchor="middle" fill="currentColor" opacity="${i===n-1?.9:.5}">${weekly?fmtDateShort(k):shortD(k)}</text>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" class="step-bars" role="img">${h}</svg>`;
+}
+document.addEventListener('click', e=>{ const b = e.target.closest('[data-act-bars]'); if(!b) return; State.actBars = !State.actBars; renderMain(); });
+// N7 шаги с телефона автоматически: личный ключ + «Команды» (iPhone) или приложение «Light Weight Steps» (Android) → функция бота (action "steps")
 const STEPS_APK = 'https://github.com/newgden-ai/GymDiary/releases/download/steps-latest/lightweight-steps.apk';
 function stepsAutoHtml(){
   const T = State.stepTok;   // undefined — ещё не спрашивали, null — ключа нет, {created_at,last_used_at,token?}
@@ -4072,10 +4375,10 @@ function stepsAutoHtml(){
     TT('Добавьте «Получить содержимое URL»: адрес {u}, метод POST, тело — JSON с полями action = steps, token = ваш ключ, steps = «Статистика», device = iPhone.', {u:url}),
     trn('Запустите команду один раз вручную и разрешите доступ к «Здоровью» — шаги появятся здесь после обновления.')];
   const andr = [
-    `<button class="btn sm primary" data-open-ext="${STEPS_APK}">${trn('Скачать «LW Шаги» для Android')}</button>`,
+    `<button class="btn sm primary" data-open-ext="${STEPS_APK}">${trn('Скачать «Light Weight Steps» для Android')}</button>`,
     esc(trn('Откройте скачанный файл и разрешите установку из этого источника.')),
-    esc(trn('В «LW Шаги» нажмите «Вставить» → «Подключить» и разрешите «Физическая активность». Ключ — тот же, что выше.')),
-    esc(trn('Виджет: долгое нажатие на рабочем столе → «Виджеты» → «LW Шаги».'))];
+    esc(trn('В «Light Weight Steps» нажмите «Вставить» → «Подключить» и разрешите «Физическая активность». Ключ — тот же, что выше.')),
+    esc(trn('Виджет: долгое нажатие на рабочем столе → «Виджеты» → «Light Weight Steps».'))];
   const iosBlock = `<div class="set-gh">iPhone</div><ol class="steps-howto">${steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`;
   const andBlock = `<div class="set-gh">Android</div><ol class="steps-howto">${andr.map(t=>`<li>${t}</li>`).join('')}</ol>`;
   return `<details class="steps-auto" ${T&&T.token?'open':''}><summary>${ICON('phone','flat sm')} ${trn('Шаги с телефона автоматически')}</summary>
@@ -4084,7 +4387,7 @@ function stepsAutoHtml(){
     ${PLATFORM.ios ? iosBlock + `<details class="desc-fold"><summary>Android</summary>${andBlock}</details>` : PLATFORM.android ? andBlock + `<details class="desc-fold"><summary>iPhone</summary>${iosBlock}</details>` : andBlock + iosBlock}
     ${T ? stepsMergeHtml(T) : ''}
     <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm ${T?'':'primary'}" data-steps-auto="new">${T?trn('Создать новый ключ'):trn('Получить ключ')}</button>${T?`<button class="btn sm ghost" data-steps-auto="off">${trn('Отключить')}</button>`:''}</div>
-    <div class="muted" style="font-size:12px;margin-top:8px">${trn('Ключ один на все ваши телефоны: если создать новый, его нужно вставить и в iPhone, и в «LW Шаги».')}</div>
+    <div class="muted" style="font-size:12px;margin-top:8px">${trn('Ключ один на все ваши телефоны: если создать новый, его нужно вставить и в iPhone, и в «Light Weight Steps».')}</div>
   </details>`;
 }
 // несколько телефонов: складывать (по умолчанию) или брать большее; какие телефоны прислали шаги сегодня
@@ -4096,6 +4399,8 @@ function stepsMergeHtml(T){
     <div class="muted" style="font-size:12.5px">${mode==='sum' ? trn('Телефоны носите по отдельности — шаги с каждого прибавляются.') : trn('Оба телефона обычно с собой — за день берём большее число, чтобы шаги не задвоились.')}</div>
     ${dev.length ? `<div class="muted" style="font-size:12.5px;margin-top:6px">${trn('Сегодня')}: ${dev.map(d=>`${esc(d.device)} — ${nf(d.steps)}`).join(' · ')}</div>` : ''}`;
 }
+document.addEventListener('click', e=>{ const b = e.target.closest('[data-fr-panel]'); if(!b) return; State.frPanel = State.frPanel===b.dataset.frPanel ? null : b.dataset.frPanel; renderMain(); });
+document.addEventListener('click', e=>{ const b = e.target.closest('[data-act-view]'); if(!b) return; State.actView = b.dataset.actView; renderMain(); });
 document.addEventListener('click', async e=>{ const b = e.target.closest('[data-steps-merge]'); if(!b) return;
   const m = b.dataset.stepsMerge, {error} = await Auth.getClient().rpc('set_steps_merge', {p_merge: m});
   if(error) return toast(trn('Не сохранено: ')+error.message);
@@ -4258,8 +4563,8 @@ function viewStats(){
     <div class="kpi"><div class="kpi-l">Часы тренировок</div><div class="kpi-n">${fmtNum(hours)}<small data-no-tr>${I18N.lang==='ru'?'ч':I18N.lang==='uk'?'год':'h'}</small></div></div>
   </div>
   ${activityCard(pid, list, State.statsPeriod)}
-  ${insightsCard(pid)}
-  ${progressCard(pid)}
+  ${fold('ins', trn('Выводы'), ()=>`<div class="fold-flat">${insightsCard(pid)}</div>`)}
+  ${fold('prog', trn('Отчёт прогресса'), ()=>`<div class="fold-flat">${progressCard(pid)}</div>`)}
 
   ${focusGroupsCard(State.statsParticipant || selfParticipantId())}
   <div class="card" style="margin-bottom:10px">
@@ -4277,7 +4582,7 @@ function viewStats(){
     ${Object.values(exTotals).sort((a,b)=>b.tonnage-a.tonnage).map(e=>`<tr><td>${esc(e.name)}</td><td>${nf(convW(e.maxW,units))}</td><td>${e.maxR}</td><td>${nf(convW(e.tonnage,units))}</td><td>${e.count}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Нет данных</td></tr>'}
     </tbody></table>`)}
   ${fold('ach', 'Достижения', ()=>`<div class="fold-ach">${achievementsCard(DB.workouts.filter(w=>w.participantId===pid), pid)}</div>`)}
-  ${archiveCard(State.statsParticipant || selfParticipantId())}`;
+  ${fold('arch', trn('Архив по годам'), ()=>`<div class="fold-flat">${archiveCard(State.statsParticipant || selfParticipantId())}</div>`)}`;
 }
 
 /* ===================== ГОДОВОЙ АРХИВ ===================== */
@@ -6215,17 +6520,19 @@ const waterTracker = rows => rows.find(r=>isWater(r) && r.name==='Вода' && r
 const ltr = ml => String(Math.round(ml/10)/100).replace('.', ',');
 function waterNorm(uid, date){
   const d = (DB.details||[]).find(x=>x.user_id===uid) || {};
-  const train = (DB.workouts||[]).some(x=>x.participantId===uid && x.date===date);
+  const tw = (DB.workouts||[]).filter(x=>x.participantId===uid && x.date===date), train = tw.length>0;
   if(+d.water_goal_ml) return {ml:+d.water_goal_ml, manual:true, train};
   const w = bodyWeightOn(uid, date) || +d.weight_kg || 0, base = w ? Math.round(w*33/WATER_ML)*WATER_ML : 2000;
-  return {ml: base + (train ? 500 : 0), base, train, weight: w, manual:false};
+  // update40: +0,5 л за каждый час тренировки (минимум 0,5 л в день тренировки)
+  const mins = tw.reduce((a,x)=>a+(Number(x.duration)||0),0), extra = train ? Math.max(500, Math.round(mins/60*500/WATER_ML)*WATER_ML) : 0;
+  return {ml: base + extra, base, extra, train, weight: w, manual:false};
 }
 function waterCard(date, rows, uid, edit){
   const n = waterNorm(uid, date), d = (DB.details||[]).find(x=>x.user_id===uid) || {};
   const drunk = rows.filter(isWater).reduce((a,r)=>a+(+r.grams||0),0), full = Math.floor(drunk/WATER_ML);
   const cnt = Math.max(4, Math.min(16, Math.ceil(n.ml/WATER_ML)));
   const glass = (i, on) => `<button class="wg ${on?'on':''}" ${edit?`data-food="water" data-i="${i}"`:'disabled'} aria-label="${(i+1)*WATER_ML} ${trn('мл')}"><svg viewBox="0 0 24 32" width="24" height="32"><defs><clipPath id="wgc${i}"><path d="M4.5 4h15l-2.1 24h-10.8z"/></clipPath></defs><g clip-path="url(#wgc${i})"><rect class="wf" x="0" y="8" width="24" height="24" fill="var(--water)"/></g><path d="M4.5 4h15l-2.1 24h-10.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>`;
-  const why = n.manual ? trn('Своя норма.') : n.weight ? TT('33 мл на кг веса ({w} кг){t}.', {w:fmtNum(n.weight), t:n.train?trn(' + 0,5 л в день тренировки'):''}) : trn('Укажите вес в личных данных — норма станет точнее.');
+  const why = n.manual ? trn('Своя норма.') : n.weight ? TT('33 мл на кг веса ({w} кг){t}.', {w:fmtNum(n.weight), t:n.train?TT(' + {v} л за тренировку (0,5 л в час)', {v:fmtNum((n.extra||500)/1000)}):''}) : trn('Укажите вес в личных данных — норма станет точнее.');
   return `<div class="card water-card" style="margin-bottom:10px">
     <div class="meal-h"><span class="mc-ic sm" style="color:var(--water)">${ICON('drop','flat')}</span><b class="meal-t">${trn('Вода')}</b><span class="muted meal-k" data-no-tr>${ltr(drunk)} / ${ltr(n.ml)} ${trn('л')}</span></div>
     <div class="wg-row">${[...Array(cnt)].map((_,i)=>glass(i, i<full)).join('')}${full>cnt?`<span class="pill">+${full-cnt}</span>`:''}</div>
@@ -6264,7 +6571,7 @@ async function loadFood(date){
 }
 
 // норма по формуле Миффлина — Сан-Жеора × активность, с поправкой на цель
-const KCAL_GOALS = [['lose','Снижение веса',0.85],['keep','Поддержание веса',1],['gain','Набор мышечной массы',1.1]];
+const KCAL_GOALS = [['lose','Снижение веса',0.85],['cut','Сушка',0.8],['keep','Поддержание веса',1],['gain','Набор мышечной массы',1.1]];
 // цель питания: выбранная в разделе калорий, иначе — по цели занятий из личных данных
 const kcalGoalOf = d => d.kcal_goal || (/похуд/i.test(d.goal||'') ? 'lose' : /масс/i.test(d.goal||'') ? 'gain' : 'keep');
 function foodNorm(uid = foodUid()){
@@ -6278,7 +6585,7 @@ function foodNorm(uid = foodUid()){
   const kcal = +d.kcal_target || auto;
   if(!kcal) return null;
   // белок и жиры — граммы на кг веса тела; можно задать свои (protein_per_kg, fat_per_kg), углеводы — остаток калорий
-  const pkAuto = goal==='keep' ? 1.6 : 2, pk = +d.protein_per_kg || pkAuto, fk = +d.fat_per_kg || 0.9;
+  const pkAuto = goal==='keep' ? 1.6 : goal==='cut' ? 2.2 : 2, pk = +d.protein_per_kg || pkAuto, fk = +d.fat_per_kg || (goal==='cut' ? 0.8 : 0.9);
   const p = w ? w * pk : kcal*0.25/4, f = w ? w*fk : kcal*0.3/9;
   return { kcal, auto, manual: !!+d.kcal_target, goal, gk, bmr, tdee, byGoal, act, age, h, pk, fk, pkAuto, macroCustom: !!(+d.protein_per_kg || +d.fat_per_kg), gender: d.gender,
     p: Math.round(p), f: Math.round(f), c: Math.max(0, Math.round((kcal - p*4 - f*9)/4)), weight: w, activity: d.activity || '1.375' };
@@ -6292,13 +6599,58 @@ function normExplain(n){
     <span class="muted">Формула Миффлина — Сан-Жеора: 10 × ${fmtNum(n.weight)} кг + 6,25 × ${fmtNum(n.h)} см − 5 × ${n.age} лет ${n.gender==='male'?'+ 5':'− 161'} = ${n.bmr}.</span></p>
     <p><b>2. С учётом активности — ${n.tdee} ккал.</b><br>Базовый обмен × ${String(n.act).replace('.',',')} — активность: <span>${(ACTIVITY.find(a=>+a[0]===+n.act)||['',''])[1]}</span>. Это ваш расход за день — при такой калорийности вес держится на месте.</p>
     <p><b>3. Цель «<span>${g[1]}</span>» — ${n.byGoal[n.goal]} ккал.</b><br>${
-      n.goal==='lose' ? 'Минус 15% от расхода. Небольшой дефицит даёт снижение примерно на 0,3–0,7 кг в неделю и не съедает мышцы; жёсткие диеты замедляют обмен и возвращают вес.'
+      n.goal==='cut' ? 'Минус 20% от расхода и больше белка (2,2 г/кг): сушка — сжигаем жир, сохраняя мышцы. Обязательно силовые тренировки; дольше 8–12 недель подряд не рекомендуется.'
+      : n.goal==='lose' ? 'Минус 15% от расхода. Небольшой дефицит даёт снижение примерно на 0,3–0,7 кг в неделю и не съедает мышцы; жёсткие диеты замедляют обмен и возвращают вес.'
       : n.goal==='gain' ? 'Плюс 10% к расходу. Небольшой профицит даёт материал для роста мышц при силовых тренировках; больший — чаще уходит в жир.'
       : 'Калорийность равна расходу: вес стабилен, энергии хватает на тренировки и восстановление.'}</p>
     <p><b>4. Белки, жиры, углеводы.</b><br>Белок ${String(n.pk).replace('.',',')} г на кг веса (${n.p} г) — строительный материал мышц${n.goal==='keep'?'':', при дефиците и наборе нужно больше'}.<br>
     Жиры ${String(n.fk).replace('.',',')} г/кг (${n.f} г) — для гормонов и усвоения витаминов.<br>Углеводы — всё остальное (${n.c} г): основное топливо для тренировок.</p>
     <p class="muted">Это ориентир, а не точная цифра. Если 2–3 недели вес меняется не так, как нужно, скорректируйте норму на 100–200 ккал.</p>
   </div></details>`;
+}
+// update40: цель веса к дате — сколько в неделю и реально ли (безопасно до ~1% веса в неделю при снижении, 0,25–0,5 кг при наборе)
+function weightGoalHtml(uid, n){
+  const d = (DB.details||[]).find(x=>x.user_id===uid) || {}, cur = bodyWeightOn(uid, dstr(new Date())) || +d.weight_kg || 0, tg = +d.weight_goal_kg || 0, td = d.weight_goal_date || '';
+  let calc = '';
+  if(cur && tg && td){ const days = Math.max(1, Math.round((parseD(td) - parseD(dstr(new Date())))/864e5)), diff = tg - cur, perW = diff/days*7, safe = diff<0 ? cur*0.01 : 0.5;
+    const kcalDay = Math.round(diff*7700/days/10)*10, fast = Math.abs(perW) > safe*1.05;
+    const needDays = Math.ceil(Math.abs(diff)/safe*7), okDate = new Date(Date.now()+needDays*864e5);
+    calc = `<div class="wg-calc ${fast?'warn':''}">${Math.abs(diff)<0.1 ? trn('Цель достигнута 🎉') : `${TT('{w} кг за {d} дн. — {k} кг в неделю', {w:fmtNum(Math.round(diff*10)/10), d:days, k:fmtNum(Math.round(perW*100)/100)})}<br>${TT('Нужно ≈ {k} ккал в день к расходу', {k:(kcalDay>0?'+':'')+nf(kcalDay)})}${n&&n.tdee?` (${TT('итого ≈ {v} ккал', {v:nf(Math.max(1200, n.tdee+kcalDay))})})`:''}<br>${fast ? TT('Слишком быстро: безопасно до {s} кг в неделю. Реальная дата — {d}.', {s:fmtNum(Math.round(safe*100)/100), d:fmtDate(dstr(okDate))}) : trn('Темп безопасный — мышцы сохранятся.')}`}</div>`; }
+  return `<div class="fgoal"><h3 style="margin:14px 0 6px">${trn('Цель по весу')}</h3>
+    <div class="grid2" style="gap:8px"><label class="sf"><span>${trn('Хочу весить, кг')}</span><input type="text" inputmode="decimal" id="wgKg" value="${tg?fmtNum(tg):''}" placeholder="${cur?fmtNum(cur):'70'}"></label>
+    <label class="sf"><span>${trn('К дате')}</span><input type="date" id="wgDate" value="${td}" min="${dstr(new Date())}"></label></div>
+    ${cur ? '' : `<div class="muted" style="font-size:12.5px;margin-top:4px">${trn('Укажите текущий вес в личных данных — посчитаем темп.')}</div>`}
+    ${calc}
+    <div class="row" style="gap:8px;margin-top:8px"><button class="btn" data-food="wgSave">${trn('Сохранить цель')}</button>${tg?`<button class="btn ghost sm" data-food="wgClear">${trn('Убрать')}</button>`:''}</div></div>`;
+}
+// напоминания о еде в чате с ботом: обычный режим (2–6 раз), интервальное голодание (окно), Рамадан (сухур и ифтар по солнцу)
+const MEAL_CITIES = [['Ташкент',41.31,69.28,300],['Самарканд',39.65,66.96,300],['Бухара',39.77,64.42,300],['Андижан',40.78,72.34,300],['Наманган',41.0,71.67,300],['Фергана',40.39,71.78,300],['Карши',38.86,65.79,300],['Нукус',42.46,59.6,300],['Термез',37.22,67.28,300],['Ургенч',41.55,60.63,300],['Алматы',43.24,76.89,300],['Астана',51.17,71.43,300],['Бишкек',42.87,74.59,360],['Душанбе',38.56,68.78,300],['Баку',40.41,49.87,240],['Дубай',25.2,55.27,240],['Стамбул',41.01,28.98,180],['Москва',55.76,37.62,180],['Казань',55.79,49.12,180]];
+function sunUtc(date, lat, lon, h){
+  const d = new Date(date+'T12:00:00Z'), N = Math.floor((d - Date.UTC(d.getUTCFullYear(),0,0))/864e5), g = 2*Math.PI/365*(N-1);
+  const eqt = 229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+  const decl = 0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+  const la = lat*Math.PI/180, c = (Math.sin(h*Math.PI/180)-Math.sin(la)*Math.sin(decl))/(Math.cos(la)*Math.cos(decl));
+  if(c>1 || c<-1) return null; const ha = Math.acos(c)*180/Math.PI, noon = 720-4*lon-eqt; return {rise:noon-4*ha, set:noon+4*ha};
+}
+const hhmm = m => { m = ((Math.round(m)%1440)+1440)%1440; return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); };
+function mealDraft(uid){ const d = (DB.details||[]).find(x=>x.user_id===uid) || {}; if(!State.mealDraft) State.mealDraft = Object.assign({on:false, mode:'normal', n:3, from:'12:00', to:'20:00', city:'Ташкент', lat:41.31, lon:69.28, tz:300, skipIfLogged:true}, d.meal_plan||{}); return State.mealDraft; }
+function mealPlanHtml(uid){
+  const P = mealDraft(uid), chip = (a,v,on,l) => `<button class="q-chip ${on?'on':''}" data-food="mp" data-k="${a}" data-v="${v}">${l}</button>`;
+  let body = '';
+  if(P.mode==='normal') body = `<div class="muted" style="font-size:12.5px;margin:8px 0 4px">${trn('Сколько раз в день напоминать')}</div><div class="q-row wrap">${[2,3,4,5,6].map(k=>chip('n',k,+P.n===k,k)).join('')}</div>
+    <label class="row" style="gap:8px;margin-top:8px;font-size:13px"><input type="checkbox" data-food="mpSkip" ${P.skipIfLogged!==false?'checked':''}> ${trn('Не напоминать, если уже записали еду за последние 2 часа')}</label>`;
+  else if(P.mode==='if') body = `<div class="q-row wrap" style="margin-top:8px">${[['16:8','12:00','20:00'],['18:6','13:00','19:00'],['20:4','14:00','18:00'],['14:10','09:00','19:00']].map(([l,a,b])=>chip('if',a+'-'+b,P.from===a&&P.to===b,l)).join('')}</div>
+    <div class="grid2" style="gap:8px;margin-top:8px"><label class="sf"><span>${trn('Окно питания с')}</span><input type="time" id="mpFrom" value="${esc(P.from)}"></label><label class="sf"><span>${trn('до')}</span><input type="time" id="mpTo" value="${esc(P.to)}"></label></div>
+    <div class="muted" style="font-size:12.5px;margin-top:4px">${trn('Напомним, когда окно откроется, и за 30 минут до закрытия.')}</div>`;
+  else { const t = dstr(new Date()), f = sunUtc(t, +P.lat, +P.lon, -18), m = sunUtc(t, +P.lat, +P.lon, -0.833), tz = +P.tz||300;
+    body = `<div class="field" style="margin:8px 0 0"><label>${trn('Город')}</label><div class="row" style="gap:6px;flex-wrap:nowrap"><select data-food-city="1" style="flex:1">${MEAL_CITIES.map(([c])=>`<option ${P.city===c?'selected':''}>${esc(trn(c))}</option>`).join('')}${P.city==='geo'?`<option selected value="geo">${trn('Моё место')}</option>`:''}</select><button class="btn sm" data-food="mpGeo">📍 ${trn('Моё место')}</button></div></div>
+    ${f&&m?`<div class="wg-calc">${TT('Сегодня: сухур до {f}, ифтар в {m}', {f:hhmm(f.rise+tz), m:hhmm(m.set+tz)})}<br><span class="muted">${TT('Напомним в {a} (за 40 минут до начала поста) и в {b}', {a:hhmm(f.rise-40+tz), b:hhmm(m.set+tz)})}</span></div>`:''}
+    <div class="muted" style="font-size:12.5px;margin-top:4px">${trn('Время рассчитывается по солнцу (фаджр 18°) — сверяйте с расписанием вашей мечети.')}</div>`; }
+  return `<div class="fgoal"><h3 style="margin:16px 0 6px">${trn('Напоминания о еде в чате с ботом')}</h3>
+    <label class="row" style="gap:8px;font-weight:700"><input type="checkbox" data-food="mpOn" ${P.on?'checked':''}> ${trn('Напоминать')}</label>
+    <div class="q-row wrap" style="margin-top:8px">${chip('mode','normal',P.mode==='normal',trn('Обычный'))}${chip('mode','if',P.mode==='if',trn('Интервальное голодание'))}${chip('mode','ramadan',P.mode==='ramadan',trn('Рамадан'))}</div>
+    ${body}
+    <button class="btn primary" style="margin-top:10px" data-food="mpSave">${trn('Сохранить напоминания')}</button></div>`;
 }
 // примерный расход на тренировках дня: силовая ≈ 5 МЕТ, кардио ≈ 7 МЕТ
 function workoutBurn(date, weight){
@@ -6325,13 +6677,31 @@ function viewFood(){
   const wd = ds => { const d = parseD(ds); return shortD(ds)+' '+d.getDate(); };
   const chart = glowChart([{vals:week.map(x=>x.kcal), max:wMax, color:'var(--accent)', color2:'var(--accent)', fmt:v=>nf(Math.round(v))+' '+trn('ккал'),
       marks: n ? week.map((x,i)=>x.kcal>n.kcal*1.05?i:-1).filter(i=>i>=0) : []}], week.map(x=>wd(x.ds)), {H:170, norm: n ? {v:n.kcal, max:wMax} : null, active:week.findIndex(x=>x.ds===date)});
-  return `<div class="topbar"><h2>Питание</h2></div>${picker}
+  return `<div class="topbar food-top"><h2>Питание</h2><button class="btn sm ${State.foodNormOpen?'primary':'ghost'} food-set-btn" data-food="normToggle" aria-expanded="${!!State.foodNormOpen}">${ICON('gear','flat sm')} ${trn('Настроить')}</button></div>${picker}
+  ${State.foodNormOpen ? `<div class="card food-norm" style="margin-bottom:10px"><h3>Рекомендуемая калорийность</h3>
+    ${n && n.bmr ? `<div class="muted" style="margin-bottom:8px">${own?'По вашим данным':'По данным подопечного'}: ${n.gender==='male'?'мужчина':'женщина'}, ${n.age} ${plural(n.age,'год','года','лет')}, ${fmtNum(n.weight)} кг, ${fmtNum(n.h)} см. Нажмите на цель, чтобы выбрать её.</div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:10px">${KCAL_GOALS.map(([id,l])=>`<button class="btn ${n.goal===id?'primary':''}" style="display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;height:auto;white-space:normal;line-height:1.25" data-food="goal" data-g="${id}"><b style="font-size:17px">${n.byGoal[id]}</b><span style="font-size:11.5px">${l}</span></button>`).join('')}</div>`
+      : `<div class="muted" style="margin-bottom:8px">${own?'Укажите':'Подопечному нужно указать'} возраст, пол, вес и рост в личных данных — приложение рассчитает норму для цели.</div>`}
+    <div class="field"><label>Уровень активности</label><select id="foodActivity">${ACTIVITY.map(([v,l])=>`<option value="${v}" ${(n?n.activity:'1.375')==v?'selected':''}>${l}</option>`).join('')}</select></div>
+    <div class="field"><label>Своя норма, ккал (если хотите задать вручную)</label><input type="text" inputmode="numeric" id="foodTarget" value="${n&&n.manual?n.kcal:''}" placeholder="${n&&n.auto?'по расчёту '+n.auto:'например 2200'}"></div>
+    <div class="field"><label>БЖУ на кг веса тела</label>
+      <div class="grid2" style="gap:8px">
+        <label class="sf"><span>Белок, г/кг</span><input type="text" inputmode="decimal" id="foodPk" value="${n&&n.macroCustom?String(n.pk).replace('.',','):''}" placeholder="${n?String(n.pkAuto).replace('.',','):'1,6'}"></label>
+        <label class="sf"><span>Жиры, г/кг</span><input type="text" inputmode="decimal" id="foodFk" value="${n&&n.macroCustom?String(n.fk).replace('.',','):''}" placeholder="0,9"></label>
+      </div>
+      <div class="muted" style="margin-top:4px">Углеводы — всё, что остаётся от нормы калорий${n&&n.weight?` <span data-no-tr>(${n.p} г белка · ${n.f} г жиров · ${n.c} г углеводов при весе ${fmtNum(n.weight)} кг)</span>`:''}. Обычно: белок 1,6–2,2 г/кг, жиры 0,8–1,2 г/кг. Пусто — по расчёту.</div></div>
+    <button class="btn primary" data-food="saveNorm">Сохранить</button>
+    ${n ? normExplain(n) : ''}
+    ${weightGoalHtml(uid, n)}
+    ${own ? mealPlanHtml(uid) : ''}
+    <div class="muted" style="margin-top:10px">${ICON('bulb','flat sm')} Точность зависит от того, насколько честно записано всё съеденное. Учитывайте даже мелочи: масло при готовке (1 ст. л. ≈ 150 ккал), соусы и майонез, сахар и мёд в чае, орехи и сухофрукты «на ходу», сок, газировку, кофе с молоком. Незаписанные мелочи легко дают +300–500 ккал в день.</div>
+  </div>` : ''}
   ${own ? '' : `<div class="card" style="margin-bottom:10px;background:var(--surface2)">✍ Дневник подопечного <b>${esc(who.name)}</b>. Вы можете добавлять и менять записи и норму — подопечному придёт уведомление.</div>`}
   ${(()=>{ const sh = k => { const d = parseD(date); d.setDate(d.getDate()+k); return dstr(d); }, pv = sh(-1), nx = sh(1);
     const mini = (ds, dir) => { const e = sumFood(foodRows(ds)).kcal, k = n ? Math.min(1, e/Math.max(n.kcal,1)) : 0, C = 2*Math.PI*26, d = parseD(ds);
       return `<button class="kmini" data-food="${dir}"><svg viewBox="0 0 64 64" width="58" height="58"><circle cx="32" cy="32" r="26" stroke="var(--surface2)" stroke-width="7" fill="none"/><circle cx="32" cy="32" r="26" stroke="${n&&e>n.kcal*1.05?'var(--danger)':'var(--accent)'}" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-k)).toFixed(1)}" transform="rotate(-90 32 32)" opacity=".75"/></svg><span>${d.toLocaleDateString(I18N.locale,{weekday:'short'})} ${d.getDate()}</span></button>`; };
-    return `<div class="kcar">${mini(pv,'prev')}<div class="kcar-c"></div>${date<today?mini(nx,'next'):'<span class="kmini ph"></span>'}</div>`; })().replace('<div class="kcar-c"></div>', `<div class="kcar-c">${n ? kcalRing(s.kcal, n.kcal, true) : `<div class="kring kring-empty"><div class="kring-c"><b>${fmtNum(Math.round(s.kcal))}</b><span>ккал</span></div></div>`}</div>`)}
-  <div class="date-row"><div class="date-pill"><button data-food="prev">‹</button><b>${label}</b><button data-food="next" ${date>=today?'disabled':''}>›</button></div>${date<today?`<button class="date-back" data-food="today" title="${trn('Вернуться к сегодняшнему дню')}">↺ ${trn('Сегодня')}</button>`:''}</div>
+    return `<div class="kcar">${mini(pv,'prev')}<div class="kcar-c"></div>${date<today?mini(nx,'next'):'<span class="kmini ph"></span>'}</div>`; })().replace('<div class="kcar-c"></div>', `<div class="kcar-c">${date<today?`<button class="kc-today" data-food="today" title="${trn('Вернуться к сегодняшнему дню')}" aria-label="${trn('Вернуться к сегодняшнему дню')}">↺ ${trn('Сегодня')}</button>`:''}${n ? kcalRing(s.kcal, n.kcal, true) : `<div class="kring kring-empty"><div class="kring-c"><b>${fmtNum(Math.round(s.kcal))}</b><span>ккал</span></div></div>`}</div>`)}
+  <div class="date-row"><div class="date-pill"><button data-food="prev">‹</button><b>${label}</b><button data-food="next" ${date>=today?'disabled':''}>›</button></div></div>
   <div class="card food-sum" style="margin-bottom:10px">
     ${n ? `<div class="muted" style="text-align:center;margin:0 0 12px"><span>Съедено</span> <b data-no-tr>${nf(Math.round(s.kcal))} / ${nf(n.kcal)}</b> <span>ккал</span></div>
       ${(()=>{ const wn = waterNorm(uid, date), sc = dayScore(s, n, rows.filter(isWater).reduce((a,r)=>a+(+r.grams||0),0), wn.ml); if(!sc) return '';
@@ -6351,30 +6721,16 @@ function viewFood(){
     const rec = n ? Math.round(n.kcal * (MEAL_SHARE[m]||0.1) / 10) * 10 : 0;
     if(!list.length && m.startsWith('snack')) return `<button class="meal-snack" data-food="add" data-meal="${m}"><span class="meal-add" aria-hidden="true">+</span><span>${name}</span></button>`;
     if(!list.length) return `<button class="meal-card" data-food="add" data-meal="${m}"><span class="mc-ic">${ic}</span><span class="mc-tx"><b>${TT('Добавить: {x}', {x:trn(name).toLowerCase()})}</b>${rec?`<span class="muted">${TT('рекомендуется {a}–{b} ккал', {a:fmtNum(Math.round(rec*0.85/10)*10), b:fmtNum(Math.round(rec*1.15/10)*10)})}</span>`:''}</span><span class="meal-add" aria-hidden="true">+</span></button>`;
-    return `<div class="card meal" style="margin-bottom:10px">
-      <div class="meal-h"><span class="mc-ic sm">${ic}</span><b class="meal-t">${name}</b><span class="muted meal-k">${Math.round(ms.kcal)}${rec?' / '+fmtNum(rec):''} ккал</span><button class="meal-add" data-food="add" data-meal="${m}" title="Добавить">+</button></div>
-      ${list.map(r=>`<div class="food-item"><div style="flex:1;min-width:0;cursor:pointer" data-food="edit" data-id="${r.id}"><div style="overflow-wrap:anywhere">${esc(r.name)}${r.created_by && r.created_by!==r.user_id ? ' <span class="pill">✍ тренер</span>' : ''}</div>
+    const open = !!(State.mealOpen||{})[m];
+    return `<div class="card meal ${open?'open':''}" style="margin-bottom:10px">
+      <div class="meal-h" data-food="mealToggle" data-meal="${m}" role="button" aria-expanded="${open}"><span class="mc-ic sm">${ic}</span><span class="meal-tt"><b class="meal-t">${name}</b><span class="muted meal-n">${list.length} ${trn(plural(list.length,'блюдо','блюда','блюд'))}</span></span><span class="muted meal-k">${Math.round(ms.kcal)}${rec?' / '+fmtNum(rec):''} ккал</span><span class="meal-chev" aria-hidden="true">›</span><button class="meal-add" data-food="add" data-meal="${m}" title="Добавить">+</button></div>
+      ${open ? list.map(r=>`<div class="food-item"><div style="flex:1;min-width:0;cursor:pointer" data-food="edit" data-id="${r.id}"><div style="overflow-wrap:anywhere">${esc(r.name)}${r.created_by && r.created_by!==r.user_id ? ' <span class="pill">✍ тренер</span>' : ''}</div>
         <div class="muted">${fmtNum(+r.grams)} ${unitOf(r)} · Б ${fmtNum(+r.protein)} · Ж ${fmtNum(+r.fat)} · У ${fmtNum(+r.carbs)}</div></div>
-        <b>${Math.round(+r.kcal)}</b><button class="btn sm ghost del-link" data-food="del" data-id="${r.id}" title="Удалить">✕</button></div>`).join('')}
+        <b>${Math.round(+r.kcal)}</b><button class="btn sm ghost del-link" data-food="del" data-id="${r.id}" title="Удалить">✕</button></div>`).join('') : ''}
     </div>`; }).join('')}
   <div class="card" style="margin-bottom:10px"><h3>Калории за неделю</h3>${chart}
     ${n?'<div class="muted">Пунктир — дневная норма, вишнёвая точка — день сверх нормы.</div>':''}</div>
-  <div class="card" style="margin-bottom:10px"><h3>Рекомендуемая калорийность</h3>
-    ${n && n.bmr ? `<div class="muted" style="margin-bottom:8px">${own?'По вашим данным':'По данным подопечного'}: ${n.gender==='male'?'мужчина':'женщина'}, ${n.age} ${plural(n.age,'год','года','лет')}, ${fmtNum(n.weight)} кг, ${fmtNum(n.h)} см. Нажмите на цель, чтобы выбрать её.</div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px">${KCAL_GOALS.map(([id,l])=>`<button class="btn ${n.goal===id?'primary':''}" style="display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;height:auto;white-space:normal;line-height:1.25" data-food="goal" data-g="${id}"><b style="font-size:17px">${n.byGoal[id]}</b><span style="font-size:11.5px">${l}</span></button>`).join('')}</div>`
-      : `<div class="muted" style="margin-bottom:8px">${own?'Укажите':'Подопечному нужно указать'} возраст, пол, вес и рост в личных данных — приложение рассчитает норму для цели.</div>`}
-    <div class="field"><label>Уровень активности</label><select id="foodActivity">${ACTIVITY.map(([v,l])=>`<option value="${v}" ${(n?n.activity:'1.375')==v?'selected':''}>${l}</option>`).join('')}</select></div>
-    <div class="field"><label>Своя норма, ккал (если хотите задать вручную)</label><input type="text" inputmode="numeric" id="foodTarget" value="${n&&n.manual?n.kcal:''}" placeholder="${n&&n.auto?'по расчёту '+n.auto:'например 2200'}"></div>
-    <div class="field"><label>БЖУ на кг веса тела</label>
-      <div class="grid2" style="gap:8px">
-        <label class="sf"><span>Белок, г/кг</span><input type="text" inputmode="decimal" id="foodPk" value="${n&&n.macroCustom?String(n.pk).replace('.',','):''}" placeholder="${n?String(n.pkAuto).replace('.',','):'1,6'}"></label>
-        <label class="sf"><span>Жиры, г/кг</span><input type="text" inputmode="decimal" id="foodFk" value="${n&&n.macroCustom?String(n.fk).replace('.',','):''}" placeholder="0,9"></label>
-      </div>
-      <div class="muted" style="margin-top:4px">Углеводы — всё, что остаётся от нормы калорий${n&&n.weight?` <span data-no-tr>(${n.p} г белка · ${n.f} г жиров · ${n.c} г углеводов при весе ${fmtNum(n.weight)} кг)</span>`:''}. Обычно: белок 1,6–2,2 г/кг, жиры 0,8–1,2 г/кг. Пусто — по расчёту.</div></div>
-    <button class="btn primary" data-food="saveNorm">Сохранить</button>
-    ${n ? normExplain(n) : ''}
-    <div class="muted" style="margin-top:10px">${ICON('bulb','flat sm')} Точность зависит от того, насколько честно записано всё съеденное. Учитывайте даже мелочи: масло при готовке (1 ст. л. ≈ 150 ккал), соусы и майонез, сахар и мёд в чае, орехи и сухофрукты «на ходу», сок, газировку, кофе с молоком. Незаписанные мелочи легко дают +300–500 ккал в день.</div>
-  </div>`;
+`;
 }
 
 // кольцо «осталось ккал»: заполняется по мере съеденного; сверх нормы — красное
@@ -6615,8 +6971,23 @@ function foodClick(ds){
   if(a==='prev' || a==='next'){ const d = parseD(foodDate()); d.setDate(d.getDate() + (a==='next'?1:-1)); if(dstr(d)<=dstr(new Date())) State.foodDate = dstr(d); renderMain(); return; }
   if(a==='details'){ State.view='participants'; State.participantProfile=selfParticipantId(); rerender(); return; }
   if(a==='saveNorm') return saveFoodNorm();
+  if(a==='wgSave'){ const kg = numIn((document.getElementById('wgKg')||{}).value||''), dt = (document.getElementById('wgDate')||{}).value||'';
+    if(!(kg>=30 && kg<=300)) return toast(trn('Цель веса: от 30 до 300 кг')); if(!dt || dt<dstr(new Date())) return toast(trn('Выберите дату в будущем'));
+    return saveFoodPatch({weight_goal_kg: kg, weight_goal_date: dt}, trn('Цель по весу сохранена')); }
+  if(a==='wgClear') return saveFoodPatch({weight_goal_kg: null, weight_goal_date: null}, trn('Цель по весу убрана'));
+  if(a==='mp'){ const P = mealDraft(foodUid()); if(ds.k==='mode') P.mode = ds.v; else if(ds.k==='n') P.n = +ds.v; else if(ds.k==='if'){ const [x,y] = ds.v.split('-'); P.from = x; P.to = y; } renderMain(); return; }
+  if(a==='mpOn'){ mealDraft(foodUid()).on = !!(document.querySelector('[data-food=mpOn]')||{}).checked; return; }
+  if(a==='mpSkip'){ mealDraft(foodUid()).skipIfLogged = !!(document.querySelector('[data-food=mpSkip]')||{}).checked; return; }
+  if(a==='mpGeo'){ if(!navigator.geolocation) return toast(trn('Геолокация недоступна — выберите город'));
+    navigator.geolocation.getCurrentPosition(pos=>{ const P = mealDraft(foodUid()); P.lat = Math.round(pos.coords.latitude*100)/100; P.lon = Math.round(pos.coords.longitude*100)/100; P.city = 'geo'; P.tz = -new Date().getTimezoneOffset(); renderMain(); }, ()=>toast(trn('Не удалось определить место — выберите город')), {timeout:10000, maximumAge:3600000}); return; }
+  if(a==='mpSave'){ const P = mealDraft(foodUid()), f = document.getElementById('mpFrom'), t = document.getElementById('mpTo'); if(f) P.from = f.value || P.from; if(t) P.to = t.value || P.to;
+    if(P.mode!=='ramadan') P.tz = -new Date().getTimezoneOffset();
+    const plan = {on:!!P.on, mode:P.mode, n:+P.n||3, from:P.from, to:P.to, city:P.city, lat:+P.lat, lon:+P.lon, tz:+P.tz||300, skipIfLogged:P.skipIfLogged!==false};
+    return saveFoodPatch({meal_plan: plan}, P.on ? trn('Напоминания о еде включены') : trn('Напоминания о еде выключены')); }
+  if(a==='normToggle'){ State.foodNormOpen = !State.foodNormOpen; renderMain(); if(State.foodNormOpen) requestAnimationFrame(()=>{ const c = document.querySelector('.food-norm'); c && c.scrollIntoView({block:'start', behavior:'smooth'}); }); return; }
+  if(a==='mealToggle'){ State.mealOpen = State.mealOpen || {}; State.mealOpen[ds.meal] = !State.mealOpen[ds.meal]; renderMain(); return; }
   if(a==='water') return waterTap(+ds.i);
-  if(a==='wgoal'){ const uid = foodUid(), n = waterNorm(uid, foodDate()), base = n.manual ? n.ml : n.ml - (n.train?500:0);
+  if(a==='wgoal'){ const uid = foodUid(), n = waterNorm(uid, foodDate()), base = n.manual ? n.ml : n.base;
     const v = ds.v==='auto' ? null : Math.max(500, Math.min(6000, base + (ds.v==='+' ? WATER_ML : -WATER_ML)));
     return saveFoodPatch({water_goal_ml: v}, v ? TT('Норма воды: {v} л', {v:ltr(v)}) : trn('Норма воды — по весу')); }
   if(a==='goal') return saveFoodPatch({kcal_goal: ds.g}, 'Цель сохранена');
@@ -6766,25 +7137,24 @@ function setTile(icon, title, sub, attrs, accent){ return `<button class="st-til
 // образцы палитр: половина — фон темы, половина — акцент; нажатие сразу применяет
 function paletteStrip(){ const cur = DB.settings.themeColor;
   const list = PRESET_THEMES.filter(t=>t.design==='lw').concat(PRESET_THEMES.filter(t=>t.design!=='lw').slice(0,0));
-  return `<div class="pal-strip">${list.map(t=>{ const v = t.D||t.L; return `<button class="pal-sw ${cur===t.id?'on':''}" data-pick-theme="${t.id}" title="${esc(t.name)}" style="background:linear-gradient(135deg,${v.surface} 50%,${t.dark||t.accent} 50%)"></button>`; }).join('')}</div>`; }
+  return `<div class="pal-strip" data-keepx="pal">${list.map(t=>{ const v = t.D||t.L; return `<button class="pal-sw ${cur===t.id?'on':''}" data-pick-theme="${t.id}" title="${esc(t.name)}" style="background:linear-gradient(135deg,${v.surface} 50%,${t.dark||t.accent} 50%)"></button>`; }).join('')}</div>`; }
 function viewSettings(){
   const s = DB.settings, pg = State.setPage;
   if(pg && SET_PAGES[pg]) return `<div class="sub-head"><button class="btn sm ghost back-up" data-set-page="">← Настройки</button><h2>${SET_PAGES[pg]}</h2></div>${settingsPage(pg)}`;
   const c = coach(), plan = planOf(), o = uiOpt(), th = PRESET_THEMES.find(t=>t.id===s.themeColor)||PRESET_THEMES[0];
   const chip = (attr, val, on, label) => `<button class="q-chip ${on?'on':''}" ${attr}="${val}">${label}</button>`;
   const grpH = t => `<div class="set-gh">${trn(t)}</div>`;
-  return `${coach().hideInstall ? '' : installCard(false)}<div class="card st-card"><b>Быстро</b>
-      <div class="q-row">${chip('data-q-units','kg',s.units==='kg','кг')}${chip('data-q-units','lb',s.units==='lb','lb')}<span class="q-sep"></span>${UI_SIZES.map(([v,l],i)=>chip('data-q-size',v,o.size===v,`<span style="font-size:${12+i*3}px">A</span>`)).join('')}</div>
-      <div class="q-row"><span class="muted">${trn('Язык')}</span>${I18N.select()}</div></div>
+  const sz = (UI_SIZES.find(([v])=>v===o.size)||[])[1] || '';
+  return `${coach().hideInstall ? '' : installCard(false)}<div class="card st-card st-look">
+      <button class="sl-row" data-set-page="look"><span class="sr-ic">${ICON('palette')}</span><b>${trn('Оформление')}</b><span class="sl-v">${esc(trn(th.name))}${sz?' · '+esc(trn(sz)):''} ›</span></button>
+      <label class="sl-row"><span class="sr-ic">${ICON('globe')}</span><b>${trn('Язык')}</b>${I18N.select()}</label>
+      <div class="sl-row"><span class="sr-ic">${ICON('kettlebell')}</span><b>${trn('Единицы')}</b><span class="sl-v">${chip('data-q-units','kg',s.units==='kg','кг')}${chip('data-q-units','lb',s.units==='lb','lb')}</span></div></div>
     ${grpH('Тренировки')}<div class="st-grid">
       ${setTile('coach','Режим тренировки', c.minimal?'упрощённый · '+(PROGRAMS[progKey(c)]?PROGRAMS[progKey(c)].title:'без программы'):'обычный', 'data-set-page="coach"', true)}
       ${setTile('dumbbell','Упражнения', TT('{n} · свои и общие', {n:DB.exercises.length}), 'data-set-page="exercises"')}
     </div>
-    ${grpH('Оформление')}<div class="st-grid">
-      ${setTile('palette','Оформление', esc(trn(th.name))+' · '+esc(o.font), 'data-set-page="look"')}
-    </div>
     <div class="card st-card"><div class="row" style="justify-content:space-between"><b>Цветовая палитра</b><button class="lnk" data-set-page="themes">${trn('все')} ›</button></div>${paletteStrip()}</div>
-    ${grpH('Аккаунт')}<div class="st-grid">
+    ${grpH('Аккаунт')}<div class="st-grid acc-grid">
       ${setTile(plan.ic||'leaf', 'Подписка', esc(plan.name)+(plan.until?' · '+TT('до {d}', {d:fmtDate(plan.until.slice(0,10))}):''), 'data-set-page="plans"')}
       ${setTile('download','Резервная копия', 'файл в чат с ботом', 'data-set-page="backup"')}
       ${setTile('transfer','Перенос аккаунта', 'на новый Telegram', 'data-set-page="transfer"')}
@@ -6793,6 +7163,7 @@ function viewSettings(){
     ${grpH('Помощь')}
     <div class="set-group">
       ${setRow('mark','Инструкция по приложению', 'как пользоваться · подходы и галочка', 'data-app-guide="1"')}
+      ${setRow('phone','Установка приложения и шагов', PLATFORM.ios ? 'iPhone · «Команды» для шагов' : 'Android · Light Weight Steps', 'data-install-guide="1"')}
       ${setRow('book','Справка по упражнениям', 'техника и мышцы', 'data-nav="help"')}
       ${(DB.links||[]).some(x=>x.section==='support')?setRow('heart', esc(linkText('support_title')||'Поддержать автора'), '', 'data-links="support"'):''}
       ${(DB.links||[]).some(x=>x.section==='bloggers')?setRow('star', esc(linkText('bloggers_title')||'Рекомендации автора'), '', 'data-links="bloggers"'):''}
@@ -6821,6 +7192,7 @@ function settingsPage(pg){
       <label class="set-row-i"><span class="sr-ic">${ICON('kettlebell')}</span><span class="sr-t"><b>Единицы веса</b></span><select data-setting="units"><option value="kg" ${s.units==='kg'?'selected':''}>Килограммы</option><option value="lb" ${s.units==='lb'?'selected':''}>Фунты</option></select></label>
     </div>`); }
   if(pg==='coach') return sfold('mode','coach','Режим тренировки', coachSettingsCard()) + sfold('progs','stats','Свои программы', programsCard()) + sfold('rest','stopwatch','Отдых и шаги',  `<div class="card" style="margin-bottom:10px"><div class="field" style="margin:0"><label>Отдых между подходами по умолчанию, сек</label><input type="text" inputmode="numeric" data-setting="restDefault" value="${s.restDefault}"></div>
+    <div class="field" style="margin:10px 0 0"><label>${trn('Экран отдыха в пошаговом режиме')}</label><select data-ui="rest"><option value="ring" ${coach().restAnim!=='classic'?'selected':''}>${trn('Кольцо — «дышит», убывает')}</option><option value="classic" ${coach().restAnim==='classic'?'selected':''}>${trn('Классика — только цифры')}</option></select></div>
     <div class="field" style="margin:10px 0 0"><label>Норма шагов в день (для календаря)</label><input type="text" inputmode="numeric" data-coach-steps="1" value="${stepsGoal()}"></div></div>`);
   if(pg==='exercises') return sfold('exlist','dumbbell', TT('Список упражнений ({n})', {n:DB.exercises.length}), `<div class="card ex-list" id="exList" style="margin-bottom:10px">
     ${isAdmin() ? DB.exercises.map(e=>`<div class="ex-admin">
@@ -7107,10 +7479,33 @@ function installCard(full){
       <div class="muted inst-note">${trn('Питание, вода, шаги и замеры пока сохраняются только при подключении к сети.')}</div>${P.tg?'':logoutRow()}`:''}
   </div>`;
 }
+// ===== живая тренировка: раз в 5 секунд сверяемся с сервером, пока тренировка идёт (правка с другого устройства видна сразу) =====
+let liveBusy = false;
+document.addEventListener('input', e=>{ if(e.target.closest && e.target.closest('#modalRoot')) State.lastEditAt = Date.now(); }, true);
+setInterval(async ()=>{
+  if(liveBusy || document.visibilityState!=='visible' || isOffline() || !window.DB || !DB.workouts) return;
+  const me = selfParticipantId(), td = dstr(new Date()), yd = dstr(new Date(Date.now()-86400000));
+  const mine = id => id===me || (DB.trainerLinks||[]).some(l=>l.trainer_id===me && l.trainee_id===id && l.active!==false);
+  const ids = DB.workouts.filter(w=>w.startedAt && w.status!=='done' && (w.date===td || w.date===yd) && mine(w.participantId)).map(w=>w.id);
+  const m = State.modal; if(m && m.kind==='workout' && m.w && m.w.startedAt && !ids.includes(m.w.id)) ids.push(m.w.id);
+  if(!ids.length) return;
+  liveBusy = true;
+  try{
+    const ch = await Storage.pullLive(ids.slice(0, 20));
+    if(ch.length){
+      const mm = State.modal;
+      if(mm && (mm.kind==='workout' || mm.kind==='guided') && mm.w && ch.includes(mm.w.id)){
+        const typing = document.activeElement && document.activeElement.closest && document.activeElement.closest('#modalRoot') && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+        if(!typing && Date.now() - (State.lastEditAt||0) > 4000){ mm.w = DB.workouts.find(x=>x.id===mm.w.id) || mm.w; renderModal(); }
+      } else renderMain();
+    }
+  }catch(_){}
+  liveBusy = false;
+}, 5000);
 // ===== обновления: и мини-приложение в Telegram, и установленное приложение подхватывают новую версию сами =====
 // Номер сборки совпадает с version.json на сайте. При открытии и при возврате в приложение (не чаще раза в 10 минут)
 // сверяемся; если версия новее — сохраняем данные и перезапускаемся, но только когда не открыто окно (тренировка, ввод).
-const APP_BUILD = '2026-12-12.37';
+const APP_BUILD = '2026-12-12.42';
 let updChecked = 0, updPending = false;
 async function checkUpdate(force){
   if(!force && Date.now() - updChecked < 10*60*1000) return; updChecked = Date.now();
@@ -7267,15 +7662,19 @@ function detailsCard(uid){
       <div class="field"><label>Рост, см</label><input type="text" inputmode="numeric" id="pdHeight" value="${v.height_cm??''}"></div>
     </div>
     <div class="field"><label>Цель занятий</label><input type="text" id="pdGoal" list="pdGoals" value="${esc(v.goal||'')}"><datalist id="pdGoals">${GOAL_OPTIONS.map(g=>`<option value="${g}">`).join('')}</datalist></div>
-    <div class="card" style="background:var(--surface2);margin:4px 0 12px">
-      <b>🎫 Абонемент в зал</b>
+    <div class="card mem-card" style="background:var(--surface2);margin:4px 0 12px">
+      <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:8px"><b>${trn('Абонемент в зал')}</b><button class="lnk" data-mem-edit="1">${trn('Изменить')}</button></div>
+      <div class="mem-view muted" style="margin-top:4px">${v.membership_end ? (membershipStatus(v.membership_end) || TT('до {d}', {d:fmtDateShort(v.membership_end)})) : trn('не указан')}</div>
+      <div class="mem-edit hidden">
       <div class="grid2" style="margin-top:8px">
         <div class="field"><label>Дата покупки</label><input type="date" id="pdMemStart" value="${v.membership_start||''}"></div>
         <div class="field"><label>Срок</label><select id="pdMemTerm">
           <option value="">—</option>${MEMBERSHIP_TERMS.map(([k,l])=>`<option value="${k}" ${v.membership_term===k?'selected':''}>${l}</option>`).join('')}</select></div>
       </div>
       <div class="field ${v.membership_term==='custom'?'':'hidden'}" id="pdMemEndWrap"><label>Дата окончания</label><input type="date" id="pdMemEnd" value="${v.membership_end||''}"></div>
-      <div class="muted">${membershipStatus(v.membership_end) || 'Бот напомнит за 4 дня и за 1 день до окончания.'}</div>
+      <div class="muted">${trn('Бот напомнит за 4 дня и за 1 день до окончания.')}</div>
+      <button class="btn primary sm" style="margin-top:8px" data-save-details="1">${trn('Сохранить')}</button>
+      </div>
     </div>
     <label class="row"><input type="checkbox" id="pdPublic" ${v.show_public?'checked':''}> Показывать всем моим участникам</label>
     <label class="row" style="margin-top:4px"><input type="checkbox" id="pdTrainer" ${v.show_trainer||v.show_public?'checked':''}> Показывать тренеру</label>
@@ -7670,21 +8069,40 @@ function askConfirm(title, text, yesLabel, onYes){
   renderModal();
 }
 // ===== отдых между подходами: запускается сам после ввода повторений; в конце — «Приступаем!» =====
-const Rest = { left:0, t:null, done:null,
-  start(sec, done){ sec = Number(sec)||DB.settings.restDefault||120; if(sec<=0) return; this.stop(true); this.left = sec; this.done = done||null; this.draw(); this.t = setInterval(()=>this.tick(), 1000); },
-  tick(){ this.left--; if(this.left>0) return this.draw(); clearInterval(this.t); this.t=null; this.draw(true);
+const Rest = { left:0, plan:0, t:null, done:null, overAt:0,
+  start(sec, done){ sec = Number(sec)||DB.settings.restDefault||120; if(sec<=0) return; this.stop(true); this.left = sec; this.plan = sec; this.done = done||null; this.draw(); this.t = setInterval(()=>this.tick(), 1000); },
+  // update40: отдых кончился — не убираем таймер, а считаем «переработку» до следующего подхода (до 15 мин)
+  tick(){ if(this.overAt){ if(Date.now()-this.overAt > 15*60000) return this.stop(true); return this.draw(); }
+    this.left--; if(this.left>0) return this.draw();
     try{ const h = window.Telegram && Telegram.WebApp.HapticFeedback; h && h.notificationOccurred('success'); }catch(e){}
     try{ navigator.vibrate && navigator.vibrate([200,100,200]); }catch(e){}
-    const cb = this.done; this.done = null; if(cb) cb(); else setTimeout(()=>{ if(!this.t) this.stop(true); }, 4000); },
-  add(d){ if(!this.t) return; this.left = Math.max(1, this.left+d); this.draw(); },
-  stop(silent){ clearInterval(this.t); this.t=null; const el = document.getElementById('restBar'); if(el) el.remove(); if(!silent && this.done){ const cb=this.done; this.done=null; cb(); } },
-  draw(end){ const g = document.getElementById('gRestNum'); if(g){ g.textContent = end ? 'Приступаем!' : fmtTime(this.left); const b = document.getElementById('restBar'); if(b) b.remove(); return; }
+    this.left = 0; this.overAt = Date.now(); const cb = this.done; this.done = null; if(cb) cb(); this.draw(); },
+  over(){ return this.overAt ? Math.floor((Date.now()-this.overAt)/1000) : 0; },
+  // фактический отдых для записи в подход: план + переработка − ~25 сек на сам подход; раньше времени — сколько прошло
+  settle(){ if(!this.t) return null; const r = this.overAt ? this.plan + Math.max(0, this.over()-25) : this.plan - this.left; this.stop(true); return Math.max(0, Math.round(r)); },
+  add(d){ if(!this.t || this.overAt) return; this.left = Math.max(1, this.left+d); this.plan = Math.max(1, this.plan+d); this.draw(); },
+  stop(silent){ clearInterval(this.t); this.t=null; this.overAt = 0; document.querySelectorAll('#restBar,.w-rest').forEach(x=>x.remove()); if(!silent && this.done){ const cb=this.done; this.done=null; cb(); } },
+  ring(r, sw){ const c = +(2*Math.PI*r).toFixed(1), k = this.overAt ? 1 : Math.max(0, this.left/Math.max(1,this.plan)); return {c, off: +(c*(1-k)).toFixed(1)}; },
+  draw(){
+    const txt = this.overAt ? '+'+fmtTime(this.over()) : fmtTime(this.left);
+    // пошаговый режим: экран отдыха (кольцо) или плашка переработки на экране подхода
+    const g = document.getElementById('gRestNum'), go = document.getElementById('gOver');
+    if(g || go){ if(g){ g.textContent = txt; const pr = document.getElementById('gRestPr'); if(pr){ const R = this.ring(98); pr.style.strokeDashoffset = R.off; } const box = document.getElementById('gRestBox'); if(box){ box.classList.toggle('over', !!this.overAt); box.classList.toggle('end', !this.overAt && this.left<=3); } }
+      if(go){ go.hidden = !this.overAt; const n = go.querySelector('b'); if(n) n.textContent = txt; }
+      document.querySelectorAll('#restBar,.w-rest').forEach(x=>x.remove()); return; }
+    // обычный режим: отдых живёт в закреплённой шапке тренировки и ничего не закрывает
+    const bar = document.querySelector('#modalRoot .w-bar');
+    const R = this.ring(9);
+    const inner = `<span class="wr-ring"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" class="tr"/><circle cx="12" cy="12" r="9" class="pr" stroke-dasharray="${R.c}" stroke-dashoffset="${R.off}"/></svg></span>
+      <span class="wr-t"><small>${this.overAt ? trn('сверх отдыха') : trn('Отдых')}</small><b data-no-tr>${txt}</b></span>${this.overAt ? '' : `<button data-rest="15">+15</button>`}<button data-rest="x" class="wr-go" title="${trn('Пропустить отдых')}">${trn('К подходу')} ›</button>`;
+    const wire = el => { el.onclick = e=>{ e.stopPropagation(); const b = e.target.closest('[data-rest]'); if(!b) return; const a = b.dataset.rest; if(a==='x') Rest.stop(); else Rest.add(+a); }; };
+    if(bar){ document.getElementById('restBar')?.remove(); let el = bar.querySelector('.w-rest');
+      if(!el){ el = document.createElement('div'); el.className = 'w-rest'; wire(el); bar.insertBefore(el, bar.children[1]||null); }
+      el.classList.toggle('over', !!this.overAt); el.innerHTML = inner; return; }
     let el = document.getElementById('restBar');
-    if(!el){ el = document.createElement('div'); el.id='restBar'; el.className='rest-bar'; document.body.appendChild(el);
-      el.onclick = e=>{ const b = e.target.closest('[data-rest]'); if(!b) return; const a = b.dataset.rest; if(a==='x') Rest.stop(); else Rest.add(+a); }; }
-    el.classList.toggle('go', !!end);
-    el.innerHTML = end ? `<b>Приступаем!</b><button data-rest="x">OK</button>`
-      : `<span>Отдых</span><b data-no-tr>${fmtTime(this.left)}</b><button data-rest="-15">−15</button><button data-rest="15">+15</button><button data-rest="x" title="Пропустить отдых">✕</button>`; } };
+    if(!el){ el = document.createElement('div'); el.id='restBar'; el.className='rest-bar'; document.body.appendChild(el); wire(el); }
+    el.classList.toggle('go', !!this.overAt);
+    el.innerHTML = inner; } };
 function toast(msg){
   document.querySelectorAll('.toast').forEach(x=>x.remove());
   const t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t);
@@ -8004,7 +8422,7 @@ function handleMainChange(e, ds){
   }
   if(ds.statsParticipant!==undefined){ State.statsParticipant=e.target.value; renderMain(); return true; }
   if(ds.statsPeriod!==undefined){ State.statsPeriod=e.target.value; renderMain(); return true; }
-  if(ds.ui!==undefined){ const c = coach(), v = e.target.value; if(ds.ui==='font') c.font = v; if(ds.ui==='size') c.textSize = v; if(ds.ui==='mark') c.dayMark = v; saveCoach(); applyUi(); renderMain(); return true; }
+  if(ds.ui!==undefined){ const c = coach(), v = e.target.value; if(ds.ui==='font') c.font = v; if(ds.ui==='size') c.textSize = v; if(ds.ui==='mark') c.dayMark = v; if(ds.ui==='rest') c.restAnim = v; saveCoach(); applyUi(); renderMain(); return true; }
   if(ds.coachSteps!==undefined){ const v = parseInt(e.target.value,10); const c = coach(); c.stepsGoal = v>=1000 && v<=50000 ? v : null; saveCoach(); toast(TT('Норма шагов: {n}', {n:fmtNum(stepsGoal())})); return true; }
   if(ds.setting!==undefined){
     const key = ds.setting; const val = e.target.value;
@@ -8036,14 +8454,15 @@ function handleMainChange(e, ds){
 
 /* ===================== GLOBAL DELEGATED LISTENERS (bound once) ===================== */
 function initEvents(){
-  document.addEventListener('change', (e)=>{ if(e.target.id==='bcPhoto' && e.target.files && e.target.files[0]){ scanPhoto(e.target.files[0]); e.target.value=''; return; } if(e.target.matches && e.target.matches('[data-food-water-remind]')) saveFoodPatch({water_remind: e.target.checked}, e.target.checked ? trn('Напоминания о воде включены') : trn('Напоминания о воде выключены')); });
+  document.addEventListener('change', (e)=>{ if(e.target.matches && e.target.matches('[data-food-city]')){ const c = MEAL_CITIES[e.target.selectedIndex]; if(c){ const P = mealDraft(foodUid()); P.city = c[0]; P.lat = c[1]; P.lon = c[2]; P.tz = c[3]; renderMain(); } return; }
+    if(e.target.id==='bcPhoto' && e.target.files && e.target.files[0]){ scanPhoto(e.target.files[0]); e.target.value=''; return; } if(e.target.matches && e.target.matches('[data-food-water-remind]')) saveFoodPatch({water_remind: e.target.checked}, e.target.checked ? trn('Напоминания о воде включены') : trn('Напоминания о воде выключены')); });
   document.addEventListener('click', (e)=>{
     const foodEl = e.target.closest('#main [data-food],#modalRoot [data-food]');
     if(foodEl){ if(!foodEl.disabled) foodClick(foodEl.dataset); return; }
     const rpeEl = e.target.closest('#modalRoot [data-rpe-cycle]');
     if(rpeEl && State.modal && State.modal.w){ const [bi,ei,si] = rpeEl.dataset.rpeCycle.split('.').map(Number), st = (((State.modal.w.blocks[bi]||{}).exercises||[])[ei]||{}).sets, x = st && st[si];
       if(x){ const K = ['', ...Object.keys(RPE)], nx = K[(K.indexOf(x.rpe||'')+1)%K.length]; if(nx) x.rpe = nx; else delete x.rpe; autosaveWorkout(); renderModalKeep(); } return; }
-    const modalEl = e.target.closest('#modalRoot [data-ext],#modalRoot [data-close-overlay],#modalRoot [data-close-modal],#modalRoot [data-add-block],#modalRoot [data-ach-info],#modalRoot [data-set-drop],#modalRoot [data-move-ex],#modalRoot [data-move-block],#modalRoot [data-add-cardio],#modalRoot [data-remove-block],#modalRoot [data-add-exercise],#modalRoot [data-remove-exercise],#modalRoot [data-add-set],#modalRoot [data-remove-set],#modalRoot [data-save-workout],#modalRoot [data-close-editor],#modalRoot [data-finish-workout],#modalRoot [data-result-ok],#modalRoot [data-tsw],#modalRoot [data-set-open],#modalRoot [data-step],#modalRoot [data-set-done],#modalRoot [data-save-as-template],#modalRoot [data-delete-workout],#modalRoot [data-pick-exercise],#modalRoot [data-create-exercise],#modalRoot [data-confirm-yes],#modalRoot [data-recur-scope],#modalRoot [data-confirm-template],#modalRoot [data-import-example],#modalRoot [data-import-run],#modalRoot [data-help],#modalRoot [data-zoom],#modalRoot [data-send-cert]');
+    const modalEl = e.target.closest('#modalRoot [data-ext],#modalRoot [data-close-overlay],#modalRoot [data-close-modal],#modalRoot [data-add-block],#modalRoot [data-ach-info],#modalRoot [data-set-drop],#modalRoot [data-move-ex],#modalRoot [data-move-block],#modalRoot [data-add-cardio],#modalRoot [data-remove-block],#modalRoot [data-add-exercise],#modalRoot [data-remove-exercise],#modalRoot [data-ex-note-open],#modalRoot [data-mood],#modalRoot [data-add-set],#modalRoot [data-remove-set],#modalRoot [data-save-workout],#modalRoot [data-close-editor],#modalRoot [data-finish-workout],#modalRoot [data-result-ok],#modalRoot [data-tsw],#modalRoot [data-tsw-add],#modalRoot [data-set-open],#modalRoot [data-step],#modalRoot [data-set-done],#modalRoot [data-save-as-template],#modalRoot [data-delete-workout],#modalRoot [data-pick-exercise],#modalRoot [data-create-exercise],#modalRoot [data-confirm-yes],#modalRoot [data-recur-scope],#modalRoot [data-confirm-template],#modalRoot [data-import-example],#modalRoot [data-import-run],#modalRoot [data-help],#modalRoot [data-zoom],#modalRoot [data-send-cert]');
     if(modalEl){ if(handleModalClick({target:e.target, currentTarget:modalEl, preventDefault:()=>e.preventDefault()}, modalEl.dataset)) return; }
     const overlay = e.target.closest('.overlay');
     if(overlay && e.target===overlay){ closeModal(); return; }
@@ -8065,10 +8484,12 @@ function initEvents(){
       const el = document.querySelector('[data-exsearch]'); if(el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
       return;
     }
+    if(e.target.matches('#modalRoot [data-ex-note]')){ const m = State.modal, [bi,ei] = e.target.dataset.exNote.split('.').map(Number), ex = m && m.w && m.w.blocks[bi] && m.w.blocks[bi].exercises[ei];
+      if(ex){ const v = e.target.value.trim().slice(0,300); if(v) ex.note = v; else delete ex.note; if(e.type==='change') autosaveWorkout(); } return; }
     // for free-text/number fields use 'input' for live recalculation; for select/checkbox use 'change'
     const tag = e.target.tagName;
     const isTextish = tag==='INPUT' && ['text','number','date','time'].includes(e.target.type);
-    if(isTextish && e.type!=='input'){ if(e.type==='change' && e.target.matches('#modalRoot [data-set]')){ restAfterSet(e.target); } return; }
+    if(isTextish && e.type!=='input'){ if(e.type==='change' && e.target.matches('#modalRoot [data-set]')){ stampSet(e.target); restAfterSet(e.target); } return; }
     if(!isTextish && e.type!=='change') return;
     const modalEl = e.target.closest('#modalRoot [data-w],#modalRoot [data-block-kind],#modalRoot [data-block-rest],#modalRoot [data-dropset],#modalRoot [data-withbw],#modalRoot [data-set],#modalRoot [data-recur-on],#modalRoot [data-recur-freq],#modalRoot [data-recur-until],#modalRoot [data-recur-day]');
     if(modalEl){ if(handleModalChange(e, modalEl.dataset)) return; }
@@ -8256,6 +8677,18 @@ function plannedLock(w){
 function lockToast(w){ toast(TT('Тренировка запланирована на {d}. Приступить можно, когда наступит это время.', {d:plannedLock(w)})); }
 // F3 самочувствие перед стартом: хранится в поле «Результат / самочувствие» (w.result) — без новых колонок в базе
 const FEEL = {great:'Отлично', ok:'Нормально', tired:'Устал', pain:'Что-то болит'};
+// update40: итог тренировки — 4 своих иконки (без эмодзи), хранится отдельным куском в «Результат / самочувствие»
+const MOOD = {war:'Бог войны', hall:'Бог зала', alive:'Живой', slime:'Слизень'};
+const MOOD_SVG = {
+  war:`<path d="M24 3c2 3 4 4 3 7-1-1-2-1-3 0-1-1-2-1-3 0-1-3 1-4 3-7z" fill="url(#lwCherry)"/><path d="M11 22C6 20 4 14 6 7c2 5 5 7 8 8M37 22c5-2 7-8 5-15-2 5-5 7-8 8" fill="url(#lwCherry)"/><path d="M24 11c-8 0-13 6-13 14v8l5 5h16l5-5v-8c0-8-5-14-13-14z" fill="url(#lwMetal)"/><path d="M15 25h7l2 3 2-3h7" fill="none" stroke="#141418" stroke-width="3" stroke-linejoin="round"/><path d="M24 30v7" stroke="#141418" stroke-width="2.4" stroke-linecap="round"/>`,
+  hall:`<path d="M14 19l2.5-9 7.5 6 7.5-6 2.5 9z" fill="url(#lwCherry)"/><rect x="10" y="28" width="28" height="4" rx="2" fill="url(#lwMetal)"/><rect x="6" y="21" width="6" height="18" rx="2" fill="url(#lwMetal)"/><rect x="36" y="21" width="6" height="18" rx="2" fill="url(#lwMetal)"/><rect x="2" y="24" width="4" height="12" rx="1.5" fill="url(#lwMetal)"/><rect x="42" y="24" width="4" height="12" rx="1.5" fill="url(#lwMetal)"/>`,
+  alive:`<path d="M24 40S8 30 8 18.5a8 8 0 0 1 16-3 8 8 0 0 1 16 3C40 30 24 40 24 40z" fill="none" stroke="url(#lwMetal)" stroke-width="3.2" stroke-linejoin="round"/><path d="M9 25h8l3-6 4 11 3-6h12" fill="none" stroke="url(#lwCherry)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
+  slime:`<defs><linearGradient id="mdSlime" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6f06a"/><stop offset="1" stop-color="#4c9a2a"/></linearGradient></defs><path d="M7 39c0-13 7-25 17-25s17 12 17 25c0 3-3 4-5 2-1 3-4 3-5.5 0-1 3-5 3-6.5 0-1 3-4.5 3-5.5 0-2 2-5 1-5-2-2 2-6.5 2-6.5 0z" fill="url(#mdSlime)"/><path d="M33 20c3 1 4 4 3 6" fill="none" stroke="#e8ffd0" stroke-width="2" stroke-linecap="round" opacity=".7"/><circle cx="19" cy="27" r="3.4" fill="#fff"/><circle cx="29" cy="27" r="3.4" fill="#fff"/><circle cx="19.4" cy="28.4" r="1.6" fill="#1b2a12"/><circle cx="29.4" cy="28.4" r="1.6" fill="#1b2a12"/><path d="M20 35q4-2.4 8 0" fill="none" stroke="#1b2a12" stroke-width="2" stroke-linecap="round"/>`
+};
+const moodIco = k => `<svg class="md-ico" viewBox="0 0 48 48" aria-hidden="true">${MOOD_SVG[k]}</svg>`;
+const moodOf = w => { const parts = String(w.result||'').split(' · '); return Object.keys(MOOD).find(k=>parts.includes(MOOD[k]) || parts.includes(trn(MOOD[k]))) || ''; };
+function setMood(w, k){ const lab = new Set(Object.values(MOOD).flatMap(v=>[v, trn(v)])); const parts = String(w.result||'').split(' · ').map(x=>x.trim()).filter(x=>x && !lab.has(x)); if(k) parts.push(trn(MOOD[k])); w.result = parts.join(' · '); }
+const moodRow = (w, attr) => `<div class="md-row">${Object.keys(MOOD).map(k=>`<button class="md-b ${moodOf(w)===k?'on':''}" ${attr}="${k}" title="${esc(trn(MOOD[k]))}">${moodIco(k)}<span>${esc(trn(MOOD[k]))}</span></button>`).join('')}</div>`;
 const feelOf = w => { const t = String(w.result||'').split(' · ')[0]; return Object.keys(FEEL).find(k=>FEEL[k]===t) || ''; };
 // перерыв: сколько дней с прошлой тренировки и сколько тренировок уже сделано после перерыва ≥14 дней
 function breakInfo(w){
@@ -8379,13 +8812,17 @@ function renderGuided(){
     const t = Calc.workoutTonnage(w);
     body = `<div class="g-scroll"><div class="g-big">🎉 Тренировка выполнена!</div>
       <div class="muted" style="text-align:center;margin-bottom:12px">${TT('Упражнений: {n}', {n:order.length})}${t>0?' · '+TT('тоннаж {t}', {t:nf(convW(t,units))+' '+u}):''}</div>
+      <div class="field"><label>${trn('Кто вы сегодня?')}</label>${moodRow(w, 'data-gm="mood" data-v')}</div>
       <div class="field"><label>${trn('Как прошла тренировка?')}</label><div class="g-rpe">${Object.keys(RPE).map(k=>`<button class="btn sm ${m.rate===k?'primary':''}" data-gm="rate" data-v="${k}">${trn(RPE[k])}</button>`).join('')}</div></div>
       <div class="field"><label>Заметки к тренировке</label><textarea id="gNotes" placeholder="Самочувствие, что было тяжело, что изменить">${esc(w.notes||'')}</textarea></div>
 </div>
       <button class="btn finish big-finish" data-gm="finish">${ICON('check','flat')} ${trn('Завершить тренировку')}</button>`;
   } else if(m.phase==='rest'){
     const st = steps[pos], nx = st && gTarget(m, st), exi = st ? order.indexOf(st.bi+'.'+st.ei) : -1;
-    body = `<div class="g-rest"><div class="muted">Отдых</div><div id="gRestNum" class="g-rest-num">${fmtTime(Rest.left||0)}</div>
+    const ringOn = coach().restAnim!=='classic', R = Rest.ring(98);
+    body = `<div class="g-rest">${ringOn ? `<div class="g-rest-l">${trn('Отдых')}</div>
+      <div id="gRestBox" class="g-ring ${Rest.overAt?'over':''}"><span class="br"></span><svg viewBox="0 0 230 230"><circle cx="115" cy="115" r="98" class="tr"/><circle id="gRestPr" cx="115" cy="115" r="98" class="pr" stroke-dasharray="${R.c}" stroke-dashoffset="${R.off}"/></svg><div id="gRestNum" class="num" data-no-tr>${fmtTime(Rest.left||0)}</div></div>`
+      : `<div class="muted">Отдых</div><div id="gRestNum" class="g-rest-num">${fmtTime(Rest.left||0)}</div>`}
       <div class="row" style="justify-content:center;gap:8px"><button class="btn sm" data-gm="rest-15">−15 сек</button><button class="btn sm" data-gm="rest+15">+15 сек</button></div>
       ${nx?`<div style="margin-top:14px">${trn('Далее:')} <b>${esc(nx.info.name||'')}</b> — ${TT('подход {k} из {n}', {k:st.si+1, n:nx.ex.sets.length})}${exi>0&&st.si===0?'':''}</div>`:''}</div>
       <button class="g-skip" data-gm="restskip"><span>⏭</span></button><div class="g-skip-l">Пропустить отдых</div>
@@ -8405,13 +8842,16 @@ function renderGuided(){
     const doneSets = ex.sets.filter(setDone);
     const anyDone = doneSets.length>0;
     const timed = cardio || stat, sw = m.sw;
+    const note = ex.note || '', prevNote = note ? '' : lastExNote(ex.exerciseId, w.participantId, w.id);
     body = `${m.go?`<div class="g-go">${ICON('bolt','flat')} ${trn('Приступаем!')}</div>`:''}
+      <div id="gOver" class="g-over" ${Rest.overAt?'':'hidden'}>${trn('Отдых')} <b data-no-tr>+${fmtTime(Rest.over())}</b> <span class="muted">${trn('сверх плана — запишем, когда нажмёте «Записать подход»')}</span></div>
       <div class="g-head2"><span class="muted g-step">${TT('Упражнение {k} из {n}', {k:k+1, n:order.length})}${isRoundBlock(b)?' · '+trn(b.kind==='circuit'?'круговая':'суперсет'):''}</span>
         ${!anyDone && !isRoundBlock(b)?`<button class="btn sm ghost" data-gm="swap">${ICON('transfer','flat sm')} ${trn('Заменить')}</button>`:''}</div>
       <div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:8px"><h2 class="g-name">${esc(info.name||'')}</h2>${helpBtn(info.name||'')}</div>
       ${fig?`<div class="g-figbox"><img class="g-fig" src="${esc(fig)}" alt="" data-zoom="${esc(fig)}"></div>`:'<div class="g-figbox g-nofig"></div>'}
       <div class="g-set">${TT('Подход {k} из {n}', {k:st.si+1, n:ex.sets.length})}${s.warm?' · <span class="pill">разминочный</span>':''}${doneSets.length?` <span class="muted g-done" data-no-tr>✓ ${doneSets.map(x=>x.time&&!x.reps?(cardio?x.time+' '+trn('мин'):x.time+' '+trn('сек')):(Number(x.weight)?nf(convW(x.weight,units))+'×':'')+(x.reps||'')).join(', ')}</span>`:''}</div>
       <div class="g-task">${task}</div>
+      ${note||prevNote?`<div class="g-note ${note?'':'prev'}" data-gm="note">✎ ${note?esc(note):trn('прошлый раз:')+' '+esc(prevNote)}</div>`:''}
       ${T.rec.why && !s.warm && !timed?`<div class="g-why">${ICON('bulb','flat sm')} ${esc(T.rec.why)} <a href="#" data-gm="why">Как считается вес?</a></div>`:''}
       ${timed?`<div class="g-sw"><div id="gSw" class="g-sw-num" data-no-tr>${fmtTime(sw ? Math.floor((Date.now()-sw)/1000) : 0)}</div>
           <button class="btn ${sw?'danger':'primary'}" data-gm="${sw?'swstop':'swstart'}">${sw?'⏹ Стоп':'▶ Начать отсчёт'}</button></div>`:''}
@@ -8423,8 +8863,13 @@ function renderGuided(){
         ${!(bw||stat) || extra ? `<label class="sf"><span>${bw||stat?'Вес отягощения':'Вес'}, ${u}</span><input id="gWeight" type="text" inputmode="decimal" value="${T.weight!==''&&!(bw&&!recW)&&recW?fmtNum(convW(recW,units)):''}"></label>` : ''}`}
       </div>
       ${!s.warm && !cardio?`<div class="g-rpe"><span class="muted">${trn('Как далось?')}</span>${Object.keys(RPE).map(k=>`<button class="btn sm ${m.rpe===k?'primary':''}" data-gm="rpe" data-v="${k}">${trn(RPE[k])}</button>`).join('')}</div>`:''}
-      <div class="g-actions"><button class="btn primary big-finish" data-gm="record">✓ Записать подход</button>
+      <div class="g-actions"><div class="g-rec-row"><button class="g-pen" data-gm="note" title="${trn('Заметка к упражнению')}" aria-label="${trn('Заметка к упражнению')}">✎</button><button class="btn primary big-finish" data-gm="record">✓ Записать подход</button></div>
       ${anyDone?`<button class="btn sm ghost" data-gm="skipex">Закончить упражнение</button>`:''}</div>`;
+    if(m.sub==='note'){
+      body = `<h3>${trn('Заметка к упражнению')}</h3><div class="muted" style="margin-bottom:8px">${esc(info.name||'')} — ${trn('настройка тренажёра, хват, на что обратить внимание. В следующий раз покажем её здесь.')}</div>
+        <textarea id="gNote" class="g-note-in" placeholder="${esc(prevNote||trn('Например: сиденье 4, хват шире'))}">${esc(note)}</textarea>
+        <div class="row" style="gap:8px;margin-top:10px"><button class="btn" data-gm="unsub">← ${trn('Назад')}</button><button class="btn primary grow" data-gm="notesave">${trn('Сохранить')}</button></div>`;
+    }
     if(m.sub==='swap'){
       const alts = DB.exercises.filter(e=>e.id!==info.id && e.type!=='stretch' && (info.type==='cardio' ? e.type==='cardio' : e.type!=='cardio' && (e.mainGroup===info.mainGroup || (e.secondaryGroups||[]).includes(info.mainGroup))))
         .sort((a,b)=>(!!exFig(b)-!!exFig(a)) || ((a.ownerId?1:0)-(b.ownerId?1:0)) || a.name.localeCompare(b.name,'ru')).slice(0,20);
@@ -8472,7 +8917,10 @@ function guidedClick(a, el){
   if(a==='pick'){ const st = gSteps(w)[gPos(w)]; if(st){ const ex = gEx(w, st); ex.exerciseId = el.dataset.id; ex.sets.forEach(s=>{ if(!setDone(s) && s.ph) delete s.ph.weight; }); delete m.rec[st.bi+'.'+st.ei]; guidedSaveW(w); } m.sub=null; renderModal(); return; }
   if(a==='extra' || a==='noextra'){ m.extra = a==='extra'; renderModal(); return; }
   if(a==='rest-15' || a==='rest+15'){ Rest.add(a==='rest-15'?-15:15); return; }
-  if(a==='restskip'){ Rest.stop(); return; }
+  if(a==='restskip'){ m.restDone = Rest.overAt ? null : Math.max(0, Rest.plan-Rest.left); Rest.stop(); return; }
+  if(a==='mood'){ const n = document.getElementById('gNotes'); if(n) w.notes = n.value; setMood(w, moodOf(w)===el.dataset.v ? '' : el.dataset.v); guidedSaveW(w); renderModal(); return; }
+  if(a==='note'){ m.sub = 'note'; renderModal(); setTimeout(()=>{ const t = document.getElementById('gNote'); if(t) t.focus(); }, 50); return; }
+  if(a==='notesave'){ const st = gSteps(w)[gPos(w)], t = document.getElementById('gNote'); if(st && t){ const ex = gEx(w, st); const v = t.value.trim().slice(0, 300); if(v) ex.note = v; else delete ex.note; guidedSaveW(w); } m.sub = null; renderModal(); return; }
   if(a==='swstart'){ m.sw = Date.now(); m.swVal = null; renderModal(); clearInterval(swTimer); swTimer = setInterval(swTick, 500); return; }
   if(a==='swstop'){ const sec = Math.max(1, Math.round((Date.now()-m.sw)/1000)); clearInterval(swTimer); m.sw = null;
     const st = gSteps(w)[gPos(w)], info = st && DB.exercises.find(e=>e.id===gEx(w, st).exerciseId);
@@ -8487,6 +8935,8 @@ function guidedClick(a, el){
     const s = T.s;
     if(cardio){ s.time = rv; if(dv && String(dv).trim()) s.distance = numIn(dv); }
     else if(stat) s.time = rv; else s.reps = rv;
+    const rr = Rest.settle(); if(rr!=null) s.rest = rr; else if(m.restDone!=null) s.rest = m.restDone; m.restDone = null;
+    s.at = new Date().toISOString();
     if(m.rpe && !s.warm) s.rpe = m.rpe; else delete s.rpe;
     m.rpe = null;
     if(wv!=null && /^\+/.test(String(wv).trim()) && !isBodyweightEx(info)) T.ex.withBw = true;   // «+4» — свой вес + отягощение
@@ -8708,11 +9158,14 @@ document.addEventListener('change', e=>{ const el = e.target.closest('#modalRoot
 /* ===================== ПЕРВЫЙ ВХОД: короткое знакомство и настройки ===================== */
 // Шаги: приветствие → язык и единицы → шрифт, размер, отметка дней → вес (если не указан в боте) → как пользоваться → готово
 function onbSteps(){ const me = selfParticipantId(), hasW = bodyWeightOn(me, dstr(new Date())) > 0 || Number(((DB.details||[]).find(d=>d.user_id===me)||{}).weight_kg) > 0;
-  return ['welcome','lang','look'].concat(hasW ? [] : ['weight'], ['howto','train','done']); }
+  return ['welcome','lang','look'].concat(hasW ? [] : ['weight'], ['howto','train'], instSteps(), ['done']); }
+// update40: слайды установки — приложение на телефон (если ещё не установлено) и шаги (Light Weight Steps на Android, «Команды» на iPhone)
+const instSteps = () => (PLATFORM.standalone ? [] : ['app']).concat(['steps']);
+function openInstallGuide(){ State.modal = {kind:'onboard', i:0, steps:instSteps(), guide:true, install:true, back:null}; renderModal(); }
 function openOnboarding(){ State.modal = {kind:'onboard', i:0, steps:onbSteps(), back:null}; renderModal(); }
 // инструкция из настроек: те же слайды «Как пользоваться» и «Во время тренировки», без настроек первого входа
-function openAppGuide(){ State.modal = {kind:'onboard', i:0, steps:['howto','train'], guide:true, back:null}; renderModal(); }
-document.addEventListener('click', e=>{ if(e.target.closest('[data-app-guide]')){ e.preventDefault(); e.stopPropagation(); openAppGuide(); } }, true);
+function openAppGuide(){ State.modal = {kind:'onboard', i:0, steps:['howto','train'].concat(instSteps()), guide:true, back:null}; renderModal(); }
+document.addEventListener('click', e=>{ if(e.target.closest('[data-app-guide]')){ e.preventDefault(); e.stopPropagation(); openAppGuide(); } if(e.target.closest('[data-install-guide]')){ e.preventDefault(); e.stopPropagation(); openInstallGuide(); } }, true);
 function onbDays(mark){ const days = [['w',8],['s',9],['n',10],['sel',11],['',12]];
   return `<div class="onb-days">${days.map(([k,n])=>{ const ds = '2026-10-'+String(n).padStart(2,'0');
     const cols = k==='w' ? ['var(--work,var(--accent))'] : k==='s' ? ['var(--work,var(--accent))'] : k==='n' ? ['var(--cherry,#650E15)'] : [];
@@ -8752,6 +9205,40 @@ function renderOnboarding(){
       <div>${ICON('dumbbell')}<span><b>${trn('Готовые подходы')}</b>${trn('Выполненные подходы сворачиваются в одну строку. Нажмите на строку, чтобы исправить.')}</span></div>
       <div>${ICON('coach')}<span><b>${trn('Режим с подсказками')}</b>${trn('▶ ведёт по тренировке шаг за шагом и подбирает рабочий вес.')}</span></div>
       <div>${ICON('trophy')}<span><b>${trn('Завершить тренировку')}</b>${trn('Кнопка внизу: время тренировки посчитается, итог придёт в бот.')}</span></div></div>`;
+  else if(st==='app'){ const P = PLATFORM, url = location.href.split('#')[0].split('?')[0] + '?install=1';
+    const how = P.ios ? [P.tg ? trn('Нажмите кнопку ниже — откроется Safari.') : P.tgBrowser ? trn('Нажмите ⋯ вверху и выберите «Открыть в Safari».') : TT('В Safari нажмите {i} «Поделиться» внизу экрана.', {i:SHARE_IC}), trn('Выберите «На экран „Домой“» → «Добавить».'), trn('Откройте Light Weight со значка и войдите через Telegram — аккаунт тот же.')]
+      : P.android ? [P.tg ? trn('Нажмите кнопку ниже — откроется Chrome.') : trn('Откройте меню ⋮ браузера Chrome.'), trn('Нажмите «Установить приложение» (или «Добавить на главный экран»).'), trn('Откройте Light Weight со значка и войдите через Telegram — аккаунт тот же.')]
+      : [trn('Откройте Light Weight на телефоне: Telegram → бот → кнопка «Открыть».'), trn('Профиль → Настройки → «Приложение на телефон» — там кнопка установки.')];
+    body = `${art('phone')}<h1>${TT('Light Weight на {d}', {d:P.ios?'iPhone':P.android?'Android':trn('телефон')})}</h1>
+    <p class="onb-p">${trn('Значок на экране, работает без интернета: тренировки сохраняются на телефоне и сами отправятся, когда появится сеть.')}</p>
+    <ol class="inst-steps onb-ol">${how.map(t=>`<li>${t}</li>`).join('')}</ol>
+    ${P.tg && (P.ios||P.android) ? `<button class="btn primary inst-btn" data-install="open" data-url="${esc(url)}">${ICON('download','flat')} ${TT('Установить на {d}', {d:P.ios?'iPhone':'Android'})}</button>` : INSTALL_EVT ? `<button class="btn primary inst-btn" data-install="prompt">${ICON('download','flat')} ${trn('Установить приложение')}</button>` : ''}
+    <p class="muted" style="font-size:12.5px">${trn('Позже: Профиль → Настройки → «Приложение на телефон».')}</p>`; }
+  else if(st==='steps'){ const P = PLATFORM, T = State.stepTok;
+    if(T===undefined){ State.stepTok = 'loading'; Auth.getClient().rpc('my_steps_token').then(({data, error})=>{ State.stepTok = error ? 'n/a' : (data && data[0]) || null; if(State.modal && State.modal.kind==='onboard') renderModal(); }, ()=>{ State.stepTok = 'n/a'; }); }
+    const key = T && T.token ? `<div class="onb-key"><input type="text" readonly value="${esc(T.token)}" id="onbTok" data-no-tr><button class="btn sm" data-onb="copykey">${trn('Копировать')}</button></div><div class="muted" style="font-size:12px">${trn('Ваш ключ — покажем только сейчас, не передавайте его другим')}</div>`
+      : T && typeof T==='object' ? `<div class="muted" style="font-size:12.5px">${trn('Ключ уже создан. Если не сохранили его — Профиль → Прогресс → «Активность» → «Шаги с телефона» → «Создать новый ключ» (старый перестанет работать).')}</div>`
+      : T===null ? `<button class="btn sm primary" data-onb="newkey">${trn('Получить ключ')}</button>` : `<span class="muted">${trn('Загрузка…')}</span>`;
+    const andr = [`<b>${trn('Ключ')}</b> — ${key}`,
+      `<b>${trn('Скачайте')}</b> «Light Weight Steps» <button class="btn sm primary" data-open-ext="${STEPS_APK}">${ICON('download','flat sm')} APK</button>`,
+      trn('Откройте скачанный файл → «Установить». Если телефон спросит — «Разрешить из этого источника».'),
+      trn('В Steps: ⚙ → «Вставить» → «Подключить». Разрешите «Физическая активность» и уведомления.'),
+      trn('⚙ → «Настройки батареи» → «Без ограничений» — чтобы подсчёт не останавливался.'),
+      trn('Шаги из Samsung Health, Mi Fitness, часов: ⚙ → «Подключить Health Connect», разрешите «Шаги» и «Пульс».'),
+      trn('Виджет: долгое нажатие на рабочем столе → «Виджеты» → «Light Weight Steps».'),
+      trn('Дальше Steps обновляется сам: новая версия скачивается автоматически (первый раз Android один раз спросит «Обновить»).')];
+    const ios = [`<b>${trn('Ключ')}</b> — ${key}`,
+      trn('Откройте «Команды» → «Автоматизация» → «+» → «Время суток»: 23:00, ежедневно, «Запускать сразу».'),
+      trn('Добавьте действие «Найти образцы здоровья»: тип — «Шаги», дата начала — «Сегодня».'),
+      trn('Добавьте «Вычислить статистику»: «Сумма» по найденным образцам.'),
+      TT('Добавьте «Получить содержимое URL»: адрес {u}, метод POST, тело — JSON с полями action = steps, token = ваш ключ, steps = «Статистика», device = iPhone.', {u:SUPABASE_URL + '/functions/v1/telegram-bot'}),
+      trn('Запустите команду один раз вручную и разрешите доступ к «Здоровью» — шаги появятся здесь после обновления.')];
+    const list = P.ios ? ios : andr;
+    body = `${art('steps')}<h1>${P.ios ? trn('Шаги с iPhone') : 'Light Weight Steps'}</h1>
+    <p class="onb-p">${P.ios ? trn('Шаги из «Здоровья» сами приходят в дневник раз в день — через встроенное приложение «Команды».') : trn('Приложение для Android: считает шаги почти без расхода батареи, складывает шаги со всех ваших телефонов, лестница, гонка с друзьями и виджеты.')}</p>
+    <ol class="inst-steps onb-ol">${list.map(t=>`<li>${t}</li>`).join('')}</ol>
+    ${!P.ios && !P.android ? `<details class="desc-fold"><summary>iPhone</summary><ol class="inst-steps onb-ol">${ios.slice(1).map(t=>`<li>${esc(t)}</li>`).join('')}</ol></details>` : ''}
+    <p class="muted" style="font-size:12.5px">${trn('Позже: Профиль → Прогресс → «Активность» → «Шаги с телефона автоматически».')}</p>`; }
   else body = `${art('trophy')}<h1>${trn('Всё готово!')}</h1>
     <p class="onb-p">${trn('Приложение в тестировании. Нашли ошибку или есть идея — напишите в группе. Ссылка есть в «Поддержать автора» (Профиль → Настройки).')}</p>
     <p class="onb-p">${trn('Дальше выберем уровень подготовки и программу — это займёт минуту.')}</p>`;
@@ -8777,6 +9264,9 @@ document.addEventListener('click', async e=>{
   if(ds.onbUnits){ DB.settings.units = ds.onbUnits; Storage.save(); renderModal(); return; }
   if(ds.onbFont || ds.onbSize || ds.onbMark){ if(ds.onbFont) c.font = ds.onbFont; if(ds.onbSize) c.textSize = ds.onbSize; if(ds.onbMark) c.dayMark = ds.onbMark; saveCoach(); applyUi(); renderModal(); return; }
   const a = ds.onb;
+  if(a==='copykey'){ const el = document.getElementById('onbTok'); try{ await navigator.clipboard.writeText(el.value); }catch(_){ el.select(); document.execCommand && document.execCommand('copy'); } toast(trn('Скопировано')); return; }
+  if(a==='newkey'){ const {data, error} = await Auth.getClient().rpc('new_steps_token'); if(error) return toast(trn('Не сохранено: ')+error.message); State.stepTok = {created_at:new Date().toISOString(), last_used_at:null, token:data}; renderModal(); return; }
+  if(m.steps.includes('steps') && (a==='skip' || a==='finish') && !c.seenInstall){ c.seenInstall = true; saveCoach(); }
   if(m.guide && (a==='skip' || a==='finish')){ State.modal = null; renderModal(); return; }
   if(a==='skip' || a==='finish'){ if(m.steps[m.i]==='weight' && !(await onbSaveWeight())) return; onbFinish(); return; }
   if(a==='back'){ m.i = Math.max(0, m.i-1); renderModal(); return; }
@@ -8860,6 +9350,8 @@ function workoutAdvice(w){
   // первый вход: знакомство с приложением и настройки, затем выбор уровня и программы
   if(!coach().onboarded && !coach().asked) setTimeout(()=>{ if(!State.modal) openOnboarding(); }, 900);
   else if(!coach().asked) setTimeout(()=>{ if(!State.modal) openCoachSetup(); }, 1600);
+  // update40: уже пользуются, но не видели установку приложения и Steps — показываем один раз (Android — Steps, iPhone — «Команды»)
+  else if(!coach().seenInstall) setTimeout(()=>{ if(!State.modal) openInstallGuide(); }, 1400);
   // заранее и в фоне считаем свои ачивки, чтобы «Статистика» открывалась мгновенно
   const idle = window.requestIdleCallback || (fn=>setTimeout(fn, 1500));
   idle(()=>{ try{ const me = selfParticipantId(); achievementsCard(DB.workouts.filter(w=>w.participantId===me), me); }catch(e){} });
