@@ -2,7 +2,7 @@
 // Свои файлы: сначала сеть (обновления приходят сразу), без сети — из кэша.
 // Библиотеки с CDN (supabase-js, Telegram SDK) и шрифты: из кэша, в фоне обновляем — без них приложение не запустится офлайн.
 // Данные (Supabase, функции бота) НЕ кэшируются: тренировки хранит само приложение на телефоне (IndexedDB).
-const CACHE = 'lw-shell-v3';
+const CACHE = 'lw-shell-v5';
 const SHELL = ['./', './index.html', './i18n.js', './manifest.webmanifest', './icons/icon-192.png', './icons/apple-touch-icon.png',
   './img/lwtext/100.webp', './img/lwtext/white.webp',
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js', 'https://telegram.org/js/telegram-web-app.js'];
@@ -26,6 +26,7 @@ self.addEventListener('fetch', e => {
   if (LIBS.test(req.url)) { e.respondWith(staleWhileRevalidate(req)); return; }
   if (u.origin !== location.origin) return;                       // Supabase и прочее — мимо кэша
   if (/\.(webp|jpg|jpeg|png|woff2?|svg|json)$/.test(u.pathname)) { e.respondWith(staleWhileRevalidate(req)); return; }
-  e.respondWith(fetch(req).then(r => { if (r.ok) caches.open(CACHE).then(c => c.put(req, r.clone())); return r; })
+  // cache:'no-cache' — всегда сверяемся с сервером (GitHub Pages иначе отдаёт старое до 10 минут)
+  e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => { if (r.ok) caches.open(CACHE).then(c => c.put(req, r.clone())); return r; })
     .catch(() => caches.match(req, { ignoreSearch: true }).then(h => h || caches.match('./index.html'))));
 });

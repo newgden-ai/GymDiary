@@ -62,7 +62,7 @@ function build(){
   var keys=Object.keys(map).filter(function(k){return (k.length>=4 && !/^\d/.test(k) && !/\{/.test(k)) || /^[А-ЯЁ][а-яё]$/.test(k);}).sort(function(a,b){return b.length-a.length;});
   var ul=Object.keys(UNITS).filter(function(u){return UNITS[u][lang];}).sort(function(a,b){return b.length-a.length;});
   try{
-    rx=new RegExp('(?<![А-Яа-яЁё])('+keys.map(esc).join('|')+')(?![А-Яа-яЁё])','g');
+    rx=new RegExp('(^|[^А-Яа-яЁё])('+keys.map(esc).join('|')+')(?![А-Яа-яЁё])','g');   // без lookbehind — работает и на старых iPhone
     urx=new RegExp('(\\d)(\\s?)('+ul.map(esc).join('|')+')(?![А-Яа-яЁё])','g');
     mrx=/(^|\s|·\s)([БЖУ]) (?=\d)/g;
   }catch(e){ rx=urx=mrx=null; } // старые WebView без lookbehind — только точные совпадения
@@ -77,7 +77,7 @@ function tr(s){
     var tp=TPL[i], res=tp.t; tp.names.forEach(function(n,j){ var v=m[j+1]; if(!/\d/.test(n) && map[v]!==undefined) v=map[v]; res=res.split('{'+n+'}').join(v); });
     return s.replace(t,res); }
   var out=s;
-  if(rx) out=out.replace(rx,function(m){return map[m];});
+  if(rx) out=out.replace(rx,function(m,pre,k){return pre+map[k];});
   if(urx) out=out.replace(urx,function(m,d,sp,u){return d+sp+UNITS[u][lang];});
   if(mrx) out=out.replace(mrx,function(m,p,l){return p+(MACRO[l][lang]||l)+' ';});
   out=out.replace(/(^|\s)(из|за)(?= \d)/g,function(m,p,w){return p+(w==='из'?UNITS['из'][lang]:(PRE_ZA[lang]||w));});

@@ -1,0 +1,58 @@
+# ============================================================================
+# Light Weight — что попадает на GitHub. Репозиторий публичный: его видят все.
+# Принцип «белого списка»: по умолчанию НЕ отправляется НИЧЕГО,
+# кроме перечисленного ниже. Новая папка или файл в корне — сами не уйдут.
+# Если что-то лишнее всё-таки окажется на GitHub, «Защита репозитория»
+# (.github/workflows/repo-guard.yml) уберёт его автоматически.
+# ============================================================================
+
+# 1. Всё в корне — запрещено…
+/*
+
+# 2. …кроме файлов и папок приложения
+!/.gitignore
+!/.gitattributes
+!/.github/
+!/index.html
+!/i18n.js
+!/i18n/
+!/sw.js
+!/version.json
+!/manifest.webmanifest
+!/icons/
+!/img/
+!/help/
+!/muscles/
+!/bot/
+!/supabase/
+!/android-steps/
+
+# 3. Внутри разрешённых папок — тоже без лишнего
+# служебные файлы Supabase CLI (адрес базы, привязка проекта), копии папки
+supabase/.temp/
+supabase/supabase/
+supabase/.branches/
+supabase/**/.env*
+# пакеты и сборка
+**/node_modules/
+android-steps/.gradle/
+android-steps/**/build/
+android-steps/local.properties
+# постеры с реальными людьми — не используются
+img/lightweight/
+# ключи, пароли, секреты — где бы ни лежали
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+.env
+.env.*
+*secret*
+*KEYSTORE*
+android-signing/
+NOT_FOR_GITHUB/
+# мусор Windows / Mac
+Thumbs.db
+desktop.ini
+.DS_Store

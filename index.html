@@ -5,6 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://telegram.org https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://avobjimkmpdbntwxcldb.supabase.co wss://avobjimkmpdbntwxcldb.supabase.co https://world.openfoodfacts.org https://cdn.jsdelivr.net; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>/* iPhone: без автоувеличения страницы при нажатии на поле ввода */ if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){document.querySelector('meta[name=viewport]').setAttribute('content','width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover');}</script>
 <title>ТренДневник</title>
 <link rel="preconnect" href="https://avobjimkmpdbntwxcldb.supabase.co" crossorigin><link rel="dns-prefetch" href="https://cdn.jsdelivr.net"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Permanent+Marker&display=swap" media="print" onload="this.media='all'">
@@ -95,6 +96,15 @@ h1,h2,h3{margin:0 0 8px;font-weight:600;}
 .set-row.cardio{grid-template-columns:28px repeat(3,minmax(0,1fr)) minmax(0,1.2fr) 32px;}
 .w-actions{position:sticky;bottom:-18px;margin:12px -18px -18px;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--border);border-radius:0 0 14px 14px;z-index:3;}
 .big-finish{width:100%;padding:12px;font-size:16px;font-weight:700;}
+.resend-btn{margin-top:4px}
+.tsw{display:flex;gap:6px;margin:10px 0 2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tsw::-webkit-scrollbar{display:none}
+.tsw-b{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font:inherit;font-size:14px;font-weight:600;cursor:pointer;position:relative}
+.tsw-b i{width:9px;height:9px;border-radius:50%}.tsw-b.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tsw-b u{position:absolute;top:3px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--text-dim)}.tsw-b u.g{background:var(--success,#4caf50)}.tsw-b u.d{background:var(--accent)}
+.res-row{display:flex;gap:8px;align-items:stretch}.res-row input{flex:1 1 auto;min-width:0}
+.res-ok{flex:0 0 46px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--accent);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.res-ok:active{transform:scale(.94)}
+.ex-x{background:none;border:0;color:var(--muted);font-size:19px;line-height:1;padding:4px 6px;margin-left:2px;cursor:pointer;-webkit-tap-highlight-color:transparent}.ex-x:active{color:var(--danger)}
 .w-actions-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
 .w-actions-row .btn{flex:1 1 auto;}
 .bot-status{font-size:12.5px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--surface2);}
@@ -421,6 +431,7 @@ html[data-tid] .g-run,html[data-tid] .g-card{background:var(--surface);}
 /* месяц крупно — как референс */
 .mcal{background:var(--surface);border:none;border-radius:28px;padding:18px 12px 16px;}
 .mc-top{display:flex;align-items:center;justify-content:space-between;margin:0 4px 16px;}
+.mc-ttl.mc-away{flex-direction:row;gap:10px}.mc-today{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:0;background:var(--surface2);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;font:800 14px var(--app-font,'Manrope'),sans-serif;cursor:pointer;padding:0;animation:mcT .25s ease-out}.mc-today small{font-size:7.5px;font-weight:800;letter-spacing:.4px;color:var(--accent);margin-bottom:1px}.mc-today:active{transform:scale(.92)}@keyframes mcT{from{opacity:0;transform:scale(.6)}}
 .mc-arr{width:36px;height:36px;border:none;background:none;color:var(--text);font-size:26px;line-height:1;cursor:pointer;padding:0 0 3px;}
 .mc-ttl{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;}
 .mc-ttl b{font-size:20px!important;font-weight:700;color:var(--text);}
@@ -658,7 +669,7 @@ html,body{overflow-anchor:none;}
 .meas-list{display:flex;flex-direction:column;margin-top:8px}.meas-row{display:grid;grid-template-columns:1fr auto 52px;gap:8px;align-items:center;min-height:44px;border:0;border-bottom:1px solid var(--border);background:none;color:inherit;font:inherit;text-align:left;padding:0 2px;cursor:pointer}.meas-row:last-child{border-bottom:0}.meas-row.on span:first-child{color:var(--accent);font-weight:700}.meas-row .muted{text-align:right}
 .bc-wrap{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3}.bc-wrap video{width:100%;height:100%;object-fit:cover;display:block}.bc-frame{position:absolute;left:12%;right:12%;top:32%;bottom:32%;border:2px solid rgba(255,255,255,.85);border-radius:10px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}.bc-ic{font-weight:800}
 .day-score{text-align:center;margin:-4px 0 12px}.day-score summary{cursor:pointer;list-style:none;font-size:15px}.day-score summary::-webkit-details-marker{display:none}.day-score b{font-size:20px;font-weight:800}.ds-parts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:6px;font-size:13px;color:var(--text-dim)}.ds-parts b{font-size:13px;color:var(--text)}
-.wg-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px}.wg{border:0;background:none;padding:2px;color:var(--text-dim);cursor:pointer;line-height:0}.wg.on{color:var(--water)}.wg:disabled{cursor:default}
+.wg-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px}.wg{border:0;background:none;padding:2px;color:var(--text-dim);cursor:pointer;line-height:0}.wg.on{color:var(--water)}.wg .wf{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 100%;transition:transform .55s cubic-bezier(.3,.75,.3,1) var(--d,0ms);will-change:transform}.wg.on .wf{transform:scaleY(1)}.wg:active svg{transform:scale(.92)}.wg svg{transition:transform .12s}.wg:disabled{cursor:default}
 .wg-set summary{cursor:pointer;margin-top:6px;font-size:13px}
 .g-water{margin-top:auto;padding-top:12px;text-align:center;font-size:12px;color:var(--text-dim);opacity:.8}
 .feel-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.feel-grid .btn{padding:14px 8px}
@@ -1102,14 +1113,14 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);}
     <img src="img/lwtext/white.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:.22">
     <img id="splashLWfill" src="img/lwtext/100.webp" alt="Light weight" style="position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 100% 0 0);-webkit-clip-path:inset(0 100% 0 0);filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))">
   </div>
-  <div id="splashDay" style="position:relative;font-size:15px;font-weight:500;letter-spacing:.02em;color:#8E8C95;min-height:20px;font-family:Manrope,-apple-system,sans-serif"></div>
-  <div id="authStatus" style="position:absolute;left:20px;right:20px;bottom:calc(24px + env(safe-area-inset-bottom,0px));font-size:13px;opacity:.7"></div>
+  <div id="splashDay" style="position:absolute;left:20px;right:20px;bottom:calc(28px + env(safe-area-inset-bottom,0px));font-size:15px;font-weight:500;letter-spacing:.02em;color:#8E8C95;min-height:20px;font-family:Manrope,-apple-system,sans-serif"></div>
+  <div id="authStatus" style="position:absolute;left:20px;right:20px;bottom:calc(58px + env(safe-area-inset-bottom,0px));font-size:13px;opacity:.7"></div>
   <pre id="authLog" style="position:relative;font-size:11px;color:#c9ccc4;white-space:pre-wrap;max-width:420px;background:rgba(20,22,20,.9);padding:10px;border-radius:8px;display:none;text-align:left"></pre>
 </div>
 <script>
 window.__splashStart = performance.now();
 // T4: офлайн-оболочка — сервис-воркер кэширует файлы приложения (не в Telegram, где он не нужен)
-if('serviceWorker' in navigator && location.protocol==='https:' && !(window.Telegram && Telegram.WebApp && Telegram.WebApp.initData)) navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator && location.protocol==='https:' && !(window.Telegram && Telegram.WebApp && Telegram.WebApp.initData)) navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).catch(()=>{});
 // R9a экран загрузки — минимализм: тёмный фон, логотип наливается цветом по мере загрузки,
 // под ним блёкло день недели и (если есть план) следующая тренировка — её запоминаем с прошлого запуска
 (function(){
@@ -1464,8 +1475,9 @@ const Storage = (function(){
 
   // резервная копия: только свои данные (тренировки, шаблоны, свои упражнения, вес, личные данные, активность, питание)
   async function backupObject(){
-    const me = selfId; let food = [];
+    const me = selfId; let food = [], measurements = [];
     try{ const {data} = await Auth.getClient().from('food_log').select('date,meal,unit,name,grams,kcal,protein,fat,carbs').eq('user_id', me); food = data||[]; }catch(e){}
+    try{ const {data} = await Auth.getClient().from('body_measurements').select('date,chest,waist,hips,glutes,arm,thigh,calf,extra_name,extra').eq('user_id', me); measurements = data||[]; }catch(e){}
     return { app:'GymDiary', version:2, owner:me, exportedAt:new Date().toISOString(),
       workouts: DB.workouts.filter(w=>w.participantId===me),
       templates: DB.templates.filter(t=>t.ownerId===me || t.ownerId===undefined),
@@ -1473,7 +1485,7 @@ const Storage = (function(){
       weights: (DB.weights||[]).filter(x=>x.user_id===me).map(x=>({date:x.date, weight_kg:x.weight_kg})),
       details: (()=>{ const d = (DB.details||[]).find(x=>x.user_id===me); if(!d) return null; const {user_id, updated_at, ...rest} = d; return rest; })(),
       activity: (DB.activity||[]).filter(x=>x.user_id===me).map(x=>({date:x.date, kind:x.kind, steps:x.steps})),
-      food };
+      food, measurements };
   }
   // экспорт: файл приходит в чат с ботом (скачивание внутри Telegram на iPhone не работает); если бот недоступен — обычное скачивание
   async function exportJSON(){
@@ -1491,6 +1503,9 @@ const Storage = (function(){
   }
   // импорт ДОБАВЛЯЕТ данные из файла к текущим (ничего не удаляет): новые id, всё записывается на этот аккаунт, повторы пропускаются
   async function importJSON(obj){
+    if(!obj || typeof obj!=='object' || (obj.app && obj.app!=='GymDiary')) throw new Error(trn('Это не файл резервной копии Light Weight'));
+    // ежемесячная копия от бота — строки базы как есть: приводим к виду приложения
+    if(obj.raw){ obj = {...obj, workouts:(obj.workouts||[]).map(workoutFromDb), templates:(obj.templates||[]).map(templateFromDb), exercises:(obj.exercises||[]).map(exerciseFromDb)}; }
     const me = selfId, c = Auth.getClient(), nid = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2)+Date.now().toString(36));
     const oldMe = obj.owner || (obj.participants && obj.participants[0] && obj.participants[0].id) || null;
     const nn = x => String(x||'').toLowerCase().replace(/ё/g,'е').trim();
@@ -1523,6 +1538,8 @@ const Storage = (function(){
       const rows = obj.food.filter(x=>x && x.date && x.name && !fh.has(fk(x))).map(x=>({user_id:me, date:x.date, meal:x.meal||'snack1', unit:x.unit||'g', name:x.name, grams:x.grams, kcal:x.kcal||0, protein:x.protein||0, fat:x.fat||0, carbs:x.carbs||0}));
       for(let i=0;i<rows.length;i+=200){ const r = await c.from('food_log').insert(rows.slice(i,i+200)); if(!r.error) nF += Math.min(200, rows.length-i); }
     }
+    const ms = (obj.measurements||[]).filter(x=>x && x.date).map(x=>{ const r = {user_id:me, date:x.date}; ['chest','waist','hips','glutes','arm','thigh','calf','extra_name','extra'].forEach(k=>{ if(x[k]!=null) r[k]=x[k]; }); return r; });
+    if(ms.length){ try{ await c.from('body_measurements').upsert(ms, {onConflict:'user_id,date', ignoreDuplicates:true}); }catch(e){} }
     return {workouts:nW, templates:nT, exercises:nEx, weights:nWt, food:nF};
   }
   const flush = ()=>{ clearTimeout(saveTimer); return syncAll(); };
@@ -2372,6 +2389,7 @@ function renderMain(){
   requestAnimationFrame(()=>{ window.scrollTo(0, same ? y : 0); if(same) keepAnchor();
     m.querySelectorAll('.ach-chips').forEach((el,i)=>{ if(hx[i]) el.scrollLeft = hx[i];
       const on = el.querySelector('.on'); if(on && (on.offsetLeft < el.scrollLeft || on.offsetLeft+on.offsetWidth > el.scrollLeft+el.clientWidth)) el.scrollLeft = on.offsetLeft - 8; }); });
+  if(State.view!=='calendar') m.style.minHeight = '';
   if(State.view==='calendar'){ m.innerHTML = viewCalendar(); fitCalTitle(); requestAnimationFrame(calCollapseInit); if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ fitCalTitle(); calCollapseInit(); }); }
   else if(State.view==='history') m.innerHTML = viewHistory();
   else if(State.view==='templates') m.innerHTML = viewTemplates();
@@ -2505,19 +2523,33 @@ function calCollapseInit(){
   const legO = leg ? leg.offsetHeight : 0, legM = leg ? parseFloat(getComputedStyle(leg).marginTop)||0 : 0, legH = legO + legM;
   box.style.height = gh + 'px'; wrap.style.height = cal.offsetHeight + 'px';
   calCollapseInit.m = {wrap, cal, box, grid, leg, above, below:Math.max(0,below), legH, legO, legM, gh};
+  // запас прокрутки: календарь должен уметь сжаться до одной недели, даже если под ним мало содержимого
+  const main = document.getElementById('main'), z = parseFloat(getComputedStyle(main).zoom) || 1, sc = calScroller();
+  const range = legH + above + Math.max(0,below), vh = sc === window ? window.innerHeight : sc.clientHeight;
+  const wrapTop = wrap.getBoundingClientRect().top + (sc === window ? window.scrollY : sc.scrollTop - sc.getBoundingClientRect().top);
+  const mainTop = main.getBoundingClientRect().top + (sc === window ? window.scrollY : sc.scrollTop - sc.getBoundingClientRect().top);
+  const need = (wrapTop - mainTop) / z + range + vh / z + 4;
+  main.style.minHeight = Math.ceil(need) + 'px';   // не сбрасываем перед замером: иначе браузер «отпрыгивает» прокрутку и календарь разворачивается
+  if(calCollapseInit.sc !== sc){ if(calCollapseInit.sc && calCollapseInit.sc !== window) calCollapseInit.sc.removeEventListener('scroll', calOnScroll); if(sc !== window) sc.addEventListener('scroll', calOnScroll, {passive:true}); calCollapseInit.sc = sc; }
   calCollapse();
 }
 function calCollapse(){
   const M = calCollapseInit.m; if(!M || !M.wrap.isConnected) return;
   const z = parseFloat(getComputedStyle(document.getElementById('main')).zoom) || 1;   // #main масштабируется (размер текста): прокрутка в экранных px, высоты — в CSS px
-  const c = Math.max(0, Math.min(-M.wrap.getBoundingClientRect().top / z, M.legH + M.above + M.below));
+  const sc = calScroller(), top0 = sc === window ? 0 : sc.getBoundingClientRect().top;
+  const c = Math.max(0, Math.min(-(M.wrap.getBoundingClientRect().top - top0) / z, M.legH + M.above + M.below));
   const cl = Math.min(c, M.legH), cg = c - cl, up = Math.min(cg, M.above);
   if(M.leg){ if(cl){ M.leg.style.height = Math.max(0, M.legO - cl) + 'px'; M.leg.style.marginTop = Math.max(0, M.legM - Math.max(0, cl - M.legO)) + 'px'; } else { M.leg.style.height = ''; M.leg.style.marginTop = ''; } M.leg.style.opacity = String(1 - cl/(M.legH||1)); }
   M.box.style.height = (M.gh - cg) + 'px'; M.grid.style.transform = up ? `translateY(${-up}px)` : '';
   M.cal.classList.toggle('mc-c', c>0);
+  M.cal.classList.toggle('mc-wk', cg >= M.above + M.below - 2 && (M.above + M.below) > 0);   // сжат до недели: стрелки листают по неделе
 }
-(()=>{ let raf = 0; const on = ()=>{ if(raf) return; raf = requestAnimationFrame(()=>{ raf = 0; calCollapse(); }); };
-  window.addEventListener('scroll', on, {passive:true}); window.addEventListener('resize', ()=>requestAnimationFrame(calCollapseInit)); })();
+// что прокручивается: на телефоне — окно, на компьютере — может быть сама колонка #main
+function calScroller(){ let el = document.querySelector('.mcal-wrap'); el = el && el.parentElement;
+  while(el && el !== document.body && el !== document.documentElement){ const o = getComputedStyle(el).overflowY; if((o === 'auto' || o === 'scroll') && el.scrollHeight > el.clientHeight + 1) return el; el = el.parentElement; }
+  return window; }
+let calRaf = 0; function calOnScroll(){ if(calRaf) return; calRaf = requestAnimationFrame(()=>{ calRaf = 0; calCollapse(); }); }
+window.addEventListener('scroll', calOnScroll, {passive:true}); window.addEventListener('resize', ()=>requestAnimationFrame(calCollapseInit));
 
 // R1 сводка дня: калории, вода, шаги — оформление выбирает пользователь (Настройки → Оформление)
 const DAY_SUMS = [['arc','Полукруг'],['rings','Кольца со значками'],['bars','Полосы'],['triple','Тройное кольцо'],['fight','Файтинг'],['marker','Маркер']];
@@ -2592,7 +2624,9 @@ function viewCalendar(){
         cells += `<button class="mc-day mk ${inf.cls} ${other?'other':''} ${ds===today?'today':''} ${ds===sel?'sel':''}" data-day="${ds}">${cols.length||ring?markSvg(ds, cols, mark, inf.op||1, ring):''}<span>${cd.getDate()}</span>${inf.more?`<i class="mc-more">+${inf.more}</i>`:''}${inf.planned?'<i class="mc-plan"></i>':''}</button>`; continue; }
       cells += `<button class="mc-day ${inf.cls} ${other?'other':''} ${ds===today?'today':''} ${ds===sel?'sel':''}" data-day="${ds}" style="${inf.bg?'background:'+inf.bg+';color:'+inf.fg:''}"><span>${cd.getDate()}</span>${inf.more?`<i class="mc-more">+${inf.more}</i>`:''}${inf.planned?'<i class="mc-plan"></i>':''}</button>`;
     }
-    body = `<div class="mcal-wrap"><div class="mcal"><div class="mc-top"><button class="mc-arr" data-cal-nav="prev" aria-label="prev">‹</button><div class="mc-ttl" data-cal-nav="today"><b class="cal-title" data-no-tr>${header}</b><span>${trn(sel===today?'выберите день':'к сегодняшнему дню')}</span></div><button class="mc-arr" data-cal-nav="next" aria-label="next">›</button></div><div class="mc-head">${WEEKDAYS.map(w=>`<span>${w}</span>`).join('')}</div><div class="mc-gbox"><div class="mc-grid">${cells}</div></div>
+    body = `<div class="mcal-wrap"><div class="mcal"><div class="mc-top"><button class="mc-arr" data-cal-nav="prev" aria-label="prev">‹</button>${(()=>{ const td = new Date(), monday = x => { const q = parseD(x); q.setDate(q.getDate()-(q.getDay()+6)%7); return dstr(q); };
+      const away = y!==td.getFullYear() || m!==td.getMonth() || monday(sel)!==monday(today);
+      return `<div class="mc-ttl ${away?'mc-away':''}" data-cal-nav="today"><b class="cal-title" data-no-tr>${header}</b>${away ? `<span class="mc-today" role="button" aria-label="${trn('К сегодняшнему дню')}"><small>${trn('СЕГ')}</small>${td.getDate()}</span>` : ''}</div>`; })()}<button class="mc-arr" data-cal-nav="next" aria-label="next">›</button></div><div class="mc-head">${WEEKDAYS.map(w=>`<span>${w}</span>`).join('')}</div><div class="mc-gbox"><div class="mc-grid">${cells}</div></div>
       <div class="mc-legend"><span><i class="lg-w" style="background:${pColor(selfParticipantId())}"></i>${trn('тренировка')}</span><span><i class="lg-s"></i>${TT('шаги ≥ {n}', {n:fmtNum(stepsGoal())})}</span><span><i class="lg-n"></i>${trn('без активности')}</span></div></div></div>
       ${daySummary(sel)}
       ${dayPanel(sel)}`;
@@ -2657,7 +2691,7 @@ function openWorkoutModal(opts){
       notes:'', result:'', recurringId:null};
   } else {
     w = {id:Storage.uid(), date:opts.date||dstr(new Date()), time:nowTimeFor(opts.date), duration:'', name:'',
-      participantId:(DB.participants[0]||{}).id, type:'strength', blocks:[], notes:'', result:'', recurringId:null};
+      participantId:opts.participantId||(DB.participants[0]||{}).id, type:'strength', blocks:[], notes:'', result:'', recurringId:null};
   }
   State.modal = {kind:'workout', w, isNew: !opts.workoutId, recurRule:{on:false, freq:'weekly', days:[], until:''}};
   renderModal();
@@ -2767,6 +2801,32 @@ function renderModalInner(root){
   else if(State.modal.kind==='links') root.innerHTML = renderLinksModal();
 }
 
+// тренер: переключение между своей тренировкой и тренировками подопечных за тот же день — прямо в редакторе (до 3 подопечных)
+function switchPeople(w){
+  const me = selfParticipantId();
+  const ids = [...new Set((DB.trainerLinks||[]).filter(l=>l.trainer_id===me && l.active!==false && (l.status||'accepted')==='accepted').map(l=>l.trainee_id))]
+    .filter(id=>(DB.participants||[]).some(p=>p.id===id));
+  if(!ids.length) return [];
+  const busy = id => DB.workouts.some(x=>x.participantId===id && x.date===w.date) ? 1 : 0;
+  let pick = ids.sort((a,b)=>busy(b)-busy(a) || String(pName(a)).localeCompare(String(pName(b)))).slice(0,3);
+  if(w.participantId!==me && !pick.includes(w.participantId)) pick = [w.participantId, ...pick.slice(0,2)];
+  return [me, ...pick];
+}
+function traineeSwitch(w){
+  const list = switchPeople(w); if(list.length < 2) return '';
+  return `<div class="tsw" role="tablist">${list.map(id=>{ const p = (DB.participants||[]).find(x=>x.id===id) || {}, on = id===w.participantId;
+    const has = DB.workouts.find(x=>x.participantId===id && x.date===w.date);
+    return `<button class="tsw-b ${on?'on':''}" data-tsw="${id}" role="tab" aria-selected="${on}"><i style="background:${p.color||'var(--accent)'}"></i><span>${id===selfParticipantId()?trn('Я'):esc(String(p.name||'').split(' ')[0].slice(0,14))}</span>${has&&!on?`<u class="${has.status==='done'?'d':has.startedAt?'g':''}"></u>`:''}</button>`; }).join('')}</div>`;
+}
+function pName(id){ const p = (DB.participants||[]).find(x=>x.id===id); return p ? p.name : ''; }
+function switchTrainee(pid){
+  const m = State.modal; if(!m || m.kind!=='workout' || m.w.participantId===pid) return;
+  const date = m.w.date; autosaveWorkout(true);
+  const ws = DB.workouts.filter(x=>x.participantId===pid && x.date===date);
+  const pickW = ws.find(x=>x.startedAt && x.status!=='done') || ws.find(x=>x.status!=='done') || ws[ws.length-1];
+  if(pickW) openWorkoutModal({workoutId:pickW.id}); else openWorkoutModal({date, participantId:pid});
+  renderMain();
+}
 function renderWorkoutModal(){
   const {w, isNew} = State.modal;
   const units = DB.settings.units;
@@ -2780,6 +2840,7 @@ function renderWorkoutModal(){
         <span class="pill ${w.status==='done'?'st-done':'st-plan'}">${w.status==='done'?'выполнена':w.startedAt?'идёт':(w.date>dstr(new Date())?'запланирована':'не завершена')}</span></div>
       ${w.status==='done' ? '' : plannedLock(w) ? `<button class="btn w-play w-lock" data-gm="go" title="Тренировка запланирована"><span class="w-play-ico">🔒</span><span><small>Запланирована</small><br>${esc(plannedLock(w))}</span></button>` : `<button class="btn primary w-play" data-gm="go"><span class="w-play-ico">${PLAY_ICO}</span><span>${w.startedAt?'Продолжить':'Начать'}</span></button>`}
     </div>
+    ${traineeSwitch(w)}
     ${w.startedAt?`<div class="muted w-times">⏱ ${esc(TT('Начало {a}', {a:fmtClock(w.startedAt)}))}${w.finishedAt?' · '+esc(TT('окончание {b} · {m} мин', {b:fmtClock(w.finishedAt), m:w.duration||''})):''}</div>`:''}
     <div style="height:10px"></div>
     <div class="grid3">
@@ -2814,11 +2875,11 @@ function renderWorkoutModal(){
     </div>
 
     <div class="field" style="margin-top:10px"><label>Заметки</label><textarea data-w="notes">${esc(w.notes||'')}</textarea></div>
-    <div class="field"><label>Результат / самочувствие</label><input type="text" data-w="result" value="${esc(w.result||'')}"></div>
-
+    <div class="field"><label>Результат / самочувствие</label><div class="res-row"><input type="text" data-w="result" value="${esc(w.result||'')}"><button class="res-ok" data-result-ok="1" title="Сохранить" aria-label="Сохранить">${ICON('check','flat')}</button></div></div>
+    ${w.status==='done' ? `<button class="btn finish big-finish resend-btn" data-finish-workout="1">${ICON('send','flat')+' '+trn('Отправить итог в бот ещё раз')}</button>` : ''}
 
     <div class="w-actions">
-      ${w.status==='done' || w.startedAt || (w.date===dstr(new Date()) && hasFilledSets(w)) ? `<button class="btn finish big-finish" data-finish-workout="1">${w.status==='done'?ICON('send','flat')+' '+trn('Отправить итог в бот ещё раз'):ICON('check','flat')+' '+trn('Завершить тренировку')}</button>` : ''}
+      ${w.status!=='done' && (w.startedAt || (w.date===dstr(new Date()) && hasFilledSets(w))) ? `<button class="btn finish big-finish" data-finish-workout="1">${ICON('check','flat')+' '+trn('Завершить тренировку')}</button>` : ''}
       <div class="w-actions-row w-actions-3">
         ${!isNew?'<button class="btn danger w-ico" data-delete-workout="1" title="Удалить тренировку">🗑</button>':''}
         <button class="btn primary w-close" data-close-editor="1">Закрыть</button>
@@ -2915,7 +2976,7 @@ function renderExerciseCard(ex,bi,ei,w,units){
         ${!isCardio && !isBodyweightEx(info)?`<label class="muted" title="Тоннаж = свой вес + отягощение. Можно просто написать в весе «+4»"><input type="checkbox" data-withbw="${bi}.${ei}" ${ex.withBw?'checked':''}> + свой вес</label>`:''}
         <button class="btn sm ghost mv" data-move-ex="${bi}.${ei}.-1" title="Выше" ${first?'disabled':''}>↑</button>
         <button class="btn sm ghost mv" data-move-ex="${bi}.${ei}.1" title="Ниже" ${last?'disabled':''}>↓</button>
-        <button class="btn sm danger" data-remove-exercise="${bi}.${ei}">✕</button>
+        <button class="ex-x" data-remove-exercise="${bi}.${ei}" title="Убрать упражнение" aria-label="Убрать упражнение">✕</button>
       </div>
     </div>
     ${(()=>{ if(isCardio || isStatic || ex.sets.some(setDone) || w.participantId!==selfParticipantId()) return ''; const r = recommendFor(ex.exerciseId, ex.target||'8–12', w.id);
@@ -3131,6 +3192,8 @@ function handleModalClick(e, ds){
     if(ds.saveWorkout!==undefined){ saveWorkoutFromModal(); return true; }
     if(ds.closeEditor!==undefined){ closeWorkoutEditor(); return true; }
     if(ds.finishWorkout!==undefined){ finishWorkout(); return true; }
+    if(ds.resultOk!==undefined){ resultOk(); return true; }
+    if(ds.tsw!==undefined){ switchTrainee(ds.tsw); return true; }
     if(ds.step!==undefined){ const p = ds.step.split('.'); stepSet(p.slice(0,3).join('.'), p[3], +p[4]); return true; }
     if(ds.setDone!==undefined){ doneSet(ds.setDone); return true; }
     if(ds.setOpen!==undefined){ const [bi,ei,si] = ds.setOpen.split('.'); const k = setKey(modal.w,bi,ei,si); State.openSets = State.openSets||{}; State.openSets[k] = !State.openSets[k]; modal.curSet = ds.setOpen; renderModalKeep(); return true; }
@@ -3366,6 +3429,15 @@ function showWorkoutResult(w){
 }
 function hasFilledSets(w){ return (w.blocks||[]).some(b=>(b.exercises||[]).some(ex=>(ex.sets||[]).some(s=>Number(s.reps)>0||Number(s.time)>0||Number(s.distance)>0))); }
 // «Завершить»: отмечаем выполненной, сохраняем на сервер и просим бота прислать итог (участнику и его тренерам)
+// галочка у поля «Результат / самочувствие»: сохраняем тренировку; если она уже завершена — итог с результатом уходит в бот
+async function resultOk(){
+  const w = State.modal && State.modal.w; if(!w) return;
+  const inp = document.querySelector('#modalRoot [data-w=result]'); if(inp) w.result = inp.value.trim();
+  if(inp) inp.blur();
+  if(w.status==='done'){ const idx = DB.workouts.findIndex(x=>x.id===w.id); if(idx<0) DB.workouts.push(w); else DB.workouts[idx]=w; await notifyBotDone(w, []); return; }
+  const idx = DB.workouts.findIndex(x=>x.id===w.id); if(idx>=0){ DB.workouts[idx]=w; Storage.save(); }
+  toast(trn('Сохранено'));
+}
 async function finishWorkout(){
   const w = State.modal.w;
   if(!hasFilledSets(w)){ toast('Заполните хотя бы один подход'); return; }
@@ -3642,7 +3714,7 @@ function renderHelpModal(){
     ${empty? '<p>Справка по упражнению пока отсутствует.</p>' : `
       ${it.images.length?`<div class="help-imgs">${it.images.map(src=>`<img src="${src}" loading="lazy" alt="" data-zoom="${src}">`).join('')}</div>
       <div class="muted" style="margin:-4px 0 6px">Нажмите на картинку, чтобы увеличить</div>`:''}
-      ${it.note?`<div class="help-note">${it.note.split(/(?<=[.!?])\s+/).map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}`}
+      ${it.note?`<div class="help-note">${it.note.replace(/([.!?])\s+/g,'$1\n').split('\n').map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}`}
   </div></div>`;
 }
 
@@ -3986,7 +4058,8 @@ function activityCard(pid, list, period){
         <button class="btn primary" data-steps-save="1">Записать</button></div></div>${stepsAutoHtml()}` : ''}
   </div>`;
 }
-// N7 шаги с iPhone автоматически: личный ключ + «Команды» → функция бота (action "steps")
+// N7 шаги с телефона автоматически: личный ключ + «Команды» (iPhone) или приложение «LW Шаги» (Android) → функция бота (action "steps")
+const STEPS_APK = 'https://github.com/newgden-ai/GymDiary/releases/download/steps-latest/lightweight-steps.apk';
 function stepsAutoHtml(){
   const T = State.stepTok;   // undefined — ещё не спрашивали, null — ключа нет, {created_at,last_used_at,token?}
   if(T===undefined){ State.stepTok = 'loading'; Auth.getClient().rpc('my_steps_token').then(({data, error})=>{ State.stepTok = error ? 'n/a' : (data && data[0]) || null; if(State.view==='stats') renderMain(); }, ()=>{ State.stepTok = 'n/a'; }); return ''; }
@@ -3998,14 +4071,35 @@ function stepsAutoHtml(){
     trn('Добавьте «Вычислить статистику»: «Сумма» по найденным образцам.'),
     TT('Добавьте «Получить содержимое URL»: адрес {u}, метод POST, тело — JSON с полями action = steps, token = ваш ключ, steps = «Статистика», device = iPhone.', {u:url}),
     trn('Запустите команду один раз вручную и разрешите доступ к «Здоровью» — шаги появятся здесь после обновления.')];
-  return `<details class="steps-auto" ${T&&T.token?'open':''}><summary>${ICON('phone','flat sm')} ${trn('Шаги с iPhone автоматически')}</summary>
+  const andr = [
+    `<button class="btn sm primary" data-open-ext="${STEPS_APK}">${trn('Скачать «LW Шаги» для Android')}</button>`,
+    esc(trn('Откройте скачанный файл и разрешите установку из этого источника.')),
+    esc(trn('В «LW Шаги» нажмите «Вставить» → «Подключить» и разрешите «Физическая активность». Ключ — тот же, что выше.')),
+    esc(trn('Виджет: долгое нажатие на рабочем столе → «Виджеты» → «LW Шаги».'))];
+  const iosBlock = `<div class="set-gh">iPhone</div><ol class="steps-howto">${steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`;
+  const andBlock = `<div class="set-gh">Android</div><ol class="steps-howto">${andr.map(t=>`<li>${t}</li>`).join('')}</ol>`;
+  return `<details class="steps-auto" ${T&&T.token?'open':''}><summary>${ICON('phone','flat sm')} ${trn('Шаги с телефона автоматически')}</summary>
     ${T ? `<div class="muted" style="margin:6px 0">${T.last_used_at ? TT('Ключ работает, последние шаги получены {d}.', {d:fmtDateShort(String(T.last_used_at).slice(0,10))}) : trn('Ключ создан, шаги ещё не приходили.')}</div>` : `<div class="muted" style="margin:6px 0">${trn('Шаги будут сами приходить из приложения «Здоровье» раз в день через «Команды» iPhone.')}</div>`}
     ${T && T.token ? `<div class="field"><label>${trn('Ваш ключ — покажем только сейчас, не передавайте его другим')}</label><div class="row" style="gap:6px"><input type="text" readonly value="${esc(T.token)}" id="stepTokIn" data-no-tr style="flex:1;font-family:monospace;font-size:12px"><button class="btn sm" data-steps-auto="copy">${trn('Копировать')}</button></div></div>` : ''}
-    <ol class="steps-howto">${steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
+    ${PLATFORM.ios ? iosBlock + `<details class="desc-fold"><summary>Android</summary>${andBlock}</details>` : PLATFORM.android ? andBlock + `<details class="desc-fold"><summary>iPhone</summary>${iosBlock}</details>` : andBlock + iosBlock}
+    ${T ? stepsMergeHtml(T) : ''}
     <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm ${T?'':'primary'}" data-steps-auto="new">${T?trn('Создать новый ключ'):trn('Получить ключ')}</button>${T?`<button class="btn sm ghost" data-steps-auto="off">${trn('Отключить')}</button>`:''}</div>
-    <div class="muted" style="font-size:12px;margin-top:8px">${trn('Если шаги приходят с двух телефонов, за день берём большее число, а не сумму — иначе шаги задвоятся. На Android автоматическая передача появится в установленном приложении.')}</div>
+    <div class="muted" style="font-size:12px;margin-top:8px">${trn('Ключ один на все ваши телефоны: если создать новый, его нужно вставить и в iPhone, и в «LW Шаги».')}</div>
   </details>`;
 }
+// несколько телефонов: складывать (по умолчанию) или брать большее; какие телефоны прислали шаги сегодня
+function stepsMergeHtml(T){
+  if(State.stepDev===undefined){ State.stepDev = null; Auth.getClient().rpc('my_step_devices', {p_date: dstr(new Date())}).then(({data})=>{ State.stepDev = data || []; if(State.view==='stats') renderMain(); }, ()=>{ State.stepDev = []; }); }
+  const mode = T.merge || 'sum', dev = State.stepDev || [];
+  return `<div class="set-gh">${trn('Шаги с нескольких телефонов')}</div>
+    <div class="q-row" style="margin:6px 0">${[["sum", trn("Складывать")], ["max", trn("Брать большее")]].map(([k,l])=>`<button class="q-chip ${mode===k?"on":""}" data-steps-merge="${k}">${l}</button>`).join('')}</div>
+    <div class="muted" style="font-size:12.5px">${mode==='sum' ? trn('Телефоны носите по отдельности — шаги с каждого прибавляются.') : trn('Оба телефона обычно с собой — за день берём большее число, чтобы шаги не задвоились.')}</div>
+    ${dev.length ? `<div class="muted" style="font-size:12.5px;margin-top:6px">${trn('Сегодня')}: ${dev.map(d=>`${esc(d.device)} — ${nf(d.steps)}`).join(' · ')}</div>` : ''}`;
+}
+document.addEventListener('click', async e=>{ const b = e.target.closest('[data-steps-merge]'); if(!b) return;
+  const m = b.dataset.stepsMerge, {error} = await Auth.getClient().rpc('set_steps_merge', {p_merge: m});
+  if(error) return toast(trn('Не сохранено: ')+error.message);
+  if(State.stepTok && typeof State.stepTok==='object') State.stepTok.merge = m; toast(trn('Сохранено')); renderMain(); });
 document.addEventListener('click', async e=>{ const b = e.target.closest('[data-steps-auto]'); if(!b) return; const a = b.dataset.stepsAuto, c = Auth.getClient();
   if(a==='copy'){ const el = document.getElementById('stepTokIn'); try{ await navigator.clipboard.writeText(el.value); toast(trn('Скопировано')); }catch(_){ el.select(); document.execCommand && document.execCommand('copy'); toast(trn('Скопировано')); } return; }
   if(a==='new'){ const {data, error} = await c.rpc('new_steps_token'); if(error) return toast(trn('Не сохранено: ')+error.message); State.stepTok = {created_at:new Date().toISOString(), last_used_at:null, token:data}; }
@@ -6130,7 +6224,7 @@ function waterCard(date, rows, uid, edit){
   const n = waterNorm(uid, date), d = (DB.details||[]).find(x=>x.user_id===uid) || {};
   const drunk = rows.filter(isWater).reduce((a,r)=>a+(+r.grams||0),0), full = Math.floor(drunk/WATER_ML);
   const cnt = Math.max(4, Math.min(16, Math.ceil(n.ml/WATER_ML)));
-  const glass = (i, on) => `<button class="wg ${on?'on':''}" ${edit?`data-food="water" data-i="${i}"`:'disabled'} aria-label="${(i+1)*WATER_ML} ${trn('мл')}"><svg viewBox="0 0 24 32" width="24" height="32"><defs><clipPath id="wgc${i}"><path d="M4.5 4h15l-2.1 24h-10.8z"/></clipPath></defs>${on?`<rect x="0" y="9" width="24" height="23" fill="var(--water)" clip-path="url(#wgc${i})"/>`:''}<path d="M4.5 4h15l-2.1 24h-10.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>`;
+  const glass = (i, on) => `<button class="wg ${on?'on':''}" ${edit?`data-food="water" data-i="${i}"`:'disabled'} aria-label="${(i+1)*WATER_ML} ${trn('мл')}"><svg viewBox="0 0 24 32" width="24" height="32"><defs><clipPath id="wgc${i}"><path d="M4.5 4h15l-2.1 24h-10.8z"/></clipPath></defs><g clip-path="url(#wgc${i})"><rect class="wf" x="0" y="8" width="24" height="24" fill="var(--water)"/></g><path d="M4.5 4h15l-2.1 24h-10.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>`;
   const why = n.manual ? trn('Своя норма.') : n.weight ? TT('33 мл на кг веса ({w} кг){t}.', {w:fmtNum(n.weight), t:n.train?trn(' + 0,5 л в день тренировки'):''}) : trn('Укажите вес в личных данных — норма станет точнее.');
   return `<div class="card water-card" style="margin-bottom:10px">
     <div class="meal-h"><span class="mc-ic sm" style="color:var(--water)">${ICON('drop','flat')}</span><b class="meal-t">${trn('Вода')}</b><span class="muted meal-k" data-no-tr>${ltr(drunk)} / ${ltr(n.ml)} ${trn('л')}</span></div>
@@ -6303,17 +6397,34 @@ async function saveFoodPatch(patch, msg){
   toast(msg); renderMain();
 }
 // стакан: нажали на i-й — выпито (i+1) стаканов; нажали на последний заполненный — на один меньше
-async function waterTap(i){
-  if(State.waterBusy) return; const uid = foodUid(), date = foodDate(), rows = foodRows(date);
-  const drunk = rows.filter(isWater).reduce((a,r)=>a+(+r.grams||0),0), full = Math.floor(drunk/WATER_ML);
-  const target = (full===i+1 ? i : i+1) * WATER_ML, tr = waterTracker(rows), other = drunk - (tr ? +tr.grams : 0), g = Math.max(0, target - other);
-  const c = Auth.getClient(); State.waterBusy = true;
+// вода: стаканы наливаются сразу (анимация), сохранение — в фоне; быстрые нажатия подряд сохраняются одним запросом
+function waterState(){ const rows = foodRows(foodDate()), drunk = rows.filter(isWater).reduce((a,r)=>a+(+r.grams||0),0), tr = waterTracker(rows);
+  return {rows, drunk, tr, other: drunk - (tr ? +tr.grams : 0)}; }
+function waterTap(i){
+  const W = waterState(), cur = State.waterTarget != null ? State.waterTarget : Math.floor(W.drunk/WATER_ML);
+  const to = cur===i+1 ? i : i+1; State.waterTarget = to;
+  const glasses = [...document.querySelectorAll('.water-card .wg[data-i]')];
+  glasses.forEach((g, j)=>{ const want = j < to; if(g.classList.contains('on') === want) return;
+    g.style.setProperty('--d', (to > cur ? (j - cur) : (cur - 1 - j)) * 90 + 'ms'); g.classList.toggle('on', want); });
+  const k = document.querySelector('.water-card .meal-k'); if(k) k.textContent = `${ltr(Math.max(W.other, to*WATER_ML))} / ${ltr(waterNorm(foodUid(), foodDate()).ml)} ${trn('л')}`;
+  State.waterAnimEnd = Date.now() + 600 + Math.abs(to - cur) * 90;
+  clearTimeout(State.waterT); State.waterT = setTimeout(waterSave, 450);
+}
+async function waterSave(){
+  if(State.waterBusy){ State.waterAgain = true; return; }
+  const to = State.waterTarget; if(to == null) return;
+  const uid = foodUid(), date = foodDate(), W = waterState(), g = Math.max(0, to*WATER_ML - W.other), c = Auth.getClient(), tr = W.tr;
+  State.waterBusy = true; let ok = true;
   try{
     if(tr && g>0){ const {data, error} = await c.from('food_log').update({grams:g}).eq('id', tr.id).select().single(); if(error) throw error; State.foodRows = State.foodRows.map(r=>r.id===tr.id?data:r); }
     else if(tr){ const {error} = await c.from('food_log').delete().eq('id', tr.id); if(error) throw error; State.foodRows = State.foodRows.filter(r=>r.id!==tr.id); }
     else if(g>0){ const {data, error} = await c.from('food_log').insert({user_id:uid, date, meal:'snack1', name:'Вода', unit:'ml', grams:g, kcal:0, protein:0, fat:0, carbs:0}).select().single(); if(error) throw error; State.foodRows.push(data); }
-  }catch(e){ toast(trn('Не сохранено: ')+(e.message||e)); }
-  State.waterBusy = false; renderMain();
+  }catch(e){ ok = false; toast(trn('Не сохранено: ')+(e.message||e)); }
+  State.waterBusy = false;
+  if(State.waterAgain || (ok && State.waterTarget !== to)){ State.waterAgain = false; if(ok) return waterSave(); }
+  State.waterTarget = null;
+  // перерисовка (оценка дня, сводка) — после того как вода «налилась», чтобы не обрывать анимацию
+  setTimeout(()=>{ if(State.waterTarget == null && (State.view==='food' || State.view==='calendar')) renderMain(); }, Math.max(0, (State.waterAnimEnd||0) - Date.now()));
 }
 async function saveFoodNorm(){
   const t = parseInt(document.getElementById('foodTarget').value, 10);
@@ -6735,6 +6846,7 @@ function settingsPage(pg){
       <button class="btn" data-export="1">📦 Сохранить копию</button>
       <label class="btn">📥 Загрузить из файла<input type="file" id="importFile" accept="application/json,.json" style="display:none"></label>
     </div>
+    <p class="muted">${trn('Каждый месяц 1-го числа бот сам присылает копию дневника в чат — её можно загрузить сюда, и всё восстановится.')}</p>
     <p class="muted">Копия (тренировки, шаблоны, свои упражнения, вес, личные данные, питание) придёт файлом в чат с ботом. Загрузка из файла добавляет данные к текущим — ничего не удаляется, повторы пропускаются.</p>
   </div>`;
   if(pg==='transfer') return `<div class="card" style="margin-bottom:10px">
@@ -6995,6 +7107,30 @@ function installCard(full){
       <div class="muted inst-note">${trn('Питание, вода, шаги и замеры пока сохраняются только при подключении к сети.')}</div>${P.tg?'':logoutRow()}`:''}
   </div>`;
 }
+// ===== обновления: и мини-приложение в Telegram, и установленное приложение подхватывают новую версию сами =====
+// Номер сборки совпадает с version.json на сайте. При открытии и при возврате в приложение (не чаще раза в 10 минут)
+// сверяемся; если версия новее — сохраняем данные и перезапускаемся, но только когда не открыто окно (тренировка, ввод).
+const APP_BUILD = '2026-12-12.37';
+let updChecked = 0, updPending = false;
+async function checkUpdate(force){
+  if(!force && Date.now() - updChecked < 10*60*1000) return; updChecked = Date.now();
+  if(isOffline() || location.protocol!=='https:') return;
+  try{
+    const r = await fetch('version.json?t='+Date.now(), {cache:'no-store'}); if(!r.ok) return;
+    const v = await r.json(); if(!v || !v.build || v.build === APP_BUILD) return;
+    updPending = true; applyUpdate();
+  }catch(_){}
+}
+async function applyUpdate(){
+  if(!updPending || State.modal || document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  updPending = false;
+  try{ await Storage.flush(); await Storage.persistNow(); }catch(_){}
+  try{ const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if(reg) await reg.update(); }catch(_){}
+  toast(trn('Light Weight обновился')); setTimeout(()=>location.reload(), 700);
+}
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') checkUpdate(false); });
+setInterval(()=>{ if(updPending) applyUpdate(); }, 5000);   // ждём, пока закроют окно тренировки
+setTimeout(()=>checkUpdate(true), 15000);
 // выход на этом устройстве (вне Telegram): сессия и сохранённые на телефоне данные удаляются; на сервере всё остаётся
 function logoutRow(){ return `<div class="set-gh">${trn('Безопасность')}</div><button class="btn inst-btn" data-install="logout">${trn('Выйти на этом устройстве')}</button><div class="muted inst-note">${trn('Потерял телефон или вошёл на чужом? Отправьте боту /logout — вход сбросится на всех устройствах.')}</div>`; }
 document.addEventListener('click', async e=>{ const b = e.target.closest('[data-install]'); if(!b) return;
@@ -7669,7 +7805,9 @@ function handleMainClick(e, ds){
     if(act==='today'){ State.calDate = new Date(); State.calSel = dstr(new Date()); }
     else{
       const dir = act==='prev'?-1:1;
-      if(State.calMode==='month') State.calDate = new Date(d.getFullYear(), d.getMonth()+dir, 1);
+      const wk = State.calMode==='month' && document.querySelector('.mcal.mc-wk');
+      if(wk){ const base = parseD(State.calSel || dstr(new Date())); base.setDate(base.getDate()+7*dir); State.calSel = dstr(base); State.calDate = new Date(base.getFullYear(), base.getMonth(), 1); }
+      else if(State.calMode==='month') State.calDate = new Date(d.getFullYear(), d.getMonth()+dir, 1);
       else if(State.calMode==='week') State.calDate = new Date(d.getFullYear(), d.getMonth(), d.getDate()+7*dir);
       else State.calDate = new Date(d.getFullYear(), d.getMonth(), d.getDate()+dir);
     }
@@ -7905,7 +8043,7 @@ function initEvents(){
     const rpeEl = e.target.closest('#modalRoot [data-rpe-cycle]');
     if(rpeEl && State.modal && State.modal.w){ const [bi,ei,si] = rpeEl.dataset.rpeCycle.split('.').map(Number), st = (((State.modal.w.blocks[bi]||{}).exercises||[])[ei]||{}).sets, x = st && st[si];
       if(x){ const K = ['', ...Object.keys(RPE)], nx = K[(K.indexOf(x.rpe||'')+1)%K.length]; if(nx) x.rpe = nx; else delete x.rpe; autosaveWorkout(); renderModalKeep(); } return; }
-    const modalEl = e.target.closest('#modalRoot [data-ext],#modalRoot [data-close-overlay],#modalRoot [data-close-modal],#modalRoot [data-add-block],#modalRoot [data-ach-info],#modalRoot [data-set-drop],#modalRoot [data-move-ex],#modalRoot [data-move-block],#modalRoot [data-add-cardio],#modalRoot [data-remove-block],#modalRoot [data-add-exercise],#modalRoot [data-remove-exercise],#modalRoot [data-add-set],#modalRoot [data-remove-set],#modalRoot [data-save-workout],#modalRoot [data-close-editor],#modalRoot [data-finish-workout],#modalRoot [data-set-open],#modalRoot [data-step],#modalRoot [data-set-done],#modalRoot [data-save-as-template],#modalRoot [data-delete-workout],#modalRoot [data-pick-exercise],#modalRoot [data-create-exercise],#modalRoot [data-confirm-yes],#modalRoot [data-recur-scope],#modalRoot [data-confirm-template],#modalRoot [data-import-example],#modalRoot [data-import-run],#modalRoot [data-help],#modalRoot [data-zoom],#modalRoot [data-send-cert]');
+    const modalEl = e.target.closest('#modalRoot [data-ext],#modalRoot [data-close-overlay],#modalRoot [data-close-modal],#modalRoot [data-add-block],#modalRoot [data-ach-info],#modalRoot [data-set-drop],#modalRoot [data-move-ex],#modalRoot [data-move-block],#modalRoot [data-add-cardio],#modalRoot [data-remove-block],#modalRoot [data-add-exercise],#modalRoot [data-remove-exercise],#modalRoot [data-add-set],#modalRoot [data-remove-set],#modalRoot [data-save-workout],#modalRoot [data-close-editor],#modalRoot [data-finish-workout],#modalRoot [data-result-ok],#modalRoot [data-tsw],#modalRoot [data-set-open],#modalRoot [data-step],#modalRoot [data-set-done],#modalRoot [data-save-as-template],#modalRoot [data-delete-workout],#modalRoot [data-pick-exercise],#modalRoot [data-create-exercise],#modalRoot [data-confirm-yes],#modalRoot [data-recur-scope],#modalRoot [data-confirm-template],#modalRoot [data-import-example],#modalRoot [data-import-run],#modalRoot [data-help],#modalRoot [data-zoom],#modalRoot [data-send-cert]');
     if(modalEl){ if(handleModalClick({target:e.target, currentTarget:modalEl, preventDefault:()=>e.preventDefault()}, modalEl.dataset)) return; }
     const overlay = e.target.closest('.overlay');
     if(overlay && e.target===overlay){ closeModal(); return; }

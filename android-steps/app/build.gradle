@@ -1,0 +1,47 @@
+// Light Weight Шаги — Android-приложение: считает шаги датчиком телефона и отправляет их в дневник.
+// Библиотеки: только Health Connect (Google) — чтобы брать шаги из Samsung Health, Mi Fitness, Google Fit, часов. Собирается GitHub Actions (.github/workflows/android-steps.yml).
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+def run = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+def ks = System.getenv('STEPS_KEYSTORE_FILE')
+
+android {
+    namespace 'app.lightweight.steps'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'app.lightweight.steps'
+        minSdk 26
+        targetSdk 35
+        versionCode run
+        versionName "1.0.${run}"
+    }
+    signingConfigs {
+        release {
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('STEPS_KEYSTORE_PASS')
+                keyAlias 'lwsteps'
+                keyPassword System.getenv('STEPS_KEYSTORE_PASS')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ks ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint { checkReleaseBuilds false; abortOnError false }
+}
+kotlin { jvmToolchain(17) }
+dependencies {
+    implementation 'androidx.health.connect:connect-client:1.1.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0'
+}

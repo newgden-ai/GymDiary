@@ -1,6 +1,7 @@
 // Переводы сообщений бота (сгенерировано). Ключ — русская фраза из index.ts, {x} — подстановки.
 export const BOT_I18N: Record<string, Record<string, string>> = {
  "uk": {
+  "📦 Ежемесячная копия вашего дневника (тренировок в файле: {n}). Сохраните её. Если данные пропадут или вы перейдёте на новый аккаунт: Профиль → Настройки → «Резервная копия» → «Загрузить из файла» и выберите этот файл — всё восстановится.": "📦 Щомісячна копія вашого щоденника (тренувань у файлі: {n}). Збережіть її. Якщо дані зникнуть або ви перейдете на новий акаунт: Профіль → Налаштування → «Резервна копія» → «Завантажити з файлу» і виберіть цей файл — усе відновиться.",
   "Войти в Light Weight на новом устройстве?": "Увійти в Light Weight на новому пристрої?",
   "Устройство: {d}": "Пристрій: {d}",
   "⚠️ Подтверждайте, только если сами только что нажали «Войти через Telegram». Если ссылку прислал кто-то другой — нажмите «Отмена»: иначе он получит доступ к вашему дневнику.": "⚠️ Підтверджуйте, лише якщо самі щойно натиснули «Увійти через Telegram». Якщо посилання надіслав хтось інший — натисніть «Скасувати»: інакше він отримає доступ до вашого щоденника.",
@@ -379,6 +380,7 @@ export const BOT_I18N: Record<string, Record<string, string>> = {
   "{n} мес.": "{n} міс."
  },
  "en": {
+  "📦 Ежемесячная копия вашего дневника (тренировок в файле: {n}). Сохраните её. Если данные пропадут или вы перейдёте на новый аккаунт: Профиль → Настройки → «Резервная копия» → «Загрузить из файла» и выберите этот файл — всё восстановится.": "📦 Monthly backup of your diary (workouts in file: {n}). Keep it. If your data is lost or you move to a new account: Profile → Settings → “Backup” → “Load from file” and choose this file — everything will be restored.",
   "Войти в Light Weight на новом устройстве?": "Sign in to Light Weight on a new device?",
   "Устройство: {d}": "Device: {d}",
   "⚠️ Подтверждайте, только если сами только что нажали «Войти через Telegram». Если ссылку прислал кто-то другой — нажмите «Отмена»: иначе он получит доступ к вашему дневнику.": "⚠️ Confirm only if you just tapped “Sign in with Telegram” yourself. If someone else sent you this link, tap Cancel — otherwise they will get access to your diary.",
@@ -744,6 +746,7 @@ export const BOT_I18N: Record<string, Record<string, string>> = {
   "{n} мес.": "{n} mo"
  },
  "fr": {
+  "📦 Ежемесячная копия вашего дневника (тренировок в файле: {n}). Сохраните её. Если данные пропадут или вы перейдёте на новый аккаунт: Профиль → Настройки → «Резервная копия» → «Загрузить из файла» и выберите этот файл — всё восстановится.": "📦 Sauvegarde mensuelle de votre journal (séances dans le fichier : {n}). Conservez-la. En cas de perte ou de nouveau compte : Profil → Paramètres → « Sauvegarde » → « Charger depuis un fichier » et choisissez ce fichier — tout sera restauré.",
   "Войти в Light Weight на новом устройстве?": "Se connecter à Light Weight sur un nouvel appareil ?",
   "Устройство: {d}": "Appareil : {d}",
   "⚠️ Подтверждайте, только если сами только что нажали «Войти через Telegram». Если ссылку прислал кто-то другой — нажмите «Отмена»: иначе он получит доступ к вашему дневнику.": "⚠️ Confirmez uniquement si vous venez d’appuyer vous-même sur « Se connecter avec Telegram ». Si quelqu’un d’autre vous a envoyé ce lien, appuyez sur Annuler, sinon il aura accès à votre journal.",
@@ -1109,6 +1112,7 @@ export const BOT_I18N: Record<string, Record<string, string>> = {
   "{n} мес.": "{n} mois"
  },
  "es": {
+  "📦 Ежемесячная копия вашего дневника (тренировок в файле: {n}). Сохраните её. Если данные пропадут или вы перейдёте на новый аккаунт: Профиль → Настройки → «Резервная копия» → «Загрузить из файла» и выберите этот файл — всё восстановится.": "📦 Copia mensual de tu diario (entrenamientos en el archivo: {n}). Guárdala. Si pierdes los datos o cambias de cuenta: Perfil → Ajustes → «Copia de seguridad» → «Cargar desde archivo» y elige este archivo: todo se restaurará.",
   "Войти в Light Weight на новом устройстве?": "¿Iniciar sesión en Light Weight en un dispositivo nuevo?",
   "Устройство: {d}": "Dispositivo: {d}",
   "⚠️ Подтверждайте, только если сами только что нажали «Войти через Telegram». Если ссылку прислал кто-то другой — нажмите «Отмена»: иначе он получит доступ к вашему дневнику.": "⚠️ Confirma solo si acabas de pulsar tú mismo «Iniciar sesión con Telegram». Si otra persona te envió este enlace, pulsa Cancelar: de lo contrario tendrá acceso a tu diario.",
@@ -1474,6 +1478,7 @@ export const BOT_I18N: Record<string, Record<string, string>> = {
   "{n} мес.": "{n} meses"
  },
  "it": {
+  "📦 Ежемесячная копия вашего дневника (тренировок в файле: {n}). Сохраните её. Если данные пропадут или вы перейдёте на новый аккаунт: Профиль → Настройки → «Резервная копия» → «Загрузить из файла» и выберите этот файл — всё восстановится.": "📦 Copia mensile del tuo diario (allenamenti nel file: {n}). Conservala. Se perdi i dati o passi a un nuovo account: Profilo → Impostazioni → «Backup» → «Carica da file» e scegli questo file: tutto verrà ripristinato.",
   "Войти в Light Weight на новом устройстве?": "Accedere a Light Weight su un nuovo dispositivo?",
   "Устройство: {d}": "Dispositivo: {d}",
   "⚠️ Подтверждайте, только если сами только что нажали «Войти через Telegram». Если ссылку прислал кто-то другой — нажмите «Отмена»: иначе он получит доступ к вашему дневнику.": "⚠️ Conferma solo se hai appena toccato tu «Accedi con Telegram». Se il link te l’ha mandato qualcun altro, tocca Annulla: altrimenti avrà accesso al tuo diario.",
@@ -1839,6 +1844,7 @@ export const BOT_I18N: Record<string, Record<string, string>> = {
   "{n} мес.": "{n} mesi"
  },
  "uz": {
+  "📦 Ежемесячная копия вашего дневника (тренировок в файле: {n}). Сохраните её. Если данные пропадут или вы перейдёте на новый аккаунт: Профиль → Настройки → «Резервная копия» → «Загрузить из файла» и выберите этот файл — всё восстановится.": "📦 Kundaligingizning oylik nusxasi (fayldagi mashgʻulotlar: {n}). Uni saqlab qoʻying. Maʼlumotlar yoʻqolsa yoki yangi akkauntga oʻtsangiz: Profil → Sozlamalar → «Zaxira nusxa» → «Fayldan yuklash» va shu faylni tanlang — hammasi tiklanadi.",
   "Войти в Light Weight на новом устройстве?": "Light Weight’ga yangi qurilmada kirasizmi?",
   "Устройство: {d}": "Qurilma: {d}",
   "⚠️ Подтверждайте, только если сами только что нажали «Войти через Telegram». Если ссылку прислал кто-то другой — нажмите «Отмена»: иначе он получит доступ к вашему дневнику.": "⚠️ Faqat oʻzingiz hozirgina «Telegram orqali kirish»ni bosgan boʻlsangiz tasdiqlang. Havolani boshqa birov yuborgan boʻlsa — «Bekor qilish»ni bosing: aks holda u kundaligingizga kirib oladi.",
@@ -2204,6 +2210,7 @@ export const BOT_I18N: Record<string, Record<string, string>> = {
   "{n} мес.": "{n} oy"
  },
  "tr": {
+  "📦 Ежемесячная копия вашего дневника (тренировок в файле: {n}). Сохраните её. Если данные пропадут или вы перейдёте на новый аккаунт: Профиль → Настройки → «Резервная копия» → «Загрузить из файла» и выберите этот файл — всё восстановится.": "📦 Günlüğünüzün aylık yedeği (dosyadaki antrenman: {n}). Saklayın. Veriler kaybolursa veya yeni hesaba geçerseniz: Profil → Ayarlar → “Yedek” → “Dosyadan yükle” ve bu dosyayı seçin — her şey geri yüklenir.",
   "Войти в Light Weight на новом устройстве?": "Light Weight’e yeni bir cihazdan giriş yapılsın mı?",
   "Устройство: {d}": "Cihaz: {d}",
   "⚠️ Подтверждайте, только если сами только что нажали «Войти через Telegram». Если ссылку прислал кто-то другой — нажмите «Отмена»: иначе он получит доступ к вашему дневнику.": "⚠️ Yalnızca “Telegram ile giriş yap”a az önce kendiniz bastıysanız onaylayın. Bağlantıyı başkası gönderdiyse İptal’e basın — aksi halde günlüğünüze erişir.",
@@ -2569,6 +2576,7 @@ export const BOT_I18N: Record<string, Record<string, string>> = {
   "{n} мес.": "{n} ay"
  },
  "zh": {
+  "📦 Ежемесячная копия вашего дневника (тренировок в файле: {n}). Сохраните её. Если данные пропадут или вы перейдёте на новый аккаунт: Профиль → Настройки → «Резервная копия» → «Загрузить из файла» и выберите этот файл — всё восстановится.": "📦 你的日记月度备份（文件中的训练：{n}）。请保存。如果数据丢失或换了新账户：个人资料 → 设置 →“备份”→“从文件加载”，选择此文件即可全部恢复。",
   "Войти в Light Weight на новом устройстве?": "要在新设备上登录 Light Weight 吗？",
   "Устройство: {d}": "设备：{d}",
   "⚠️ Подтверждайте, только если сами только что нажали «Войти через Telegram». Если ссылку прислал кто-то другой — нажмите «Отмена»: иначе он получит доступ к вашему дневнику.": "⚠️ 只有在你本人刚刚点了“通过 Telegram 登录”时才确认。如果链接是别人发给你的，请点“取消”，否则对方将能访问你的日记。",
@@ -2934,6 +2942,7 @@ export const BOT_I18N: Record<string, Record<string, string>> = {
   "{n} мес.": "{n} 个月"
  },
  "ja": {
+  "📦 Ежемесячная копия вашего дневника (тренировок в файле: {n}). Сохраните её. Если данные пропадут или вы перейдёте на новый аккаунт: Профиль → Настройки → «Резервная копия» → «Загрузить из файла» и выберите этот файл — всё восстановится.": "📦 日記の月次バックアップ（ファイル内のトレーニング：{n}）。保存しておいてください。データが消えたり新しいアカウントに移る場合：プロフィール → 設定 →「バックアップ」→「ファイルから読み込む」でこのファイルを選ぶと全て復元されます。",
   "Войти в Light Weight на новом устройстве?": "新しい端末でLight Weightにログインしますか？",
   "Устройство: {d}": "端末：{d}",
   "⚠️ Подтверждайте, только если сами только что нажали «Войти через Telegram». Если ссылку прислал кто-то другой — нажмите «Отмена»: иначе он получит доступ к вашему дневнику.": "⚠️ ご自身が今「Telegramでログイン」を押した場合のみ確認してください。他人から送られたリンクなら「キャンセル」を。そうしないと日記にアクセスされます。",
@@ -3299,6 +3308,7 @@ export const BOT_I18N: Record<string, Record<string, string>> = {
   "{n} мес.": "{n} か月"
  },
  "ko": {
+  "📦 Ежемесячная копия вашего дневника (тренировок в файле: {n}). Сохраните её. Если данные пропадут или вы перейдёте на новый аккаунт: Профиль → Настройки → «Резервная копия» → «Загрузить из файла» и выберите этот файл — всё восстановится.": "📦 일기 월간 백업(파일 속 운동: {n}). 보관해 두세요. 데이터가 사라지거나 새 계정으로 옮길 때: 프로필 → 설정 → '백업' → '파일에서 불러오기'에서 이 파일을 선택하면 모두 복원돼요.",
   "Войти в Light Weight на новом устройстве?": "새 기기에서 Light Weight에 로그인할까요?",
   "Устройство: {d}": "기기: {d}",
   "⚠️ Подтверждайте, только если сами только что нажали «Войти через Telegram». Если ссылку прислал кто-то другой — нажмите «Отмена»: иначе он получит доступ к вашему дневнику.": "⚠️ 방금 직접 “Telegram으로 로그인”을 누른 경우에만 확인하세요. 다른 사람이 보낸 링크라면 “취소”를 누르세요. 그렇지 않으면 그 사람이 일기에 접근하게 됩니다.",

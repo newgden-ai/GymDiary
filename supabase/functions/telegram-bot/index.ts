@@ -17,7 +17,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { BOT_I18N } from "./i18n.ts";
 
 // номер сборки: бот называет его по /version и пишет в лог — сразу видно, развернулась ли новая версия
-const BOT_VERSION = "2026-12-11 · update34";
+const BOT_VERSION = "2026-12-12 · update37";
 const BOT_TOKEN = Deno.env.get("TELEGRAM_BOT_TOKEN")!;
 const WEBHOOK_SECRET = Deno.env.get("BOT_WEBHOOK_SECRET") ?? "";
 const CRON_SECRET = Deno.env.get("CRON_SECRET") ?? "";
@@ -633,6 +633,57 @@ async function onBackup(req: Request, body: any) {
   return r.ok ? json({ ok: true }) : json({ error: "telegram: " + (r.description ?? "failed") }, 502);
 }
 
+// ---------------- ежемесячная резервная копия (stage43): 1–2 числа каждому присылается файл его дневника ----------------
+// Файл тот же, что «Резервная копия» в приложении (raw: строки базы) — его можно загрузить обратно: Настройки → «Загрузить из файла».
+async function allRows(table: string, col: string, uid: string, cols = "*") {
+  const out: any[] = [];
+  for (let i = 0; i < 100_000; i += 1000) {
+    const { data, error } = await admin.from(table).select(cols).eq(col, uid).range(i, i + 999);
+    if (error) { if (i === 0) console.log("BACKUP_TABLE_SKIP", table, error.message); break; }
+    out.push(...(data ?? [])); if ((data ?? []).length < 1000) break;
+  }
+  return out;
+}
+async function buildBackup(uid: string) {
+  const [workouts, templates, exercises, weights, activity, food, measurements, det] = await Promise.all([
+    allRows("workouts", "participant_id", uid), allRows("templates", "owner_id", uid), allRows("exercises", "owner_id", uid),
+    allRows("body_weights", "user_id", uid, "date,weight_kg"), allRows("daily_activity", "user_id", uid, "date,kind,steps"),
+    allRows("food_log", "user_id", uid, "date,meal,unit,name,grams,kcal,protein,fat,carbs"),
+    allRows("body_measurements", "user_id", uid, "date,chest,waist,hips,glutes,arm,thigh,calf,extra_name,extra"),
+    allRows("profile_details", "user_id", uid)]);
+  const details = det[0] ? (({ user_id, updated_at, ...rest }) => rest)(det[0]) : null;
+  return { app: "GymDiary", version: 3, raw: true, owner: uid, exportedAt: new Date().toISOString(),
+    workouts, templates, exercises, weights, details, activity, food, measurements };
+}
+async function monthlyBackups() {
+  const month = today().slice(0, 7), started = Date.now();
+  const { data: done, error: logErr } = await admin.from("backup_log").select("user_id").eq("month", month);
+  if (logErr) { console.log("BACKUP_LOG_MISSING", logErr.message); return 0; }   // stage43 не выполнен
+  const skip = new Set((done ?? []).map((r: any) => r.user_id));
+  const { data: ps } = await admin.from("profiles").select("*").not("telegram_id", "is", null);
+  let sent = 0;
+  for (const p of ps ?? []) {
+    if (skip.has(p.id)) continue;
+    if (Date.now() - started > 100_000 || sent >= 150) break;   // остальным — в следующий запуск (задание повторяется каждый час 1–2 числа)
+    try {
+      const obj = await buildBackup(p.id);
+      if (!obj.workouts.length && !obj.food.length && !obj.weights.length && !obj.measurements.length && !obj.templates.length) {
+        await admin.from("backup_log").upsert({ user_id: p.id, month }, { onConflict: "user_id,month" }); continue; }   // пустой дневник — файл не нужен
+      const lang = langOf(p), fd = new FormData(), text = JSON.stringify(obj);
+      if (text.length > 45_000_000) { console.log("BACKUP_TOO_BIG", p.id); await admin.from("backup_log").upsert({ user_id: p.id, month }, { onConflict: "user_id,month" }); continue; }
+      fd.append("chat_id", String(p.telegram_id));
+      fd.append("caption", L(lang, "📦 Ежемесячная копия вашего дневника (тренировок в файле: {n}). Сохраните её. Если данные пропадут или вы перейдёте на новый аккаунт: Профиль → Настройки → «Резервная копия» → «Загрузить из файла» и выберите этот файл — всё восстановится.", { n: String(obj.workouts.length) }));
+      fd.append("disable_notification", "true");
+      fd.append("document", new Blob([text], { type: "application/json" }), `lightweight-backup-${month}.json`);
+      const r = await (await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendDocument`, { method: "POST", body: fd })).json().catch(() => ({}));
+      if (r.ok || /blocked|deactivated|not found/i.test(r.description ?? "")) await admin.from("backup_log").upsert({ user_id: p.id, month }, { onConflict: "user_id,month" });
+      if (r.ok) sent++; else console.log("BACKUP_SEND_ERR", p.id, r.description);
+      await sleep(80);
+    } catch (e) { console.log("BACKUP_ERR", p.id, String(e)); }
+  }
+  return sent;
+}
+
 // ---------------- итоги недели / месяца / квартала / года ----------------
 function addDays(ds: string, n: number) { const d = new Date(ds + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
 function periodsEndingToday(d: string) {
@@ -925,6 +976,7 @@ async function cron(kind: string) {
     return sent;
   }
 
+  if (kind === "backup_month") return await monthlyBackups();
   if (kind === "morning") sent += await membershipReminders(); // напоминания об абонементе — всем, даже с выключенными напоминаниями
   const users = await recipients();
   const d = today();
@@ -1105,7 +1157,7 @@ async function onSteps(req: Request, body: any) {
   if (!/^[0-9a-f]{64}$/.test(token)) return json({ error: "bad token" }, 403);
   const th = await sha256hex(token);
   if (!await allowed("steps:" + th.slice(0, 20), 30, 3600)) return tooMany();
-  const { data: tk } = await admin.from("step_tokens").select("user_id").eq("token_hash", th).maybeSingle();
+  const { data: tk } = await admin.from("step_tokens").select("*").eq("token_hash", th).maybeSingle();
   if (!tk) return json({ error: "bad token" }, 403);
   // «Команды» могут прислать «8 123» или «8123,0» — берём цифры до запятой/точки
   const steps = Math.round(Number(String(body.steps ?? "").replace(/[\s  ]/g, "").replace(",", ".")));
@@ -1116,7 +1168,9 @@ async function onSteps(req: Request, body: any) {
   const uid = tk.user_id;
   await admin.from("step_devices").upsert({ user_id: uid, date, device, steps, updated_at: new Date().toISOString() }, { onConflict: "user_id,date,device" });
   const { data: all } = await admin.from("step_devices").select("steps").eq("user_id", uid).eq("date", date);
-  const best = Math.max(steps, ...(all ?? []).map((r: any) => Number(r.steps) || 0));
+  // несколько телефонов: по умолчанию складываем (телефоны носят по отдельности), по выбору человека — берём большее (stage44)
+  const per = (all ?? []).map((r: any) => Number(r.steps) || 0);
+  const best = (tk.merge ?? "sum") === "max" ? Math.max(steps, ...per) : Math.min(200000, per.reduce((a: number, b: number) => a + b, 0));
   const { data: cur } = await admin.from("daily_activity").select("kind,steps").eq("user_id", uid).eq("date", date).maybeSingle();
   // ручную запись с бо́льшим числом не уменьшаем
   const total = Math.max(best, Number(cur?.steps) || 0);
