@@ -1,4 +1,4 @@
-// supabase/functions/telegram-auth/index.ts
+// supabase/functions/telegram-auth/index.ts   (update34: защита от перебора, «захвата заранее», без утечки текста ошибок)
 //
 // Что делает: принимает initData из Telegram Mini App, проверяет её подлинность
 // (что данные действительно от Telegram, а не подделаны), создаёт/находит профиль
@@ -52,12 +52,18 @@ async function verifyInitData(initData: string, botToken: string) {
   if (diff !== 0) return null;
 
   const authDate = Number(params.get("auth_date") || 0);
-  if (!authDate || Date.now() / 1000 - authDate > MAX_AUTH_AGE_SECONDS) return null;
+  const age = Date.now() / 1000 - authDate;
+  if (!authDate || age > MAX_AUTH_AGE_SECONDS || age < -300) return null;   // устаревшие и «из будущего» данные не принимаем
 
   const userRaw = params.get("user");
   if (!userRaw) return null;
-  return JSON.parse(userRaw) as { id: number; first_name?: string; last_name?: string; username?: string };
+  const u = JSON.parse(userRaw) as { id: number; first_name?: string; last_name?: string; username?: string };
+  if (!Number.isSafeInteger(u?.id) || u.id <= 0) return null;
+  return u;
 }
+const ipOf = (req: Request) => (req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "?";
+async function sha(t: string) { return toHex(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))).slice(0, 20); }
+const fail = (msg: string, status: number, h: Record<string, string>) => new Response(JSON.stringify({ error: msg }), { status, headers: h });
 
 Deno.serve(async (req) => {
   const corsHeaders = {
@@ -67,7 +73,13 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
   try {
+    // update34: не больше 60 попыток входа за 10 минут с одного адреса (stage42; без таблицы — не блокируем)
+    try {
+      const { data: okRate, error: rlErr } = await admin.rpc("gd_rate_hit", { p_key: "auth:" + await sha(ipOf(req)), p_max: 60, p_window_sec: 600 });
+      if (!rlErr && okRate === false) return fail("Слишком много попыток входа — подождите несколько минут", 429, corsHeaders);
+    } catch (_) { /* счётчик недоступен */ }
     const { initData } = await req.json();
+    if (typeof initData === "string" && initData.length > 8192) return fail("initData слишком длинная", 400, corsHeaders);
     if (!initData) {
       return new Response(JSON.stringify({ error: "initData отсутствует" }), { status: 400, headers: corsHeaders });
     }
@@ -88,23 +100,33 @@ Deno.serve(async (req) => {
       .eq("telegram_id", tgUser.id)
       .maybeSingle();
 
-    console.log(
-      "PROFILE_LOOKUP_ERROR:",
-      profileLookupError ? JSON.stringify(profileLookupError) : "none"
-    );
+    if (profileLookupError) console.log("PROFILE_LOOKUP_ERROR:", JSON.stringify(profileLookupError));
 
     let userId: string;
 
     if (existing) {
       userId = existing.id;
     } else {
-      const { data: created, error: createErr } = await admin.auth.admin.createUser({
+      const mk = () => admin.auth.admin.createUser({
         email: syntheticEmail,
         email_confirm: true,
         user_metadata: { telegram_id: tgUser.id, telegram_username: tgUser.username },
       });
-      if (createErr || !created.user) {
-        return new Response(JSON.stringify({ error: "Не удалось создать пользователя: " + createErr?.message }), { status: 500, headers: corsHeaders });
+      let { data: created, error: createErr } = await mk();
+      if (createErr) {
+        // защита от «захвата заранее»: кто-то зарегистрировал этот служебный адрес сам (через открытую регистрацию).
+        // Такая учётка не наша (нет профиля) — удаляем её и создаём настоящую.
+        const { data: gl } = await admin.auth.admin.generateLink({ type: "magiclink", email: syntheticEmail });
+        const squat = gl?.user;
+        if (squat && !(await admin.from("profiles").select("id").eq("id", squat.id).maybeSingle()).data) {
+          console.log("SQUATTED_EMAIL_REMOVED", squat.id);
+          await admin.auth.admin.deleteUser(squat.id);
+          ({ data: created, error: createErr } = await mk());
+        }
+      }
+      if (createErr || !created?.user) {
+        console.log("CREATE_USER_ERROR", createErr?.message);
+        return fail("Не удалось создать пользователя", 500, corsHeaders);
       }
       userId = created.user.id;
 
@@ -115,7 +137,8 @@ Deno.serve(async (req) => {
         name: displayName,
       });
       if (profileErr) {
-        return new Response(JSON.stringify({ error: "Не удалось создать профиль: " + profileErr.message }), { status: 500, headers: corsHeaders });
+        console.log("CREATE_PROFILE_ERROR", profileErr.message);
+        return fail("Не удалось создать профиль", 500, corsHeaders);
       }
     }
 
@@ -132,7 +155,8 @@ Deno.serve(async (req) => {
       email: syntheticEmail,
     });
     if (linkErr || !linkData) {
-      return new Response(JSON.stringify({ error: "Не удалось выпустить код входа: " + linkErr?.message }), { status: 500, headers: corsHeaders });
+      console.log("LINK_ERROR", linkErr?.message);
+      return fail("Не удалось выпустить код входа", 500, corsHeaders);
     }
 
     return new Response(JSON.stringify({
@@ -140,6 +164,7 @@ Deno.serve(async (req) => {
       otp: linkData.properties.email_otp,
     }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
   } catch (e) {
-    return new Response(JSON.stringify({ error: String(e) }), { status: 500, headers: corsHeaders });
+    console.log("AUTH_ERROR", String(e));
+    return fail("Ошибка входа, попробуйте ещё раз", 500, corsHeaders);
   }
 });

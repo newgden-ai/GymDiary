@@ -6,7 +6,7 @@
 //  2) Приложение: { action: "workout_done", workout_id } + Authorization: Bearer <сессия пользователя>
 //     → итог тренировки участнику и его тренерам.
 //  3) Расписание (pg_cron, заголовок x-cron-secret = CRON_SECRET): { action: "cron", kind }
-//     kind: "morning" — зарядка, "evening" — вопрос об активности, "motivation" — >2 дней без тренировок, "daily" (00:00) — итоги прошедшего дня и периодов,
+//     kind: "morning" — зарядка, "evening" — вопрос об активности, "motivation" — >2 дней без тренировок, "water" — напоминание о воде (10, 13, 16, 19 ч), "daily" (00:00) — итоги прошедшего дня и периодов,
 //           "notify" — отправка накопленных уведомлений (заявки в друзья, тренерство).
 //
 // Секреты (supabase secrets set ...): TELEGRAM_BOT_TOKEN, BOT_WEBHOOK_SECRET, CRON_SECRET,
@@ -17,7 +17,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { BOT_I18N } from "./i18n.ts";
 
 // номер сборки: бот называет его по /version и пишет в лог — сразу видно, развернулась ли новая версия
-const BOT_VERSION = "2026-10-12 · open-tab";
+const BOT_VERSION = "2026-12-11 · update34";
 const BOT_TOKEN = Deno.env.get("TELEGRAM_BOT_TOKEN")!;
 const WEBHOOK_SECRET = Deno.env.get("BOT_WEBHOOK_SECRET") ?? "";
 const CRON_SECRET = Deno.env.get("CRON_SECRET") ?? "";
@@ -28,6 +28,24 @@ const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE
 
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type, apikey, authorization" };
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...cors, "Content-Type": "application/json" } });
+
+// ---------------- update34: защита от перебора и спама ----------------
+// сравнение секретов без утечки по времени
+const safeEq = (a: string, b: string) => { if (!a || !b || a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; };
+const clientIp = (req: Request) => (req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "?";
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const RL_MEM = new Map<string, { t: number; n: number }>();
+// не больше max запросов за windowSec: сначала память функции, затем общий счётчик в базе (stage42; нет таблицы — не блокируем)
+async function allowed(key: string, max: number, windowSec: number, memOnly = false) {
+  const now = Date.now(), m = RL_MEM.get(key);
+  if (m && now - m.t < windowSec * 1000) { if (++m.n > max) return false; } else RL_MEM.set(key, { t: now, n: 1 });
+  if (RL_MEM.size > 5000) for (const [k, v] of RL_MEM) if (now - v.t > 3600_000) RL_MEM.delete(k);
+  if (memOnly) return true;
+  try { const { data, error } = await admin.rpc("gd_rate_hit", { p_key: key, p_max: max, p_window_sec: windowSec }); if (!error && data === false) return false; } catch (_) { /* счётчик недоступен */ }
+  return true;
+}
+const tooMany = () => json({ error: "too_many" }, 429);
+const ipKey = async (req: Request) => (await sha256hex("ip:" + clientIp(req))).slice(0, 20);   // IP не храним в открытом виде
 
 // ---------------- Telegram API ----------------
 async function tg(method: string, body: Record<string, unknown>) {
@@ -63,7 +81,7 @@ async function sendPhotoSafe(chat_id: number, url: string, caption: string, extr
 }
 const kb = (rows: [string, string][][]) => ({ reply_markup: { inline_keyboard: rows.map((r) => r.map(([text, callback_data]) => ({ text, callback_data }))) } });
 // кнопка открывает нужную вкладку приложения: ?open=food | stats | admin
-const OPEN_VIEW: Record<string, string> = { "🍽 Открыть калории": "food", "📊 Открыть статистику": "stats", "🛡️ Открыть админ-панель": "admin" };
+const OPEN_VIEW: Record<string, string> = { "🍽 Открыть калории": "food", "💧 Отметить воду": "food", "📊 Открыть статистику": "stats", "🛡️ Открыть админ-панель": "admin" };
 const appKb = (text = "📒 Открыть дневник", lang = "ru") => APP_URL ? { reply_markup: { inline_keyboard: [[{ text: L(lang, text), web_app: { url: APP_URL + (OPEN_VIEW[text] ? "?open=" + OPEN_VIEW[text] : "") } }]] } } : {};
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]!));
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
@@ -208,6 +226,22 @@ async function onMessage(msg: any) {
   const lang = await withLang(p, msg.from);
   const st = (p.bot_state ?? {}) as Record<string, any>;
 
+  // N5: фото с подписью #прогресс прямо в чат — попадает в «Фото прогресса» в приложении
+  if (msg.photo && PHOTO_TAG.test(String(msg.caption ?? ""))) {
+    const row = await savePhotoRow(p.id, msg, today(), String(msg.caption ?? "").replace(PHOTO_TAG, "").trim());
+    await send(chat, row ? L(lang, "📸 Фото сохранено в «Фото прогресса».") : L(lang, "Не получилось сохранить фото — попробуйте позже."));
+    return;
+  }
+  const lm = /^\/start login_([0-9a-f]{32})$/.exec(text);
+  if (lm) {   // T4: вход в установленное приложение — только после явного подтверждения (защита от чужой ссылки)
+    const h = await sha256hex(lm[1]);
+    const { data: lc } = await admin.from("login_codes").select("*").eq("code_hash", h).is("telegram_id", null).eq("used", false).gt("created_at", new Date(Date.now() - 600_000).toISOString()).maybeSingle();
+    if (!lc) { await send(chat, L(lang, "Ссылка для входа устарела. Нажмите «Войти через Telegram» в приложении ещё раз.")); return; }
+    await send(chat, L(lang, "Войти в Light Weight на новом устройстве?") + (lc.device ? "\n" + L(lang, "Устройство: {d}", { d: esc(lc.device) }) : "") + "\n\n" + L(lang, "⚠️ Подтверждайте, только если сами только что нажали «Войти через Telegram». Если ссылку прислал кто-то другой — нажмите «Отмена»: иначе он получит доступ к вашему дневнику."),
+      kb([[[L(lang, "✅ Да, это я"), "lgn:" + h.slice(0, 40)]], [[L(lang, "Отмена"), "lgn:no"]]]));
+    return;
+  }
+  if (text === "/logout") return signOutAll(chat, p, lang);
   if (text.startsWith("/start")) {
     if (!p.onboarded) {
       await send(chat, L(lang, WELCOME, { name: esc(p.name) }), appKb(undefined, lang));
@@ -237,7 +271,7 @@ async function onMessage(msg: any) {
   if (text === "/test_images") {
     if (!APP_URL) return send(chat, "⚠️ Секрет MINI_APP_URL не задан — боту неоткуда брать картинки.");
     await send(chat, `Проверяю картинки по адресу приложения:\n<code>${esc(APP_URL)}</code>`);
-    const a = await sendPhotoSafe(chat, `${APP_URL}img/lightweight/01.jpg`, "Тест: постер Light weight");
+    const a = await sendPhotoSafe(chat, `${APP_URL}img/weak/01.jpg`, "Тест: картинка");
     const b = await sendPhotoSafe(chat, `${APP_URL}bot/morning/01.jpg`, "Тест: утренняя картинка");
     const c = await sendPhotoSafe(chat, `${APP_URL}img/weak/01.jpg`, "Тест: «Ну давай, заплачь!!!»");
     return send(chat, a.ok && b.ok && c.ok ? "✅ Картинки доступны." : "❌ Часть картинок недоступна — проверьте, что папки img/ и bot/ запушены и MINI_APP_URL указывает на адрес приложения.");
@@ -290,6 +324,16 @@ async function onCallback(cb: any) {
   const lang = await withLang(p, cb.from);
   const st = (p.bot_state ?? {}) as Record<string, any>;
   const [key, val] = data.split(":");
+  if (key === "lgn") {   // T4: подтверждение входа
+    if (val === "no") return send(chat, L(lang, "Вход отменён."));
+    if (!/^[0-9a-f]{40}$/.test(val ?? "")) return send(chat, L(lang, "Ссылка для входа устарела. Нажмите «Войти через Telegram» в приложении ещё раз."));
+    const { data: rows } = await admin.from("login_codes").select("code_hash").like("code_hash", val + "%")
+      .is("telegram_id", null).eq("used", false).gt("created_at", new Date(Date.now() - 600_000).toISOString()).limit(2);
+    if (rows?.length !== 1) return send(chat, L(lang, "Ссылка для входа устарела. Нажмите «Войти через Telegram» в приложении ещё раз."));
+    await admin.from("login_codes").update({ telegram_id: cb.from.id }).eq("code_hash", rows[0].code_hash);
+    return send(chat, L(lang, "✅ Вход подтверждён — вернитесь в приложение."));
+  }
+  if (key === "lgo") return signOutAll(chat, p, lang);
 
   if (key === "g") {
     await saveDetails(p.id, { gender: val === "female" ? "female" : "male" });
@@ -446,10 +490,81 @@ async function weakWorkout(w: any) {
   return worse.length ? worse.sort((a, b) => b.drop - a.drop) : null;
 }
 
+// ---------------- N5 фото прогресса: хранятся в чате с ботом, в базе — только file_id ----------------
+async function authUser(req: Request) {
+  const jwt = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
+  const { data: u } = await admin.auth.getUser(jwt); return u?.user ?? null;
+}
+const PHOTO_TAG = /#(прогресс|progress)/i;
+async function savePhotoRow(userId: string, m: any, date: string, note: string) {
+  const ph = (m?.photo ?? []).slice(-1)[0]; if (!ph) return null;
+  const { data } = await admin.from("progress_photos").insert({ user_id: userId, date, file_id: ph.file_id, message_id: m.message_id, note: note.slice(0, 200) || null }).select().single();
+  return data;
+}
+async function onProgressPhoto(req: Request, body: any) {
+  const u = await authUser(req); if (!u) return json({ error: "not authorized" }, 401);
+  if (!await allowed("photo:" + u.id, 30, 3600)) return tooMany();
+  const mm = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(body.image ?? ""));
+  if (!mm || mm[1].length > 7_000_000) return json({ error: "bad image" }, 400);   // ≈ до 5 МБ
+  const bin = Uint8Array.from(atob(mm[1]), (c) => c.charCodeAt(0));
+  if (bin[0] !== 0xff || bin[1] !== 0xd8) return json({ error: "bad image" }, 400);
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(String(body.date ?? "")) ? String(body.date) : today();
+  const note = String(body.note ?? "").replace(/[<>]/g, "").slice(0, 200);
+  const { data: p } = await admin.from("profiles").select("telegram_id,lang").eq("id", u.id).maybeSingle();
+  if (!p?.telegram_id) return json({ error: "no telegram" }, 400);
+  const fd = new FormData();
+  fd.append("chat_id", String(p.telegram_id));
+  fd.append("caption", `#прогресс ${date.split("-").reverse().join(".")}${note ? " · " + note : ""}`);
+  fd.append("photo", new Blob([bin], { type: "image/jpeg" }), "progress.jpg");
+  const r = await (await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, { method: "POST", body: fd })).json();
+  if (!r.ok) { console.log("PHOTO_SEND_ERR", r.description); return json({ error: "telegram error" }, 502); }
+  const row = await savePhotoRow(u.id, r.result, date, note);
+  return row ? json({ ok: true, photo: row }) : json({ error: "table progress_photos missing" }, 500);
+}
+// картинка из чата обратно в приложение: только свои фото (или подопечного — для его тренера)
+async function onPhotoGet(req: Request, body: any) {
+  const u = await authUser(req); if (!u) return json({ error: "not authorized" }, 401);
+  if (!UUID_RE.test(String(body.id ?? ""))) return json({ error: "bad id" }, 400);
+  if (!await allowed("pget:" + u.id, 600, 3600, true)) return tooMany();
+  const { data: row } = await admin.from("progress_photos").select("user_id,file_id").eq("id", String(body.id ?? "")).maybeSingle();
+  if (!row) return json({ error: "not found" }, 404);
+  if (row.user_id !== u.id) {
+    const { data: l } = await admin.from("trainer_links").select("trainer_id").eq("trainer_id", u.id).eq("trainee_id", row.user_id).eq("active", true).limit(1);
+    if (!l?.length) return json({ error: "forbidden" }, 403);
+  }
+  const f = await tg("getFile", { file_id: row.file_id });
+  if (!f.ok) return json({ error: "file not available" }, 410);
+  const img = await fetch(`https://api.telegram.org/file/bot${BOT_TOKEN}/${f.result.file_path}`);
+  if (!img.ok) return json({ error: "download failed" }, 502);
+  return new Response(await img.arrayBuffer(), { headers: { ...cors, "Content-Type": "image/jpeg", "Cache-Control": "private, max-age=86400" } });
+}
+
+// F7 картинка-итог: приложение рисует JPEG 9:16, бот присылает её пользователю — дальше «Переслать» или «Сторис» в Telegram
+async function onShareCard(req: Request, body: any) {
+  const jwt = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
+  const { data: u } = await admin.auth.getUser(jwt);
+  if (!u?.user) return json({ error: "not authorized" }, 401);
+  if (!await allowed("share:" + u.user.id, 12, 3600)) return tooMany();
+  const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(body.image ?? ""));
+  if (!m || m[1].length > 2_800_000) return json({ error: "bad image" }, 400);   // ≈ до 2 МБ
+  const { data: p } = await admin.from("profiles").select("telegram_id,lang").eq("id", u.user.id).maybeSingle();
+  if (!p?.telegram_id) return json({ error: "no telegram" }, 400);
+  const bin = Uint8Array.from(atob(m[1]), (c) => c.charCodeAt(0));
+  if (bin[0] !== 0xff || bin[1] !== 0xd8) return json({ error: "bad image" }, 400);   // только JPEG
+  const fd = new FormData();
+  fd.append("chat_id", String(p.telegram_id));
+  fd.append("caption", L(langOf(p), "Ваш итог тренировки — перешлите друзьям или выложите в сторис."));
+  fd.append("photo", new Blob([bin], { type: "image/jpeg" }), "lightweight.jpg");
+  const r = await (await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`, { method: "POST", body: fd })).json();
+  if (!r.ok) console.log("SHARE_SEND_ERR", r.description);
+  return json(r.ok ? { ok: true } : { error: "telegram error" }, r.ok ? 200 : 502);
+}
 async function onWorkoutDone(req: Request, body: any) {
   const jwt = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
   const { data: u } = await admin.auth.getUser(jwt);
   if (!u?.user) return json({ error: "not authorized" }, 401);
+  if (!UUID_RE.test(String(body.workout_id ?? ""))) return json({ error: "bad id" }, 400);
+  if (!await allowed("wdone:" + u.user.id, 30, 3600)) return tooMany();
   const { data: w } = await admin.from("workouts").select("*").eq("id", body.workout_id).maybeSingle();
   if (!w) return json({ error: "workout not found" }, 404);
   const me = u.user.id;
@@ -468,9 +583,8 @@ async function onWorkoutDone(req: Request, body: any) {
   // ачивки серии «Light weight» (рекорды, герои, мировые рекорды): постер + за что дали
   const lwAch = Array.isArray(body.lw) ? body.lw.slice(0, 5) : [];
   if (athlete?.telegram_id && APP_URL) for (const a of lwAch) {
-    const img = String(a?.img ?? "").replace(/^\/+/, "");
-    if (!/^img\/lightweight\/[\w./-]+\.(jpg|webp)$/.test(img)) continue;
-    await sendPhotoSafe(athlete.telegram_id, APP_URL + img, `🏆 <b>LIGHT WEIGHT — ${esc(String(a.title ?? "").slice(0, 80))}</b>\n\n${L(al, "За что:")} ${esc(String(a.desc ?? "").slice(0, 300))}`);
+    // R10: постеры с реальными людьми не отправляем — только текст
+    await send(athlete.telegram_id, `🏆 <b>LIGHT WEIGHT — ${esc(String(a.title ?? "").slice(0, 80))}</b>\n\n${L(al, "За что:")} ${esc(String(a.desc ?? "").slice(0, 300))}`);
     await sleep(40);
   }
   // новый рекорд — постер «Light weight» с подписью
@@ -479,7 +593,8 @@ async function onWorkoutDone(req: Request, body: any) {
     const n = String(1 + Math.floor(Math.random() * LW_COUNT)).padStart(2, "0");
     const caption = "🏆 LIGHT WEIGHT, BABY!\n\n" + records.map((r) =>
       L(al, "Впервые достигнут вес {kg} кг в упражнении «{ex}», количество повторений {reps}.", { kg: fmt(r.weight, al), ex: esc(exName(al, r.name)), reps: r.reps })).join("\n");
-    await sendPhotoSafe(athlete.telegram_id, `${APP_URL}img/lightweight/${n}.jpg`, caption);
+    await send(athlete.telegram_id, caption);   // R10: без постера с реальным человеком
+    void n;
   }
   // слабая тренировка — постер «Ну давай, заплачь!!!» (не вместе с рекордом: рекорд важнее)
   if (athlete?.telegram_id && !records.length && APP_URL) {
@@ -504,6 +619,7 @@ async function onBackup(req: Request, body: any) {
   const jwt = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
   const { data: u } = await admin.auth.getUser(jwt);
   if (!u?.user) return json({ error: "not authorized" }, 401);
+  if (!await allowed("backup:" + u.user.id, 6, 3600)) return tooMany();
   const { data: p } = await admin.from("profiles").select("*").eq("id", u.user.id).maybeSingle();
   if (!p?.telegram_id) return json({ error: "no telegram" }, 400);
   const text = JSON.stringify(body.data ?? {});
@@ -525,6 +641,8 @@ function periodsEndingToday(d: string) {
   if (tomorrow.slice(0, 4) !== d.slice(0, 4)) out.push({ key: "year", title: "Итоги {y} года", y, from: `${y}-01-01`, prevFrom: `${y - 1}-01-01`, prevTo: `${y - 1}-12-31` });
   if (tomorrow.slice(5, 7) !== d.slice(5, 7) && m % 3 === 0) { const q = m / 3, qs = `${y}-${String(m - 2).padStart(2, "0")}-01`;
     out.push({ key: "quarter", title: "Итоги {q}-го квартала", q, from: qs, prevFrom: new Date(Date.UTC(y, m - 6, 1)).toISOString().slice(0, 10), prevTo: addDays(qs, -1) }); }
+  if (tomorrow.slice(5, 7) !== d.slice(5, 7) && m % 6 === 0) { const hs = `${y}-${String(m - 5).padStart(2, "0")}-01`;
+    out.push({ key: "half", title: "Итоги полугодия", from: hs, prevFrom: new Date(Date.UTC(y, m - 12, 1)).toISOString().slice(0, 10), prevTo: addDays(hs, -1) }); }
   if (tomorrow.slice(5, 7) !== d.slice(5, 7)) { const ms = d.slice(0, 8) + "01";
     out.push({ key: "month", title: "Итоги месяца", from: ms, prevFrom: new Date(Date.UTC(y, m - 2, 1)).toISOString().slice(0, 10), prevTo: addDays(ms, -1) }); }
   if (dt.getUTCDay() === 0) out.push({ key: "week", title: "Итоги недели", from: addDays(d, -6), prevFrom: addDays(d, -13), prevTo: addDays(d, -7) });
@@ -546,6 +664,23 @@ async function periodStats(uid: string, from: string, to: string) {
   }
   return { n: list.length, ton, min, km, best, groups };
 }
+// N6a прогресс по упражнениям: лучший подход прошлого периода → лучший подход этого (сила по Эпли: вес × (1 + повт/30))
+async function exProgress(uid: string, from: string, to: string, prevFrom: string, lang: string) {
+  const { data: ws } = await admin.from("workouts").select("date,blocks").eq("participant_id", uid).gte("date", prevFrom).lte("date", to);
+  const best: Record<string, { a?: any; b?: any }> = {};
+  for (const w of ws ?? []) for (const bl of w.blocks ?? []) for (const e of bl.exercises ?? []) for (const s of e.sets ?? []) {
+    const wt = Number(s.weight) || 0, r = Number(s.reps) || 0; if (s.warm || !r) continue;
+    const sc = wt > 0 ? wt * (1 + Math.min(r, 12) / 30) : r / 1000, k = w.date >= from ? "b" : "a", B = best[e.exerciseId] ??= {};
+    if (!B[k] || sc > B[k].sc) B[k] = { sc, w: wt, r };
+  }
+  const ids = Object.keys(best).filter((k) => best[k].a && best[k].b && best[k].b.sc > best[k].a.sc);
+  if (!ids.length) return [];
+  const { data: exs } = await admin.from("exercises").select("id,name,type").in("id", ids);
+  const st = (x: any) => x.w > 0 ? `${fmt(x.w, lang)}×${x.r}` : `${x.r} ${L(lang, "повт.")}`;
+  return (exs ?? []).filter((e: any) => e.type !== "cardio").map((e: any) => ({ e, p: Math.round((best[e.id].b.sc / best[e.id].a.sc - 1) * 100) }))
+    .filter((x: any) => x.p > 0).sort((a: any, b: any) => b.p - a.p).slice(0, 3)
+    .map((x: any) => `• ${esc(exName(lang, x.e.name))}: ${st(best[x.e.id].a)} → <b>${st(best[x.e.id].b)}</b> (+${x.p}%)`);
+}
 async function periodReports(p: any, d: string) {
   let sent = 0; const lang = langOf(p), kg = L(lang, "кг");
   for (const per of periodsEndingToday(d)) {
@@ -560,6 +695,7 @@ async function periodReports(p: any, d: string) {
       cur.km ? L(lang, "Кардио: <b>{v} км</b>", { v: Math.round(cur.km * 10) / 10 }) : "",
       top ? L(lang, "Больше всего: {v}", { v: top }) : "",
       cur.best ? L(lang, "Лучшая тренировка: {name} {date} — {v} кг", { name: esc(cur.best.name ? L(lang, cur.best.name) : L(lang, "тренировка")), date: cur.best.date.split("-").reverse().join("."), v: fmt(cur.best.t, lang) }) : "",
+      ...(per.key !== "week" && cur.n ? await exProgress(p.id, per.from, d, per.prevFrom, lang).then((l) => l.length ? ["", L(lang, "🏆 Самый большой прогресс:"), ...l] : []).catch(() => []) : []),
       "", cur.n === 0 ? L(lang, "За период ни одной тренировки. Самое время вернуться 💪") : diff !== null && diff >= 0 ? L(lang, "Прогресс есть — так держать! 🔥") : L(lang, "Следующий период — сильнее. 💪")].filter((x, i, a) => x || (i > 0 && a[i - 1])).join("\n");
     await send(p.telegram_id, text, appKb("📊 Открыть статистику", lang)); sent++; await sleep(40);
   }
@@ -585,9 +721,30 @@ async function foodNormOf(uid: string) {
   const pk = +d.protein_per_kg || (goal === "keep" ? 1.6 : 2), fk = +d.fat_per_kg || 0.9;   // своё БЖУ на кг веса, если задано
   return { kcal, goal, p: Math.round(w ? w * pk : kcal * 0.25 / 4), f: Math.round(w ? w * fk : kcal * 0.3 / 9) };
 }
+// вода (N1): записи «Вода» / «Минеральная вода» в мл без калорий; норма — своя или 33 мл/кг (+0,5 л в день тренировки)
+const isWater = (r: any) => r.unit === "ml" && !(Number(r.kcal) > 0) && /^(вода|минеральная вода)/i.test(String(r.name ?? "").trim());
+async function waterOf(uid: string, d: string) {
+  const [{ data: rows }, { data: det }, { count: w }, { data: bw }] = await Promise.all([
+    admin.from("food_log").select("name,unit,grams,kcal").eq("user_id", uid).eq("date", d),
+    admin.from("profile_details").select("weight_kg,water_goal_ml,water_remind").eq("user_id", uid).maybeSingle(),
+    admin.from("workouts").select("id", { count: "exact", head: true }).eq("participant_id", uid).eq("date", d),
+    admin.from("body_weights").select("weight_kg").eq("user_id", uid).lte("date", d).order("date", { ascending: false }).limit(1),
+  ]);
+  const weight = Number(bw?.[0]?.weight_kg) || Number(det?.weight_kg) || 0;
+  const norm = Number(det?.water_goal_ml) || ((weight ? Math.round(weight * 33 / 250) * 250 : 2000) + ((w ?? 0) > 0 ? 500 : 0));
+  const drunk = (rows ?? []).filter(isWater).reduce((a: number, r: any) => a + (Number(r.grams) || 0), 0);
+  return { norm, drunk, remind: det?.water_remind !== false };
+}
+const ltr = (ml: number, lang: string) => (Math.round(ml / 10) / 100).toLocaleString(LOCALE[lang] ?? "ru-RU");
+const WATER_TIPS = [
+  "Вода помогает мышцам восстанавливаться и снижает усталость на тренировке.",
+  "Даже 2% обезвоживания заметно снижают силу и выносливость.",
+  "Пейте понемногу в течение дня — так вода усваивается лучше, чем залпом.",
+  "Жажда часто маскируется под голод — сначала выпейте стакан воды.",
+];
 async function foodRows(uid: string, from: string, to: string) {
   const { data } = await admin.from("food_log").select("date,meal,kcal,protein,fat,carbs").eq("user_id", uid).gte("date", from).lte("date", to);
-  return data ?? [];
+  return (data ?? []).filter((r: any) => Number(r.kcal) > 0);   // записи воды (0 ккал) — не еда: не считаем их днями питания
 }
 const sum = (rows: any[], k: string) => rows.reduce((a, r) => a + (Number(r[k]) || 0), 0);
 // итог дня: съедено / норма / БЖУ / по приёмам пищи + вывод
@@ -602,6 +759,17 @@ async function foodDaily(p: any, d: string) {
     n?.kcal ? L(lang, "Съедено: <b>{v} ккал</b> из {norm} ({p}%)", { v: fmt(kcal, lang), norm: fmt(n.kcal, lang), p: Math.round(kcal / n.kcal * 100) }) : L(lang, "Съедено: <b>{v} ккал</b>", { v: fmt(kcal, lang) }),
     `${L(lang, "Белки")} ${fmt(pr, lang)}${n?.p ? "/" + n.p : ""} ${g} · ${L(lang, "Жиры")} ${fmt(sum(rows, "fat"), lang)}${n?.f ? "/" + n.f : ""} ${g} · ${L(lang, "Углеводы")} ${fmt(sum(rows, "carbs"), lang)} ${g}`,
     meals, ""];
+  const wt = await waterOf(p.id, d).catch(() => null);
+  if (wt && wt.drunk > 0) lines.splice(lines.length - 1, 0, L(lang, "💧 Вода: {v} из {n} л", { v: ltr(wt.drunk, lang), n: ltr(wt.norm, lang) }));
+  // N2 оценка дня /100 (та же формула, что в приложении): калории 40, белок 30, вода 15, баланс жиров и углеводов 15
+  if (n?.kcal && kcal > 0) {
+    const band = (x: number, lo: number, hi: number, z0: number, z1: number) => x >= lo && x <= hi ? 1 : x < lo ? Math.max(0, (x - z0) / (lo - z0)) : Math.max(0, (z1 - x) / (z1 - hi));
+    const f = sum(rows, "fat"), c = sum(rows, "carbs"), nf = n.f ?? 0, nc = Math.max(0, Math.round((n.kcal - (n.p ?? 0) * 4 - nf * 9) / 4));
+    const score = Math.round(band(kcal / n.kcal, 0.9, 1.1, 0.5, 1.5) * 40) + Math.round((n.p ? Math.min(1, pr / n.p) : 1) * 30)
+      + Math.round((wt?.norm ? Math.min(1, wt.drunk / wt.norm) : 0) * 15)
+      + Math.round(((nf ? band(f / nf, 0.8, 1.2, 0.4, 1.6) : 1) + (nc ? band(c / nc, 0.8, 1.2, 0.4, 1.6) : 1)) / 2 * 15);
+    lines.splice(2, 0, L(lang, "⭐ Оценка дня: <b>{v}/100</b>", { v: score }));
+  }
   if (!n?.kcal) lines.push(L(lang, "Заполните возраст, пол, рост и вес в личных данных — я посчитаю вашу норму и подскажу, всё ли в порядке."));
   else {
     const r = kcal / n.kcal;
@@ -785,6 +953,15 @@ async function cron(kind: string) {
         if ((w ?? 0) > 0 || act) await send(p.telegram_id, L(lang, "Сколько шагов вы прошли сегодня? Напишите число, например: 8000."), kb([[[L(lang, "🤷 Не считал(а)"), "act:skip"]]]));
         else await send(p.telegram_id, L(lang, "Сегодня тренировки не было. Сколько шагов вы прошли за день? Напишите число, например: 8000.\n\nБыла другая активность — нажмите кнопку ниже."), kb([[[L(lang, "🏃 Другая активность"), "act:yes"]], [[L(lang, "😴 Без активности"), "act:no"]]]));
         sent++;
+      } else if (kind === "water") {
+        const wt = await waterOf(p.id, d);
+        if (!wt.remind || wt.drunk >= wt.norm) continue;                       // выключено или норма уже выпита
+        const slot = [5, 8, 11, 14].indexOf(new Date().getUTCHours());
+        const head = wt.drunk > 0
+          ? L(lang, "💧 Выпито {v} из {n} л ({p}%).", { v: ltr(wt.drunk, lang), n: ltr(wt.norm, lang), p: Math.round(wt.drunk / wt.norm * 100) })
+          : L(lang, "💧 Сегодня ещё не отмечено ни одного стакана воды. Ваша норма — {n} л.", { n: ltr(wt.norm, lang) });
+        await send(p.telegram_id, `${head}\n${L(lang, WATER_TIPS[slot >= 0 ? slot : Math.floor(Math.random() * WATER_TIPS.length)])}`, appKb("💧 Отметить воду", lang));
+        sent++;
       } else if (kind === "motivation") {
         const border = today(-3); // тренировки не было больше 2 дней
         if (p.last_motivation_date && p.last_motivation_date > today(-3)) continue;
@@ -826,6 +1003,7 @@ async function onInvoice(req: Request, body: any) {
   const jwt = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
   const { data: u } = await admin.auth.getUser(jwt);
   if (!u?.user) return json({ error: "not authorized" }, 401);
+  if (!await allowed("inv:" + u.user.id, 20, 3600)) return tooMany();
   const plan = String(body.plan ?? "");
   if (!PLANS[plan]) return json({ error: "unknown plan" }, 400);
   const { data: p } = await admin.from("profiles").select("*").eq("id", u.user.id).maybeSingle();
@@ -840,7 +1018,7 @@ async function onInvoice(req: Request, body: any) {
   };
   if (months === 1) inv.subscription_period = 2592000;   // Telegram продлевает подписку звёздами только помесячно
   const r = await tg("createInvoiceLink", inv);
-  if (!r.ok) return json({ error: r.description ?? "invoice error" }, 500);
+  if (!r.ok) { console.log("INVOICE_ERR", r.description); return json({ error: "invoice error" }, 500); }
   return json({ ok: true, link: r.result, price, months, ref });
 }
 // перед оплатой Telegram спрашивает, можно ли принять платёж
@@ -856,6 +1034,7 @@ async function onPaid(m: any) {
   if (!PLANS[pl.p]) return;
   const months = Number(pl.m ?? 1) || 1;
   const { data: cur } = await admin.from("subscriptions").select("*").eq("user_id", pl.u).maybeSingle();
+  if (cur?.charge_id && cur.charge_id === sp.telegram_payment_charge_id) return;   // Telegram прислал тот же платёж повторно — срок не удваиваем
   const curUntil = cur && cur.plan === pl.p && new Date(cur.until) > new Date() ? new Date(cur.until) : new Date();
   // помесячная — до даты от Telegram; на 3/6/12 месяцев — прибавляем к оставшемуся сроку того же тарифа
   let until = months === 1 && sp.subscription_expiration_date ? new Date(sp.subscription_expiration_date * 1000) : new Date(curUntil.getTime() + months * 30 * 86400000);
@@ -867,15 +1046,98 @@ async function onPaid(m: any) {
   await send(m.chat.id, L(lang, "⭐ Спасибо! Подписка «{plan}» активна до {date}. Всё уже открыто в приложении.", { plan: L(lang, PLANS[pl.p].title), date: until.toISOString().slice(0, 10).split("-").reverse().join(".") }), appKb(undefined, lang));
 }
 
+// ---------------- T4 вход в установленное приложение (вне Telegram) через бота ----------------
+// приложение берёт одноразовый код (login_start) → человек жмёт ссылку t.me/<бот>?start=login_<код> → бот запоминает,
+// чей это Telegram → приложение забирает вход (login_poll). В базе — только SHA-256 кода, срок 10 минут, один раз.
+let BOT_NAME = "";
+async function botName() { if (!BOT_NAME) { const r = await tg("getMe", {}); BOT_NAME = r?.result?.username ?? ""; } return BOT_NAME; }
+async function onLoginStart(req: Request, body: any) {
+  if (!await allowed("lstart:" + await ipKey(req), 30, 600)) return tooMany();
+  const b = new Uint8Array(16); crypto.getRandomValues(b);
+  const code = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+  await admin.from("login_codes").delete().lt("created_at", new Date(Date.now() - 3600_000).toISOString());   // уборка старых
+  const device = String(body?.device ?? "").replace(/[^\p{L}\p{N} ·._-]/gu, "").slice(0, 40) || null;
+  let { error } = await admin.from("login_codes").insert({ code_hash: await sha256hex(code), device });
+  if (error && /device/.test(error.message ?? "")) ({ error } = await admin.from("login_codes").insert({ code_hash: await sha256hex(code) }));   // до stage42
+  if (error) return json({ error: "login codes table missing" }, 500);
+  return json({ code, link: `https://t.me/${await botName()}?start=login_${code}` });
+}
+async function onLoginPoll(req: Request, body: any) {
+  const code = String(body.code ?? "").toLowerCase();
+  if (!/^[0-9a-f]{32}$/.test(code)) return json({ error: "bad code" }, 400);
+  if (!await allowed("lpoll:" + await ipKey(req), 600, 600, true)) return tooMany();
+  const h = await sha256hex(code);
+  const { data: lc } = await admin.from("login_codes").select("*").eq("code_hash", h).maybeSingle();
+  if (!lc || lc.used || Date.now() - new Date(lc.created_at).getTime() > 600_000) return json({ error: "expired" }, 410);
+  if (!lc.telegram_id) return json({ wait: true });
+  await admin.from("login_codes").update({ used: true }).eq("code_hash", h);
+  const { data: p } = await admin.from("profiles").select("id").eq("telegram_id", lc.telegram_id).maybeSingle();
+  const { data: au } = p ? await admin.auth.admin.getUserById(p.id) : { data: null } as any;
+  const email = au?.user?.email;
+  if (!email) return json({ error: "no account" }, 404);   // сначала нужно один раз открыть мини-приложение в Telegram
+  const { data: link, error } = await admin.auth.admin.generateLink({ type: "magiclink", email });
+  if (error || !link) return json({ error: "link failed" }, 500);
+  // сообщение в Telegram: о каждом новом входе человек узнаёт сразу и может сбросить вход везде
+  try {
+    const { data: pp } = await admin.from("profiles").select("lang").eq("id", p!.id).maybeSingle(); const ll = langOf(pp);
+    await send(lc.telegram_id, L(ll, "🔐 Выполнен вход в Light Weight: {d}.\nЕсли это были не вы — нажмите кнопку ниже: вход сбросится на всех устройствах.", { d: esc(lc.device || L(ll, "новое устройство")) }),
+      kb([[[L(ll, "Это не я — выйти везде"), "lgo:all"]]]));
+  } catch (_) { /* уведомление не критично */ }
+  return json({ email, otp: link.properties.email_otp });
+}
+
+// «Выйти на всех устройствах»: /logout или кнопка «Это не я» после входа. Сбрасывает сессии (stage42) и ключ шагов.
+async function signOutAll(chat: number, p: any, lang: string) {
+  if (!await allowed("logout:" + p.id, 10, 3600, true)) return;
+  const { data: n, error } = await admin.rpc("gd_signout_all", { p_user: p.id });
+  await admin.from("step_tokens").delete().eq("user_id", p.id);
+  await admin.from("login_codes").update({ used: true }).eq("telegram_id", p.telegram_id ?? chat).eq("used", false);
+  if (error || n === -1) { console.log("SIGNOUT_ERR", error?.message ?? "no access to auth.sessions"); return send(chat, L(lang, "Не получилось сбросить вход — сообщите администратору.")); }
+  return send(chat, L(lang, "🔒 Вход сброшен на всех устройствах (в течение часа приложение попросит войти заново). Ключ шагов с iPhone тоже отключён — при необходимости создайте новый.\n\nВ Telegram приложение откроется как обычно."));
+}
+
+// ---------------- N7 шаги с телефона («Команды» на iPhone) ----------------
+// { action: "steps", token, steps, date?, device? } — без входа, по личному ключу (в базе только его SHA-256)
+const sha256hex = async (t: string) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+async function onSteps(req: Request, body: any) {
+  if (!await allowed("steps-ip:" + await ipKey(req), 300, 3600)) return tooMany();
+  const token = String(body.token ?? "").trim().toLowerCase();
+  if (!/^[0-9a-f]{64}$/.test(token)) return json({ error: "bad token" }, 403);
+  const th = await sha256hex(token);
+  if (!await allowed("steps:" + th.slice(0, 20), 30, 3600)) return tooMany();
+  const { data: tk } = await admin.from("step_tokens").select("user_id").eq("token_hash", th).maybeSingle();
+  if (!tk) return json({ error: "bad token" }, 403);
+  // «Команды» могут прислать «8 123» или «8123,0» — берём цифры до запятой/точки
+  const steps = Math.round(Number(String(body.steps ?? "").replace(/[\s  ]/g, "").replace(",", ".")));
+  if (!Number.isFinite(steps) || steps < 0 || steps > 200000) return json({ error: "bad steps" }, 400);
+  const d0 = today(), date = /^\d{4}-\d{2}-\d{2}$/.test(String(body.date ?? "")) ? String(body.date) : d0;
+  if (date > d0 || date < addDays(d0, -3)) return json({ error: "bad date" }, 400);
+  const device = String(body.device ?? "phone").replace(/[^\p{L}\p{N} _.-]/gu, "").slice(0, 40) || "phone";
+  const uid = tk.user_id;
+  await admin.from("step_devices").upsert({ user_id: uid, date, device, steps, updated_at: new Date().toISOString() }, { onConflict: "user_id,date,device" });
+  const { data: all } = await admin.from("step_devices").select("steps").eq("user_id", uid).eq("date", date);
+  const best = Math.max(steps, ...(all ?? []).map((r: any) => Number(r.steps) || 0));
+  const { data: cur } = await admin.from("daily_activity").select("kind,steps").eq("user_id", uid).eq("date", date).maybeSingle();
+  // ручную запись с бо́льшим числом не уменьшаем
+  const total = Math.max(best, Number(cur?.steps) || 0);
+  await admin.from("daily_activity").upsert({ user_id: uid, date, kind: cur?.kind && cur.kind !== "none" ? cur.kind : "steps", steps: total }, { onConflict: "user_id,date" });
+  await admin.from("step_tokens").update({ last_used_at: new Date().toISOString() }).eq("user_id", uid);
+  return json({ ok: true, date, steps: total });
+}
+
 // ---------------- вход ----------------
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   try {
+    if (Number(req.headers.get("content-length") ?? 0) > 45_000_000) return json({ error: "too big" }, 413);
     if (req.headers.get("x-telegram-bot-api-secret-token") !== null) {
       // секрет обязателен: без него любой мог бы прислать «сообщение от Telegram» от имени другого человека
-      if (!WEBHOOK_SECRET || req.headers.get("x-telegram-bot-api-secret-token") !== WEBHOOK_SECRET) return new Response("forbidden", { status: 403 });
+      if (!safeEq(req.headers.get("x-telegram-bot-api-secret-token") ?? "", WEBHOOK_SECRET)) return new Response("forbidden", { status: 403 });
       const upd = await req.json();
       const chatId = upd.message?.chat?.id ?? upd.callback_query?.message?.chat?.id;
+      // флуд одного человека не должен грузить базу и бота для остальных: больше 40 сообщений в минуту — молча пропускаем
+      const fromId = upd.message?.from?.id ?? upd.callback_query?.from?.id;
+      if (fromId && !upd.pre_checkout_query && !upd.message?.successful_payment && !await allowed("chat:" + fromId, 40, 60, true)) return new Response("ok");
       try {
         if (upd.pre_checkout_query) await onPreCheckout(upd.pre_checkout_query);
         else if (upd.message?.successful_payment) await onPaid(upd.message);
@@ -883,22 +1145,28 @@ Deno.serve(async (req) => {
         else if (upd.callback_query) await onCallback(upd.callback_query);
       } catch (e) {
         console.log("BOT_UPDATE_ERROR", String(e));
-        if (chatId) await send(chatId, "⚠️ Не удалось сохранить ответ — ошибка базы данных:\n<code>" + esc(String(e).slice(0, 300)) + "</code>\nСообщите администратору.");
+        if (chatId) await send(chatId, "⚠️ Не удалось сохранить ответ — попробуйте ещё раз чуть позже. Если повторится, сообщите администратору.");
       }
       return new Response("ok");
     }
     const body = await req.json().catch(() => ({}));
     if (body.action === "workout_done") return await onWorkoutDone(req, body);
+    if (body.action === "share_card") return await onShareCard(req, body);
+    if (body.action === "progress_photo") return await onProgressPhoto(req, body);
+    if (body.action === "photo_get") return await onPhotoGet(req, body);
     if (body.action === "backup") return await onBackup(req, body);
     if (body.action === "invoice") return await onInvoice(req, body);
+    if (body.action === "steps") return await onSteps(req, body);
+    if (body.action === "login_start") return await onLoginStart(req, body);
+    if (body.action === "login_poll") return await onLoginPoll(req, body);
     if (body.action === "cron") {
-      if (!CRON_SECRET || req.headers.get("x-cron-secret") !== CRON_SECRET) return json({ error: "forbidden" }, 403);
+      if (!safeEq(req.headers.get("x-cron-secret") ?? "", CRON_SECRET)) return json({ error: "forbidden" }, 403);
       return json({ ok: true, sent: await cron(String(body.kind)) });
     }
     return json({ error: "unknown request" }, 400);
   } catch (e) {
     console.log("BOT_ERROR", String(e));
     // Telegram должен получить 200, иначе будет бесконечно повторять апдейт
-    return req.headers.get("x-telegram-bot-api-secret-token") ? new Response("ok") : json({ error: String(e) }, 500);
+    return req.headers.get("x-telegram-bot-api-secret-token") ? new Response("ok") : json({ error: "server error" }, 500);   // подробности — только в журнале функции
   }
 });
