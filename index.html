@@ -603,6 +603,7 @@ body:has(#modalRoot .overlay:not(.g-overlay)) #bottomnav{display:none!important;
 .st-card{margin-bottom:10px;}
 .st-look{padding:4px 14px}.sl-row{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 0;border:0;border-bottom:1px solid var(--border);background:none;color:var(--text);text-align:left;font:inherit;cursor:pointer;box-sizing:border-box}.sl-row:last-child{border-bottom:0}
 .sl-row>b{font-size:15px;font-weight:800;flex:1;min-width:0}.sl-v{margin-left:auto;display:flex;gap:6px;align-items:center;color:var(--muted);font-size:13px;white-space:nowrap}.sl-row select{margin-left:auto;background:var(--surface2);border:none;border-radius:10px;padding:7px 8px;font-weight:600;color:var(--text)}
+.sl-row>b{flex:1 0 auto;max-width:62%;}.sl-v{flex:0 1 auto;min-width:0;white-space:normal;text-align:right;justify-content:flex-end;line-height:1.25;}
 .sl-row .sr-ic{width:34px;height:34px;border-radius:11px;background:var(--surface2);display:flex;align-items:center;justify-content:center;flex:0 0 34px}.sl-row .sr-ic .mi{width:20px;height:20px}
 .acc-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.acc-grid .st-tile{min-width:0;flex-direction:row;align-items:center;justify-content:flex-start;min-height:66px;gap:10px;padding:10px 12px;border-radius:18px}.acc-grid .st-ic{width:34px;height:34px;flex:0 0 34px;border-radius:11px}.acc-grid .st-ic .mi{width:20px;height:20px}.acc-grid .st-tx b{font-size:13.5px;line-height:1.15;white-space:normal}.acc-grid .st-tx span{font-size:11px}
 .lnk{border:none;background:none;color:var(--text-dim);font-weight:700;font-size:13px;cursor:pointer;padding:0;}
@@ -5902,7 +5903,7 @@ setInterval(async ()=>{
 // ===== обновления: и мини-приложение в Telegram, и установленное приложение подхватывают новую версию сами =====
 // Номер сборки совпадает с version.json на сайте. При открытии и при возврате в приложение (не чаще раза в 10 минут)
 // сверяемся; если версия новее — сохраняем данные и перезапускаемся, но только когда не открыто окно (тренировка, ввод).
-const APP_BUILD = '2026-12-13.46';
+const APP_BUILD = '2026-12-13.47';
 let updChecked = 0, updPending = false;
 async function checkUpdate(force){
   if(!force && Date.now() - updChecked < 10*60*1000) return; updChecked = Date.now();
