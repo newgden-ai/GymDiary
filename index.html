@@ -281,7 +281,6 @@ body,button,input,select,textarea{font-family:var(--app-font,'Manrope'),-apple-s
   .bottomnav button .bnicon{width:auto!important;height:auto!important;background:none!important;}
   .bottomnav button .bnl{display:none;}
   .bottomnav button.active{background:var(--ink,var(--accent));color:var(--surface)!important;}
-  .bottomnav button.active .bnl{display:inline;}
   [data-brand] .bottomnav button.active{background:var(--accent);color:#fff!important;}
   [data-brand="dark"]:not([data-design="lw"]) .bottomnav button.active{background:var(--lime);color:var(--on-lime)!important;}
   .overlay{bottom:0;z-index:90;}
@@ -2539,7 +2538,7 @@ function renderNav(){
 
   const bn = document.getElementById('bottomnav');
   bn.innerHTML = NAV_ITEMS.map(([id,icon,label])=>
-    `<button class="${navActive(id)?'active':''}" data-nav="${id}"><span class="bnicon">${ICON(id, navActive(id)?'flat':'')}</span><span class="bnl">${label}</span></button>`
+    `<button class="${navActive(id)?'active':''}" data-nav="${id}" aria-label="${esc(label)}" title="${esc(label)}"><span class="bnicon">${ICON(id, navActive(id)?'flat':'')}</span></button>`
   ).join('');
   bn.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{ const was = navActive(b.dataset.nav); State.view = was && b.dataset.nav==='profile' ? 'stats' : navGo(b.dataset.nav); State.participantProfile=null; State.setPage=null; State.modal=null; renderModal(); rerender();});
 }
@@ -5903,7 +5902,7 @@ setInterval(async ()=>{
 // ===== обновления: и мини-приложение в Telegram, и установленное приложение подхватывают новую версию сами =====
 // Номер сборки совпадает с version.json на сайте. При открытии и при возврате в приложение (не чаще раза в 10 минут)
 // сверяемся; если версия новее — сохраняем данные и перезапускаемся, но только когда не открыто окно (тренировка, ввод).
-const APP_BUILD = '2026-12-13.45';
+const APP_BUILD = '2026-12-13.46';
 let updChecked = 0, updPending = false;
 async function checkUpdate(force){
   if(!force && Date.now() - updChecked < 10*60*1000) return; updChecked = Date.now();
