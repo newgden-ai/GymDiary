@@ -17,7 +17,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { BOT_I18N } from "./i18n.ts";
 
 // номер сборки: бот называет его по /version и пишет в лог — сразу видно, развернулась ли новая версия
-const BOT_VERSION = "2026-12-12 · update40b";
+const BOT_VERSION = "2026-12-13 · update41";
 const BOT_TOKEN = Deno.env.get("TELEGRAM_BOT_TOKEN")!;
 const WEBHOOK_SECRET = Deno.env.get("BOT_WEBHOOK_SECRET") ?? "";
 const CRON_SECRET = Deno.env.get("CRON_SECRET") ?? "";
@@ -1230,6 +1230,7 @@ async function signOutAll(chat: number, p: any, lang: string) {
   if (!await allowed("logout:" + p.id, 10, 3600, true)) return;
   const { data: n, error } = await admin.rpc("gd_signout_all", { p_user: p.id });
   await admin.from("step_tokens").delete().eq("user_id", p.id);
+  await admin.from("step_device_tokens").delete().eq("user_id", p.id);
   await admin.from("login_codes").update({ used: true }).eq("telegram_id", p.telegram_id ?? chat).eq("used", false);
   if (error || n === -1) { console.log("SIGNOUT_ERR", error?.message ?? "no access to auth.sessions"); return send(chat, L(lang, "Не получилось сбросить вход — сообщите администратору.")); }
   return send(chat, L(lang, "🔒 Вход сброшен на всех устройствах (в течение часа приложение попросит войти заново). Ключ шагов с iPhone тоже отключён — при необходимости создайте новый.\n\nВ Telegram приложение откроется как обычно."));
@@ -1238,13 +1239,23 @@ async function signOutAll(chat: number, p: any, lang: string) {
 // ---------------- N7 шаги с телефона («Команды» на iPhone) ----------------
 // { action: "steps", token, steps, date?, device? } — без входа, по личному ключу (в базе только его SHA-256)
 const sha256hex = async (t: string) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+// update41: ключ шагов — общий (step_tokens) или ключ устройства из приложения Light Weight (step_device_tokens)
+async function stepTokenRow(th: string): Promise<any> {
+  const { data: tk } = await admin.from("step_tokens").select("*").eq("token_hash", th).maybeSingle();
+  if (tk) return tk;
+  const { data: dt } = await admin.from("step_device_tokens").select("user_id").eq("token_hash", th).maybeSingle();
+  if (!dt) return null;
+  await admin.from("step_device_tokens").update({ last_used_at: new Date().toISOString() }).eq("token_hash", th);
+  const { data: main } = await admin.from("step_tokens").select("merge").eq("user_id", dt.user_id).maybeSingle();
+  return { user_id: dt.user_id, merge: main?.merge ?? "sum", device_token: true };
+}
 async function onSteps(req: Request, body: any) {
   if (!await allowed("steps-ip:" + await ipKey(req), 300, 3600)) return tooMany();
   const token = String(body.token ?? "").trim().toLowerCase();
   if (!/^[0-9a-f]{64}$/.test(token)) return json({ error: "bad token" }, 403);
   const th = await sha256hex(token);
   if (!await allowed("steps:" + th.slice(0, 20), 30, 3600)) return tooMany();
-  const { data: tk } = await admin.from("step_tokens").select("*").eq("token_hash", th).maybeSingle();
+  const tk = await stepTokenRow(th);
   if (!tk) return json({ error: "bad token" }, 403);
   // «Команды» могут прислать «8 123» или «8123,0» — берём цифры до запятой/точки
   const steps = Math.round(Number(String(body.steps ?? "").replace(/[\s  ]/g, "").replace(",", ".")));
@@ -1281,7 +1292,7 @@ async function tokenUser(req: Request, body: any, key: string, max: number) {
   if (!/^[0-9a-f]{64}$/.test(token)) return null;
   const th = await sha256hex(token);
   if (!await allowed(key + th.slice(0, 20), max, 3600)) return null;
-  const { data: tk } = await admin.from("step_tokens").select("user_id").eq("token_hash", th).maybeSingle();
+  const tk = await stepTokenRow(th);
   return tk?.user_id ?? null;
 }
 // { action: "steps_league", token } — гонка шагов недели для приложения Steps
@@ -1311,7 +1322,7 @@ async function onStepsGoal(req: Request, body: any) {
   if (!/^[0-9a-f]{64}$/.test(token)) return json({ error: "bad token" }, 403);
   const th = await sha256hex(token);
   if (!await allowed("steps-goal:" + th.slice(0, 20), 20, 3600)) return tooMany();
-  const { data: tk } = await admin.from("step_tokens").select("user_id").eq("token_hash", th).maybeSingle();
+  const tk = await stepTokenRow(th);
   if (!tk) return json({ error: "bad token" }, 403);
   const goal = Math.round(Number(body.goal));
   if (!Number.isFinite(goal) || goal < 1000 || goal > 50000) return json({ error: "bad goal" }, 400);

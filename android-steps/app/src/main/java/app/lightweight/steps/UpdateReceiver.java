@@ -23,7 +23,7 @@ public class UpdateReceiver extends BroadcastReceiver {
             nm.createNotificationChannel(new NotificationChannel(Updater.CH, "Обновления приложения", NotificationManager.IMPORTANCE_DEFAULT));
             PendingIntent pi = PendingIntent.getActivity(c, 4, confirm, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
             nm.notify(Updater.NID, new Notification.Builder(c, Updater.CH).setSmallIcon(R.drawable.ic_stat_lw)
-                    .setContentTitle("Обновление Light Weight Steps готово").setContentText("Нажмите «Обновить»")
+                    .setContentTitle("Обновление Light Weight готово").setContentText("Нажмите «Обновить»")
                     .setAutoCancel(true).setContentIntent(pi).build());
         } else if (st == PackageInstaller.STATUS_SUCCESS) {
             StepStore.prefs(c).edit().remove("updAvail").apply();

@@ -1,7 +1,7 @@
 # Сборка Android-приложения «Light Weight Steps» (папка android-steps). Запускается сама при изменении этой папки
 # или вручную: GitHub → Actions → «Android — Light Weight Steps» → Run workflow.
 # Готовый файл: Releases → «Light Weight Steps (Android)» → lightweight-steps.apk
-name: Android — Light Weight Steps
+name: Android — Light Weight
 on:
   push:
     paths:
@@ -47,8 +47,8 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: steps-latest
-          name: Light Weight Steps (Android)
-          body: Приложение для подсчёта шагов Light Weight. Скачайте lightweight-steps.apk на телефон Android и установите.
+          name: Light Weight (Android)
+          body: Приложение Light Weight для Android (тренировки, питание, шагомер, виджеты). Скачайте lightweight-steps.apk и установите — дальше оно обновляется само.
           files: |
             lightweight-steps.apk
             steps-version.json

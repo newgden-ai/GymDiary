@@ -14,7 +14,7 @@ public class PrivacyActivity extends Activity {
         t.setTextSize(15);
         int pad = (int) (20 * getResources().getDisplayMetrics().density);
         t.setPadding(pad, pad, pad, pad);
-        t.setText("Light Weight Steps читает из Health Connect только количество шагов за сегодня и вчера. "
+        t.setText("Light Weight читает из Health Connect только количество шагов за сегодня и вчера. "
                 + "Число шагов отправляется в ваш личный дневник Light Weight (по вашему ключу) и больше никуда. "
                 + "Другие данные о здоровье приложение не читает и не записывает. "
                 + "Отключить доступ можно в любой момент: Настройки → Health Connect → Light Weight Steps.");

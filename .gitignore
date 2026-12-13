@@ -18,14 +18,17 @@
 !/i18n/
 !/sw.js
 !/version.json
+!/vendor/
+!/food.js
 !/manifest.webmanifest
 !/icons/
 !/img/
 !/help/
 !/muscles/
 !/bot/
-!/supabase/
 !/android-steps/
+
+# supabase/ (SQL и код бота) — только на вашем компьютере: сайту не нужен, а структуру базы и логику бота посторонним видеть незачем
 
 # 3. Внутри разрешённых папок — тоже без лишнего
 # служебные файлы Supabase CLI (адрес базы, привязка проекта), копии папки
@@ -38,8 +41,15 @@ supabase/**/.env*
 android-steps/.gradle/
 android-steps/**/build/
 android-steps/local.properties
-# постеры с реальными людьми — не используются
+# не используются приложением (и портреты реальных людей) — на GitHub не нужны
 img/lightweight/
+img/heroes/
+img/splash/
+img/fonts/oswald-700.woff
+img/fonts/yanone-700.woff
+bot/morning/*.png
+help/img/069.jpg
+help/img/070.jpg
 # ключи, пароли, секреты — где бы ни лежали
 *.jks
 *.keystore

@@ -1,11 +1,11 @@
 // Light Weight — сервис-воркер установленного приложения (T4): приложение открывается и работает без сети.
 // Свои файлы: сначала сеть (обновления приходят сразу), без сети — из кэша.
-// Библиотеки с CDN (supabase-js, Telegram SDK) и шрифты: из кэша, в фоне обновляем — без них приложение не запустится офлайн.
+// Библиотеки: supabase-js и ZXing теперь лежат у нас (vendor/, update41); Telegram SDK и шрифты: из кэша, в фоне обновляем — без них приложение не запустится офлайн.
 // Данные (Supabase, функции бота) НЕ кэшируются: тренировки хранит само приложение на телефоне (IndexedDB).
-const CACHE = 'lw-shell-v5';
+const CACHE = 'lw-shell-v7';
 const SHELL = ['./', './index.html', './i18n.js', './manifest.webmanifest', './icons/icon-192.png', './icons/apple-touch-icon.png',
   './img/lwtext/100.webp', './img/lwtext/white.webp',
-  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js', 'https://telegram.org/js/telegram-web-app.js'];
+  './vendor/supabase.min.js', './food.js', 'https://telegram.org/js/telegram-web-app.js'];
 const LIBS = /^https:\/\/(cdn\.jsdelivr\.net\/npm\/@supabase\/|telegram\.org\/js\/|fonts\.googleapis\.com\/|fonts\.gstatic\.com\/)/;
 
 self.addEventListener('install', e => {

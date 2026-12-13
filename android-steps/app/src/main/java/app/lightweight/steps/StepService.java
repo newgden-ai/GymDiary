@@ -167,7 +167,7 @@ public class StepService extends Service implements SensorEventListener {
     }
 
     private Notification notif(int steps) {
-        PendingIntent pi = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        PendingIntent pi = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class).putExtra("open", "steps"), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         int goal = Math.max(1, StepStore.goal(this)), pct = Math.min(100, steps * 100 / goal);
         String left = steps >= goal ? "Цель выполнена 🔥" : "осталось " + StepStore.fmt(goal - steps);
         return new Notification.Builder(this, CH)

@@ -18,7 +18,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 
 /**
- * Самообновление «Light Weight Steps» с GitHub (Releases → steps-latest).
+ * Самообновление «Light Weight» с GitHub (Releases → steps-latest).
  * Первый раз Android спросит «Обновить?» (приложение ставили из браузера). Дальше, когда установщиком числится
  * само приложение, Android 12+ обновляет его тихо, без нажатий. Проверка — не чаще раза в 6 часов, только по сети.
  */
@@ -95,7 +95,7 @@ final class Updater {
         PendingIntent pi = PendingIntent.getActivity(c, 3, new Intent(c, MainActivity.class).putExtra("update", true), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         nm.notify(NID, new Notification.Builder(c, CH)
                 .setSmallIcon(R.drawable.ic_stat_lw)
-                .setContentTitle("Новая версия Light Weight Steps")
+                .setContentTitle("Новая версия Light Weight")
                 .setContentText("Нажмите — обновим за пару секунд, данные и ключ сохранятся")
                 .setColor(0xFFE3262E)
                 .setAutoCancel(true)

@@ -45,7 +45,7 @@ public class StepsWidget extends AppWidgetProvider {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_img);
         v.setImageViewBitmap(R.id.w_img, WidgetArt.draw(c, st, w, h, StepStore.account(c), StepStore.goal(c), StepStore.week(c), bg(c, id), StepStore.streak(c)));
         v.setContentDescription(R.id.w_img, "Шаги сегодня: " + StepStore.account(c));
-        PendingIntent pi = PendingIntent.getActivity(c, id, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        PendingIntent pi = PendingIntent.getActivity(c, id, new Intent(c, MainActivity.class).putExtra("open", "steps"), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         v.setOnClickPendingIntent(R.id.w_img, pi);
         m.updateAppWidget(id, v);
     }
