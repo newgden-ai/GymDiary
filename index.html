@@ -750,6 +750,10 @@ ul.advice{padding-left:18px;margin:6px 0}ul.advice li{margin:5px 0;line-height:1
 .af-chart{margin:12px 0 6px;color:var(--text)}.af-day{margin-top:10px;padding:12px;border-radius:14px;background:var(--surface2);display:flex;flex-direction:column;gap:6px}.af-day>span{display:flex;align-items:center;gap:6px}
 .af-w{display:flex;justify-content:space-between;gap:8px;border:0;border-radius:10px;padding:9px 10px;background:var(--surface);color:var(--text);font:inherit;font-weight:700;text-align:left;cursor:pointer}
 .wg-calc{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--surface2);font-size:13px;line-height:1.45}.wg-calc.warn{background:color-mix(in srgb,#f0a040 16%,var(--surface2))}
+.u-ava{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:32px;height:32px;border-radius:50%;overflow:hidden;color:#fff;font-weight:800;font-size:14px;vertical-align:middle}
+.u-ava.sm{width:22px;height:22px;font-size:11px;margin-right:6px}.u-ava.lg{width:44px;height:44px;font-size:18px}
+.u-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.dp-ava,.tsf-av{position:relative;overflow:hidden}
 .lg-row{display:grid;grid-template-columns:28px minmax(0,1fr) 30% auto;align-items:center;gap:8px;padding:6px 0;font-size:14px}.lg-row.me .lgx-n{font-weight:800}.lg-p{text-align:center;font-weight:800}.lgx-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lg-b{height:8px;border-radius:4px;background:var(--surface2);overflow:hidden}.lg-b i{display:block;height:100%;border-radius:4px;background:var(--accent)}.lg-row.me .lg-b i{background:linear-gradient(90deg,#650E15,#E3262E)}
 .iv-run{transition:background .4s}.iv-work{background:radial-gradient(circle at 50% 40%,#3a0c10,#140b0d 70%)!important}.iv-rest{background:radial-gradient(circle at 50% 40%,#0f2a1c,#0c1410 70%)!important}.iv-prep{background:#141417!important}
@@ -766,6 +770,8 @@ ul.advice{padding-left:18px;margin:6px 0}ul.advice li{margin:5px 0;line-height:1
 .wf-over .pr{stroke:#f0a040}.wf-over .tr{stroke:rgba(240,160,64,.2)}.wf-over .wf-br{background:radial-gradient(circle,rgba(240,160,64,.35),transparent 72%)}.wf-over b{color:#f0a040}
 .wf-work .pr{stroke:#E3262E}.wf-work .tr{stroke:rgba(227,38,46,.25)}.wf-work .wf-br{background:radial-gradient(circle,rgba(227,38,46,.45),transparent 72%);animation:ivBeat .9s ease-in-out infinite}
 .wf-x{display:flex;flex-direction:column;gap:4px;max-width:0;overflow:hidden;opacity:0;transition:max-width .3s ease,opacity .2s,margin .3s}.wf-x small{font-size:11px;color:#bbb;white-space:nowrap}
+.wfab.on-main{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+body.has-fab .overlay .modal{padding-bottom:96px}
 .wfab.open{padding:6px 10px 6px 6px;gap:8px}.wfab.open .wf-x{max-width:260px;opacity:1}.wfab.open .wf-ring{transform:scale(1.08)}
 .wf-b{display:flex;gap:5px}.wf-b button{border:0;border-radius:12px;padding:8px 9px;font-weight:800;font-size:13px;background:rgba(255,255,255,.12);color:#fff;white-space:nowrap}.wf-b .wf-main{background:#E6D3B3;color:#2A1F14}
 .g-work{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:13.5px}.gw-ring{position:relative;width:22px;height:22px;border-radius:50%;border:2.5px solid #E3262E;flex:0 0 22px}.g-work .wf-br{inset:2px;background:radial-gradient(circle,rgba(227,38,46,.7),transparent 72%);animation:ivBeat .9s ease-in-out infinite}
@@ -2594,7 +2600,7 @@ function profileHead(){
   const month = mine.filter(w=>w.date>=mStart), ton = month.reduce((a,w)=>a+Calc.workoutTonnage(w),0), streak = weeklyStreak(mine);
   const units = DB.settings.units;
   return `<div class="prof-head">
-    <div class="ph-top">${(u && u.photo_url) || avaUrl() ? `<img class="ph-ava" src="${esc((u && u.photo_url) || avaUrl())}" alt="" onerror="this.remove()">` : `<span class="ph-ava ph-ini" style="background:${colorBg(me.color)}">${esc((me.name||'?').slice(0,1).toUpperCase())}</span>`}
+    <div class="ph-top">${avaUrl() || (u && u.photo_url) ? `<img class="ph-ava" src="${esc(avaUrl() || u.photo_url)}" alt="" onerror="this.remove()">` : `<span class="ph-ava ph-ini" style="background:${colorBg(me.color)}">${esc((me.name||'?').slice(0,1).toUpperCase())}</span>`}
       <div class="ph-name"><b data-no-tr>${esc(me.name||'')}</b><span class="ph-plan ${plan.id}" data-set-page="plans">${plan.icon} ${esc(plan.name)}</span></div></div>
     <div class="ph-stats">
       <div><b>${month.length}</b><span>тренировок за месяц</span></div>
@@ -2765,7 +2771,7 @@ function dayPanel(ds, noTitle){
     const st = w.status==='done' ? '<span class="dp-st done">✓</span>' : (run && run.id===w.id) ? '<span class="dp-st live">● '+trn('идёт')+'</span>' : '';
     const play = mine && w.status!=='done' && ds>=today ? (plannedLock(w) ? `<button class="dp-play lock" data-gm="resume" data-id="${w.id}" title="${esc(plannedLock(w))}">${ICON('lock','flat')}</button>` : `<button class="dp-play" data-gm="resume" data-id="${w.id}">${PLAY_ICO}</button>`) : '';
     return `<div class="dp-w" data-open-workout="${w.id}">
-      <span class="dp-ava" style="background:${colorBg(p&&p.color)}">${esc(((p&&p.name)||'?').slice(0,1).toUpperCase())}</span>
+      <span class="dp-ava" style="background:${colorBg(p&&p.color)}">${esc(((p&&p.name)||'?').slice(0,1).toUpperCase())}${p?avaImg(p.id):''}</span>
       <span class="dp-t"><b>${esc(trn(w.name||WT[w.type]||'Тренировка'))}</b><span class="muted">${w.time||'--:--'}${w.duration?' · '+w.duration+' '+trn('мин'):''}${ton>0?' · '+fmtNum(Math.round(convW(ton,DB.settings.units)))+' '+unitLabel(DB.settings.units):''}${mine?'':' · '+esc(p?p.name:'')}</span></span>
       ${st}${play}</div>`; };
   const c = coach(), P = c.minimal && PROGRAMS[progKey(c)], nd = P && ds===today && !items.some(w=>w.participantId===me) && nextProgramDay();
@@ -2835,7 +2841,7 @@ function viewCalendar(){
     <img class="app-logo" src="img/lwtext/100.webp" alt="Light Weight">
     <div class="app-top-r">
       <button class="icb" data-nav="history" title="Журнал тренировок" aria-label="Журнал">${ICON('stopwatch')}</button>
-      <button class="top-ava" data-nav="profile" aria-label="Профиль">${u && u.photo_url ? `<img src="${esc(u.photo_url)}" alt="">` : esc((me.name||'?').slice(0,1).toUpperCase())}</button>
+      <button class="top-ava" data-nav="profile" aria-label="Профиль">${avaUrl() || (u && u.photo_url) ? `<img src="${esc(avaUrl() || u.photo_url)}" alt="">` : esc((me.name||'?').slice(0,1).toUpperCase())}</button>
     </div>
   </div>
   ${body}`;
@@ -2990,6 +2996,7 @@ function syncBackButton(){
 function renderModalInner(root){
   if(State.modal.kind==='workout') root.innerHTML = renderWorkoutModal();
   else if(State.modal.kind==='confirmDelete') root.innerHTML = renderConfirmModal();
+  else if(State.modal.kind==='askText') root.innerHTML = renderAskModal();
   else if(State.modal.kind==='recurEdit') root.innerHTML = renderRecurEditModal();
   else if(State.modal.kind==='saveTemplate') root.innerHTML = renderSaveTemplateModal();
   else if(State.modal.kind==='exercisePicker') root.innerHTML = renderExercisePicker();
@@ -3042,7 +3049,7 @@ function traineeSwitch(w){
   const P = id => (DB.participants||[]).find(x=>x.id===id) || {};
   const nm = id => id===me ? trn('Я') : String(P(id).name||'').split(' ')[0].slice(0,12);
   const live = id => DB.workouts.some(x=>x.participantId===id && x.date===w.date && x.startedAt && x.status!=='done');
-  const av = id => `<i class="tsf-av" style="background:${P(id).color||'var(--accent)'}">${esc(nm(id).slice(0,1).toUpperCase())}</i>`;
+  const av = id => `<i class="tsf-av" style="background:${P(id).color||'var(--accent)'}">${esc(nm(id).slice(0,1).toUpperCase())}${avaImg(id)}</i>`;
   if(list.length + (more.length?1:0) <= 4 && list.length <= 3 && !State.tswPick)
     return `<div class="tsf" role="tablist">${list.map(id=>`<button class="tsf-b ${id===w.participantId?'on':''}" data-tsw="${id}" role="tab" aria-selected="${id===w.participantId}">${av(id)}<span>${esc(nm(id))}</span>${live(id)&&id!==w.participantId?'<u></u>':''}</button>`).join('')}${more.length?`<button class="tsf-b tsf-add" data-tsw-add="1" aria-label="${trn('Добавить на тренировку')}">+</button>`:''}</div>`;
   const all = [...list, ...(State.tswPick ? more : [])];
@@ -3367,6 +3374,22 @@ function renderConfirmModal(){
     </div></div></div>`;
 }
 
+// окно ввода текста/числа вместо prompt(): в Telegram на iPhone системный prompt часто не открывается
+function askText(title, value, onOk, num){
+  State.modal = {kind:'askText', title, value: value==null?'':String(value), num:!!num, back: State.modal || null, onOk};
+  renderModal(); setTimeout(()=>{ const i = document.getElementById('askIn'); if(i){ i.focus(); i.select && i.select(); } }, 60);
+}
+function renderAskModal(){
+  const c = State.modal;
+  return `<div class="overlay" data-close-overlay="1"><div class="modal" data-stop style="max-width:380px">
+    <h2>${esc(c.title)}</h2>
+    <input id="askIn" type="text" ${c.num?'inputmode="numeric"':''} value="${esc(c.value)}" maxlength="120" style="width:100%;margin:6px 0 12px" autocomplete="off">
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn ghost" data-close-modal="1">${trn('Отмена')}</button>
+      <button class="btn primary" data-ask-ok="1">${trn('Сохранить')}</button>
+    </div></div></div>`;
+}
+
 function renderRecurEditModal(){
   return `<div class="overlay" data-close-overlay="1"><div class="modal" data-stop style="max-width:380px">
     <h2>Повторяющаяся тренировка</h2>
@@ -3562,6 +3585,8 @@ function handleModalClick(e, ds){
     }
   } else if(modal.kind==='confirmDelete'){
     if(ds.confirmYes!==undefined){ modal.onYes(); return true; }
+  } else if(modal.kind==='askText'){
+    if(ds.askOk!==undefined){ const v = (document.getElementById('askIn')||{}).value||''; const f = modal.onOk; State.modal = modal.back; renderModal(); f(v.trim()); return true; }
   } else if(modal.kind==='recurEdit'){
     if(ds.recurScope!==undefined){ handleRecurScope(ds.recurScope); return true; }
   } else if(modal.kind==='saveTemplate'){
@@ -4191,7 +4216,7 @@ function viewParticipants(){
     const from30 = dstr(new Date(Date.now()-29*864e5)), wCount = DB.workouts.filter(w=>w.participantId===p.id && w.status==='done' && w.date>=from30).length;
     const canSee = p.id===me || (linkWith(p.id).asTrainer||{}).active;
     return `<div class="fr-row" data-open-participant="${p.id}" style="cursor:pointer">
-      <div class="row">${p.id===me || (linkWith(p.id).asTrainer||{}).active ? `<button class="color-dot cd-btn ${State.colorOpen===p.id?'on':''}" style="background:${colorBg(p.id===me ? (coach().myColor||p.color) : p.color)}" data-color-open="${p.id}" title="Изменить цвет"></button>` : `<span class="color-dot" style="background:${colorBg(p.color)}"></span>`}<b>${esc(p.name)}</b></div>
+      <div class="row">${p.id===me || (linkWith(p.id).asTrainer||{}).active ? `<button class="color-dot cd-btn ${State.colorOpen===p.id?'on':''}" style="background:${colorBg(p.id===me ? (coach().myColor||p.color) : p.color)}" data-color-open="${p.id}" title="Изменить цвет"></button>` : `<span class="color-dot" style="background:${colorBg(p.color)}"></span>`}${uAva(p.id, p.name, p.color, 'sm')}<b>${esc(p.name)}</b></div>
       <div class="fr-meta">${roleBadges(p.id)}</div>
       <span class="fr-right muted">${canSee ? `<b data-no-tr>${wCount}</b> ${trn(plural(wCount,'тренировка','тренировки','тренировок'))}<br><small>${trn('за 30 дней')}</small>` : ''}</span>
       ${State.colorOpen!==p.id ? '' : p.id===me ? `<div class="swatches" title="Ваш цвет в календаре">${[''].concat(TRAINEE_COLORS).map(c=>`<span class="swatch ${(coach().myColor||'')===c?'on':''} ${c?'':'sw-def'}" style="background:${c?colorBg(c):'var(--work,var(--accent))'}" data-self-color="${c}" title="${c?'':'по умолчанию (зелёный)'}"></span>`).join('')}</div>`
@@ -4200,17 +4225,29 @@ function viewParticipants(){
   }).join('')}
   </div>`;
 }
+// загрузка гонки: без клиента — попробуем при следующей отрисовке; ошибка — повтор через минуту; свежие данные — раз в 3 минуты
+function loadLeague(key){
+  State.league = State.league || {}; State.leagueAt = State.leagueAt || {};
+  const L = State.league[key], at = State.leagueAt[key] || 0, age = Date.now() - at;
+  if(L==='loading' && age < 20000) return;
+  if(L!==undefined && L!=='loading' && age < (L==='n/a' ? 60000 : 180000)) return;
+  const c = Auth.getClient(); if(!c) return;
+  if(L===undefined) State.league[key] = 'loading'; State.leagueAt[key] = Date.now();
+  const done = v => { const was = JSON.stringify(State.league[key]); State.league[key] = v; State.leagueAt[key] = Date.now();
+    if(JSON.stringify(v)!==was && (State.view==='participants' || State.view==='steps') && !State.modal) renderMain(); };
+  c.rpc('friends_steps_week', {p_from: key}).then(({data, error})=>done(error ? (Array.isArray(L) ? L : 'n/a') : (data||[])), ()=>done(Array.isArray(L) ? L : 'n/a'));
+}
 // update40: гонка шагов недели с друзьями (rpc friends_steps_week; кто скрыл шаги — не виден)
 function leagueCard(){
   const off = State.lgOff||0, mon = parseD(weekKeyOf(dstr(new Date()))); mon.setDate(mon.getDate()+7*off); const from = dstr(mon), key = from;
   State.league = State.league || {};
   const L = State.league[key];
-  if(L===undefined){ State.league[key] = 'loading'; const c = Auth.getClient(); if(c) c.rpc('friends_steps_week', {p_from: from}).then(({data, error})=>{ State.league[key] = error ? 'n/a' : (data||[]); if(State.view==='participants') renderMain(); }, ()=>{ State.league[key] = 'n/a'; }); }
+  loadLeague(key);
   if(L==='n/a') return '';
   const list = Array.isArray(L) ? L : [], mx = Math.max(1, ...list.map(x=>+x.steps||0)), medal = ['🥇','🥈','🥉'];
   const to = new Date(mon); to.setDate(to.getDate()+6);
   const rows = !Array.isArray(L) ? `<div class="muted">${trn('Загрузка…')}</div>` : list.length < 2 ? `<div class="muted" style="font-size:13px">${trn('Добавьте друзей — и соревнуйтесь, кто больше пройдёт за неделю. Итоги — в понедельник в чате с ботом.')}</div>`
-    : list.map((x,i)=>`<div class="lg-row ${x.me?'me':''}"><span class="lg-p">${medal[i]||i+1}</span><span class="lgx-n">${esc(x.name||'')}</span><span class="lg-b"><i style="width:${Math.round((+x.steps||0)/mx*100)}%"></i></span><b data-no-tr>${nf(+x.steps||0)}</b></div>`).join('');
+    : list.map((x,i)=>`<div class="lg-row ${x.me?'me':''}"><span class="lg-p">${medal[i]||i+1}</span><span class="lgx-n">${x.user_id?uAva(x.user_id, x.name, (DB.participants.find(q=>q.id===x.user_id)||{}).color, 'sm'):''}${esc(x.name||'')}</span><span class="lg-b"><i style="width:${Math.round((+x.steps||0)/mx*100)}%"></i></span><b data-no-tr>${nf(+x.steps||0)}</b></div>`).join('');
   return `<div class="card lg-card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h3 style="margin:0">👟 ${trn('Гонка шагов')}</h3>
     <span class="row" style="gap:4px;flex-wrap:nowrap"><button class="btn sm ghost" data-lg="-1">‹</button><span class="muted" style="font-size:12.5px;white-space:nowrap">${off===0?trn('эта неделя'):fmtDateShort(from)+' – '+fmtDateShort(dstr(to))}</span><button class="btn sm ghost" data-lg="1" ${off>=0?'disabled':''}>›</button></span></div>
     <div style="margin-top:8px">${rows}</div>
@@ -4222,7 +4259,7 @@ function viewFriendProfile(p){
   const {asTrainee, asTrainer} = linkWith(p.id);
   return `<div class="topbar"><button class="btn ghost" data-back-participants="1">← Назад</button><h2>${esc(p.name)}</h2></div>
   <div class="card" style="margin-bottom:10px">
-    <div class="row"><span class="color-dot" style="background:${colorBg(p.color)}"></span><b>${esc(p.name)}</b> ${roleBadges(p.id)}</div>
+    <div class="row">${uAva(p.id, p.name, p.color, 'lg')}<b>${esc(p.name)}</b> ${roleBadges(p.id)}</div>
     <div class="row" style="margin-top:10px">
       ${!asTrainer?`<button class="btn primary" data-offer-trainer="${p.id}">Предложить себя тренером</button>`:''}
       ${asTrainer?`<button class="btn" data-drop-link="${asTrainer.id}">${asTrainer.status==='accepted'?'Перестать тренировать':'Отозвать предложение'}</button>`:''}
@@ -4578,6 +4615,7 @@ function viewSteps(){
   const dn = d => parseD(d).toLocaleDateString(I18N.locale, {weekday:'short'}).slice(0,2);
   // минимализм, как в Steps: главное — число и неделя; остальное — за шестерёнкой
   const more = !!State.stepsMore, hrMin = State.hr && State.hr.z ? State.hr.z.slice(1).reduce((a,b)=>a+b,0) : 0;
+  loadLeague(weekKeyOf(td));
   const lg = Array.isArray((State.league||{})[weekKeyOf(td)]) ? State.league[weekKeyOf(td)] : null, place = lg && lg.length>1 ? lg.findIndex(x=>x.me)+1 : 0;
   if(!lg) leagueCard();   // подгрузит гонку недели в фоне
   const off = N && (!N.enabled || !N.perm);
@@ -4611,9 +4649,9 @@ document.addEventListener('click', async e=>{
   if(a==='settings' && window.LWNative) LWNative.openSettings();
   if(a==='update' && window.LWNative){ LWNative.update(); toast(trn('Скачиваем обновление…')); }
   if(a==='stairs' && window.LWNative){ LWNative.saveStairs(); toast(trn('Сохранено')); }
-  if(a==='goal'){ const v = prompt(trn('Цель шагов в день'), String(stepsGoal())); const n = parseInt(String(v||'').replace(/\D/g,''), 10);
-    if(!(n>=1000 && n<=50000)){ if(v!=null) toast(trn('Цель — от 1 000 до 50 000 шагов')); return; }
-    coach().stepsGoal = n; saveCoach(); if(window.LWNative) LWNative.setGoal(n); rerender(); }
+  if(a==='goal'){ askText(trn('Цель шагов в день'), stepsGoal(), v=>{ const n = parseInt(String(v||'').replace(/\D/g,''), 10);
+    if(!(n>=1000 && n<=50000)){ toast(trn('Цель — от 1 000 до 50 000 шагов')); return; }
+    coach().stepsGoal = n; saveCoach(); if(window.LWNative) LWNative.setGoal(n); rerender(); }, true); }
 });
 // мост из приложения: назад, открыть вкладку, вернулись в приложение, шагомер включён, пульс
 window.lwBack = () => goBack();
@@ -5903,7 +5941,7 @@ setInterval(async ()=>{
 // ===== обновления: и мини-приложение в Telegram, и установленное приложение подхватывают новую версию сами =====
 // Номер сборки совпадает с version.json на сайте. При открытии и при возврате в приложение (не чаще раза в 10 минут)
 // сверяемся; если версия новее — сохраняем данные и перезапускаемся, но только когда не открыто окно (тренировка, ввод).
-const APP_BUILD = '2026-12-13.49';
+const APP_BUILD = '2026-12-13.52';
 let updChecked = 0, updPending = false;
 async function checkUpdate(force){
   if(!force && Date.now() - updChecked < 10*60*1000) return; updChecked = Date.now();
@@ -5929,7 +5967,7 @@ function logoutRow(){ return `<div class="set-gh">${trn('Безопасност�
 document.addEventListener('click', async e=>{ const b = e.target.closest('[data-install]'); if(!b) return;
   if(b.dataset.install==='logout'){ if(isOffline() || Storage.pending){ toast(trn('Сначала подключитесь к интернету — несохранённые изменения ещё не отправлены')); return; }
     askConfirm(trn('Выйти на этом устройстве?'), trn('Данные останутся в вашем аккаунте — войти снова можно через бота.'), trn('Выйти'), async ()=>{
-    try{ await Storage.flush(); }catch(_){} try{ await Auth.getClient().auth.signOut({scope:'local'}); }catch(_){} try{ Object.keys(localStorage).filter(k=>k.startsWith('lw_ava_')).forEach(k=>localStorage.removeItem(k)); }catch(_){} await LocalDB.clear(); location.reload(); }); return; }
+    try{ await Storage.flush(); }catch(_){} try{ await Auth.getClient().auth.signOut({scope:'local'}); }catch(_){} try{ Object.keys(localStorage).filter(k=>k.startsWith('lw_ava')).forEach(k=>localStorage.removeItem(k)); }catch(_){} await LocalDB.clear(); location.reload(); }); return; }
   if(b.dataset.install==='open'){ const u = b.dataset.url; try{ Telegram.WebApp.openLink(u, {try_browser: PLATFORM.ios ? 'safari' : 'chrome'}); }catch(_){ try{ Telegram.WebApp.openLink(u); }catch(__){ window.open(u, '_blank'); } } }
   if(b.dataset.install==='hide'){ coach().hideInstall = true; saveCoach(); toast(trn('Кнопка установки — в «Аккаунт» → «Приложение на телефон»')); renderMain(); return; }
   if(b.dataset.install==='prompt' && INSTALL_EVT){ INSTALL_EVT.prompt(); try{ await INSTALL_EVT.userChoice; }catch(_){} INSTALL_EVT = null; renderMain(); } });
@@ -5976,16 +6014,30 @@ function photosCard(uid){
     ${mine?`<div class="muted" style="font-size:12.5px;margin-top:6px">${trn('Видите вы и ваш тренер.')}</div>`:''}
   </div>`;
 }
-// аватар из Telegram через бота: храним на устройстве (data:), обновляем раз в сутки — работает и в установленном приложении
-function avaKey(){ const me = DB.participants && DB.participants[0]; return me ? 'lw_ava_'+me.id : ''; }
-function avaUrl(){ const k = avaKey(); if(!k) return ''; let v = null; try{ v = JSON.parse(localStorage.getItem(k)||'null'); }catch(_){}
-  if(!v || Date.now()-v.t > 864e5) loadAva(); return v && /^data:image\/jpeg;base64,/.test(v.d||'') ? v.d : ''; }
-async function loadAva(){ const k = avaKey(); if(!k || loadAva.busy || isOffline()) return; loadAva.busy = 1;
-  try{ const r = await botCall({action:'avatar'}); if(!r.ok) return; let d = '';
-    if((r.headers.get('content-type')||'').startsWith('image/jpeg')){ const b = await r.blob(); if(b.size < 300000) d = await new Promise(res=>{ const fr = new FileReader(); fr.onload = ()=>res(String(fr.result).replace(/^data:[^;]*;/,'data:image/jpeg;')); fr.onerror = ()=>res(''); fr.readAsDataURL(b); }); }
-    const old = localStorage.getItem(k); localStorage.setItem(k, JSON.stringify({t:Date.now(), d}));
-    if((JSON.parse(old||'{}').d||'') !== d && PROFILE_VIEWS.includes(State.view)) renderMain();
-  }catch(_){ } finally{ loadAva.busy = 0; } }
+// аватары из Telegram через бота (свой, друзей, тренера/подопечных): храним на устройстве, обновляем раз в сутки
+const AVA = { m:null, want:new Set(), t:null, busy:false };
+function avaStore(){ if(!AVA.m){ try{ AVA.m = JSON.parse(localStorage.getItem('lw_avas')||'{}') || {}; }catch(_){ AVA.m = {}; } } return AVA.m; }
+function avaUrl(id){ id = id || (DB.participants && DB.participants[0] && DB.participants[0].id); if(!id) return '';
+  const v = avaStore()[id];
+  if(!v || Date.now()-v.t > 864e5){ AVA.want.add(id); clearTimeout(AVA.t); AVA.t = setTimeout(loadAvas, 400); }
+  return v && v.d ? 'data:image/jpeg;base64,'+v.d : ''; }
+function avaImg(id){ const u = avaUrl(id); return u ? `<img class="u-img" src="${u}" alt="" onerror="this.remove()">` : ''; }
+function uAva(id, name, color, cls){ return `<span class="u-ava ${cls||''}" style="background:${colorBg(color)}">${esc(String(name||'?').slice(0,1).toUpperCase())}${avaImg(id)}</span>`; }
+async function loadAvas(){
+  if(AVA.busy || !AVA.want.size || isOffline() || typeof botCall!=='function') return;
+  const ids = [...AVA.want].slice(0,30); ids.forEach(i=>AVA.want.delete(i)); AVA.busy = true;
+  const later = ()=>{ const m = avaStore(); ids.forEach(id=>{ m[id] = {t:Date.now()-864e5+600e3, d:(m[id]||{}).d||''}; }); };   // ошибка — повторим через 10 минут
+  try{ const r = await botCall({action:'avatars', ids}); if(!r.ok){ later(); return; } const j = await r.json(), a = (j && j.avatars) || {}, m = avaStore(); let ch = false;
+    for(const id of ids){
+      const d = a[id];
+      if(typeof d!=='string' || d.length>420000 || !/^[A-Za-z0-9+/=]*$/.test(d)){ m[id] = {t:Date.now()-864e5+3600e3, d:(m[id]||{}).d||''}; continue; }   // нет доступа — повторим через час
+      if((m[id]||{}).d !== d) ch = true; m[id] = {t:Date.now(), d};
+    }
+    const keys = Object.keys(m); if(keys.length > 80) keys.sort((x,y)=>m[x].t-m[y].t).slice(0, keys.length-80).forEach(k=>delete m[k]);
+    try{ localStorage.setItem('lw_avas', JSON.stringify(m)); }catch(_){}
+    if(ch && !State.modal) renderMain();
+  }catch(_){ later(); } finally{ AVA.busy = false; if(AVA.want.size) setTimeout(loadAvas, 800); }
+}
 async function loadPhotoThumb(id){ if(loadPhotoThumb.q && loadPhotoThumb.q[id]) return; (loadPhotoThumb.q = loadPhotoThumb.q||{})[id] = 1;
   try{ const r = await botCall({action:'photo_get', id}); if(!r.ok) return; PHOTO_URLS[id] = URL.createObjectURL(await r.blob()); if(State.view==='participants') renderMain(); }catch(e){} }
 document.addEventListener('change', e=>{ if(e.target.id==='progPhotoIn' && e.target.files && e.target.files[0]){ addProgressPhoto(e.target.files[0]); e.target.value=''; } });
@@ -6509,9 +6561,12 @@ const WFab = {
     if(m && m.kind==='workout' && m.w && m.w.startedAt && m.w.status!=='done') return 'work'; return ''; },
   render(){
     const md = this.mode(); let el = document.getElementById('wFab');
-    if(!md || (State.modal && State.modal.kind==='guided')){ if(el) el.remove(); if(!md){ clearInterval(this.t); this.t = null; } return; }
+    if(!md || (State.modal && State.modal.kind==='guided')){ if(el) el.remove(); document.body.classList.remove('has-fab'); if(!md){ clearInterval(this.t); this.t = null; } return; }
+    document.body.classList.add('has-fab');
     if(!this.t) this.t = setInterval(()=>this.render(), 1000);
     if(!el){ el = document.createElement('div'); el.id = 'wFab'; el.className = 'wfab'; document.body.appendChild(el);
+      }
+    if(!el.dataset.ev){ el.dataset.ev = 1;
       el.addEventListener('click', e=>{ e.stopPropagation(); const b = e.target.closest('[data-fab]'); const a = b ? b.dataset.fab : 'tog';
         if(a==='tog'){ State.fabOpen = !State.fabOpen; }
         else if(a==='m15') Rest.add(-15); else if(a==='p15') Rest.add(15);
@@ -6527,7 +6582,7 @@ const WFab = {
     const ring = `<span class="wf-ring"><span class="wf-br"></span><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" class="tr"/><circle cx="30" cy="30" r="26" class="pr" stroke-dasharray="${C}" stroke-dashoffset="${(C*(1-k)).toFixed(1)}"/></svg><b data-no-tr>${txt}</b></span>`;
     const btns = md==='rest' ? `<button data-fab="m15">−15</button><button data-fab="go" class="wf-main">${trn('К подходу')} ›</button><button data-fab="p15">+15</button>`
       : md==='over' ? `<button data-fab="go" class="wf-main">${trn('К подходу')} ›</button>` : `<button data-fab="rest" class="wf-main">${trn('Отдых')} ›</button>`;
-    el.className = 'wfab wf-'+md+(State.fabOpen?' open':'');
+    el.className = 'wfab wf-'+md+(State.fabOpen?' open':'')+(State.modal?'':' on-main');   // без окна — над нижним меню, чтобы не закрывать «Профиль»
     el.innerHTML = `${ring}<span class="wf-x"><small>${lab}</small><span class="wf-b">${btns}</span></span>`;
   }
 };
@@ -6690,7 +6745,7 @@ function handleMainClick(e, ds){
   if(ds.importTemplates!==undefined){ State.modal={kind:'importTemplates', text:'', error:''}; renderModal(); return true; }
   if(ds.renameTemplate!==undefined){
     const t = DB.templates.find(x=>x.id===ds.renameTemplate);
-    const nn = prompt('Новое название шаблона', t.name); if(nn){ t.name=nn; Storage.save(); renderMain(); }
+    if(t) askText(trn('Новое название шаблона'), t.name, nn=>{ if(nn){ t.name = nn.slice(0,120); Storage.save(); renderMain(); } });
     return true;
   }
   if(ds.openParticipant!==undefined){ State.participantProfile=ds.openParticipant; if(State.friendAch) delete State.friendAch[ds.openParticipant]; renderMain(); return true; }
@@ -6890,7 +6945,7 @@ function initEvents(){
     const rpeEl = e.target.closest('#modalRoot [data-rpe-cycle]');
     if(rpeEl && State.modal && State.modal.w){ const [bi,ei,si] = rpeEl.dataset.rpeCycle.split('.').map(Number), st = (((State.modal.w.blocks[bi]||{}).exercises||[])[ei]||{}).sets, x = st && st[si];
       if(x){ const K = ['', ...Object.keys(RPE)], nx = K[(K.indexOf(x.rpe||'')+1)%K.length]; if(nx) x.rpe = nx; else delete x.rpe; autosaveWorkout(); renderModalKeep(); } return; }
-    const modalEl = e.target.closest('#modalRoot [data-ext],#modalRoot [data-close-overlay],#modalRoot [data-close-modal],#modalRoot [data-add-block],#modalRoot [data-ach-info],#modalRoot [data-set-drop],#modalRoot [data-move-ex],#modalRoot [data-move-block],#modalRoot [data-add-cardio],#modalRoot [data-remove-block],#modalRoot [data-add-exercise],#modalRoot [data-remove-exercise],#modalRoot [data-ex-note-open],#modalRoot [data-ex-tog],#modalRoot [data-ex-menu],#modalRoot [data-exm],#modalRoot [data-mood],#modalRoot [data-add-set],#modalRoot [data-remove-set],#modalRoot [data-save-workout],#modalRoot [data-close-editor],#modalRoot [data-finish-workout],#modalRoot [data-result-ok],#modalRoot [data-tsw],#modalRoot [data-tsw-add],#modalRoot [data-set-open],#modalRoot [data-step],#modalRoot [data-set-done],#modalRoot [data-save-as-template],#modalRoot [data-delete-workout],#modalRoot [data-pick-exercise],#modalRoot [data-create-exercise],#modalRoot [data-confirm-yes],#modalRoot [data-recur-scope],#modalRoot [data-confirm-template],#modalRoot [data-import-example],#modalRoot [data-import-run],#modalRoot [data-help],#modalRoot [data-zoom],#modalRoot [data-send-cert]');
+    const modalEl = e.target.closest('#modalRoot [data-ext],#modalRoot [data-close-overlay],#modalRoot [data-close-modal],#modalRoot [data-add-block],#modalRoot [data-ach-info],#modalRoot [data-set-drop],#modalRoot [data-move-ex],#modalRoot [data-move-block],#modalRoot [data-add-cardio],#modalRoot [data-remove-block],#modalRoot [data-add-exercise],#modalRoot [data-remove-exercise],#modalRoot [data-ex-note-open],#modalRoot [data-ex-tog],#modalRoot [data-ex-menu],#modalRoot [data-exm],#modalRoot [data-mood],#modalRoot [data-add-set],#modalRoot [data-remove-set],#modalRoot [data-save-workout],#modalRoot [data-close-editor],#modalRoot [data-finish-workout],#modalRoot [data-result-ok],#modalRoot [data-tsw],#modalRoot [data-tsw-add],#modalRoot [data-set-open],#modalRoot [data-step],#modalRoot [data-set-done],#modalRoot [data-save-as-template],#modalRoot [data-delete-workout],#modalRoot [data-pick-exercise],#modalRoot [data-create-exercise],#modalRoot [data-confirm-yes],#modalRoot [data-ask-ok],#modalRoot [data-recur-scope],#modalRoot [data-confirm-template],#modalRoot [data-import-example],#modalRoot [data-import-run],#modalRoot [data-help],#modalRoot [data-zoom],#modalRoot [data-send-cert]');
     if(modalEl){ if(handleModalClick({target:e.target, currentTarget:modalEl, preventDefault:()=>e.preventDefault()}, modalEl.dataset)) return; }
     const overlay = e.target.closest('.overlay');
     if(overlay && e.target===overlay){ closeModal(); return; }
