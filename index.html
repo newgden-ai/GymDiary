@@ -2594,7 +2594,7 @@ function profileHead(){
   const month = mine.filter(w=>w.date>=mStart), ton = month.reduce((a,w)=>a+Calc.workoutTonnage(w),0), streak = weeklyStreak(mine);
   const units = DB.settings.units;
   return `<div class="prof-head">
-    <div class="ph-top">${u && u.photo_url ? `<img class="ph-ava" src="${esc(u.photo_url)}" alt="">` : `<span class="ph-ava ph-ini" style="background:${colorBg(me.color)}">${esc((me.name||'?').slice(0,1).toUpperCase())}</span>`}
+    <div class="ph-top">${(u && u.photo_url) || avaUrl() ? `<img class="ph-ava" src="${esc((u && u.photo_url) || avaUrl())}" alt="" onerror="this.remove()">` : `<span class="ph-ava ph-ini" style="background:${colorBg(me.color)}">${esc((me.name||'?').slice(0,1).toUpperCase())}</span>`}
       <div class="ph-name"><b data-no-tr>${esc(me.name||'')}</b><span class="ph-plan ${plan.id}" data-set-page="plans">${plan.icon} ${esc(plan.name)}</span></div></div>
     <div class="ph-stats">
       <div><b>${month.length}</b><span>тренировок за месяц</span></div>
@@ -5903,7 +5903,7 @@ setInterval(async ()=>{
 // ===== обновления: и мини-приложение в Telegram, и установленное приложение подхватывают новую версию сами =====
 // Номер сборки совпадает с version.json на сайте. При открытии и при возврате в приложение (не чаще раза в 10 минут)
 // сверяемся; если версия новее — сохраняем данные и перезапускаемся, но только когда не открыто окно (тренировка, ввод).
-const APP_BUILD = '2026-12-13.47';
+const APP_BUILD = '2026-12-13.48';
 let updChecked = 0, updPending = false;
 async function checkUpdate(force){
   if(!force && Date.now() - updChecked < 10*60*1000) return; updChecked = Date.now();
@@ -5929,7 +5929,7 @@ function logoutRow(){ return `<div class="set-gh">${trn('Безопасност�
 document.addEventListener('click', async e=>{ const b = e.target.closest('[data-install]'); if(!b) return;
   if(b.dataset.install==='logout'){ if(isOffline() || Storage.pending){ toast(trn('Сначала подключитесь к интернету — несохранённые изменения ещё не отправлены')); return; }
     askConfirm(trn('Выйти на этом устройстве?'), trn('Данные останутся в вашем аккаунте — войти снова можно через бота.'), trn('Выйти'), async ()=>{
-    try{ await Storage.flush(); }catch(_){} try{ await Auth.getClient().auth.signOut({scope:'local'}); }catch(_){} await LocalDB.clear(); location.reload(); }); return; }
+    try{ await Storage.flush(); }catch(_){} try{ await Auth.getClient().auth.signOut({scope:'local'}); }catch(_){} try{ Object.keys(localStorage).filter(k=>k.startsWith('lw_ava_')).forEach(k=>localStorage.removeItem(k)); }catch(_){} await LocalDB.clear(); location.reload(); }); return; }
   if(b.dataset.install==='open'){ const u = b.dataset.url; try{ Telegram.WebApp.openLink(u, {try_browser: PLATFORM.ios ? 'safari' : 'chrome'}); }catch(_){ try{ Telegram.WebApp.openLink(u); }catch(__){ window.open(u, '_blank'); } } }
   if(b.dataset.install==='hide'){ coach().hideInstall = true; saveCoach(); toast(trn('Кнопка установки — в «Аккаунт» → «Приложение на телефон»')); renderMain(); return; }
   if(b.dataset.install==='prompt' && INSTALL_EVT){ INSTALL_EVT.prompt(); try{ await INSTALL_EVT.userChoice; }catch(_){} INSTALL_EVT = null; renderMain(); } });
@@ -5976,6 +5976,16 @@ function photosCard(uid){
     ${mine?`<div class="muted" style="font-size:12.5px;margin-top:6px">${trn('Видите вы и ваш тренер.')}</div>`:''}
   </div>`;
 }
+// аватар из Telegram через бота: храним на устройстве (data:), обновляем раз в сутки — работает и в установленном приложении
+function avaKey(){ const me = DB.participants && DB.participants[0]; return me ? 'lw_ava_'+me.id : ''; }
+function avaUrl(){ const k = avaKey(); if(!k) return ''; let v = null; try{ v = JSON.parse(localStorage.getItem(k)||'null'); }catch(_){}
+  if(!v || Date.now()-v.t > 864e5) loadAva(); return v && /^data:image\/jpeg;base64,/.test(v.d||'') ? v.d : ''; }
+async function loadAva(){ const k = avaKey(); if(!k || loadAva.busy || isOffline()) return; loadAva.busy = 1;
+  try{ const r = await botCall({action:'avatar'}); if(!r.ok) return; let d = '';
+    if((r.headers.get('content-type')||'').startsWith('image/jpeg')){ const b = await r.blob(); if(b.size < 300000) d = await new Promise(res=>{ const fr = new FileReader(); fr.onload = ()=>res(String(fr.result).replace(/^data:[^;]*;/,'data:image/jpeg;')); fr.onerror = ()=>res(''); fr.readAsDataURL(b); }); }
+    const old = localStorage.getItem(k); localStorage.setItem(k, JSON.stringify({t:Date.now(), d}));
+    if((JSON.parse(old||'{}').d||'') !== d && PROFILE_VIEWS.includes(State.view)) renderMain();
+  }catch(_){ } finally{ loadAva.busy = 0; } }
 async function loadPhotoThumb(id){ if(loadPhotoThumb.q && loadPhotoThumb.q[id]) return; (loadPhotoThumb.q = loadPhotoThumb.q||{})[id] = 1;
   try{ const r = await botCall({action:'photo_get', id}); if(!r.ok) return; PHOTO_URLS[id] = URL.createObjectURL(await r.blob()); if(State.view==='participants') renderMain(); }catch(e){} }
 document.addEventListener('change', e=>{ if(e.target.id==='progPhotoIn' && e.target.files && e.target.files[0]){ addProgressPhoto(e.target.files[0]); e.target.value=''; } });
