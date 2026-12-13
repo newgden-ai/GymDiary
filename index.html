@@ -5209,10 +5209,10 @@ function foodIdx(){
 }
 const foodByName = name => foodIdx().byKey.get(normName(name));
 let FOOD_P = null;
-function loadFood(){ return FOOD_P || (FOOD_P = new Promise((res)=>{ if(window.FOOD_LOADED) return res(); const sc = document.createElement('script'); sc.src = 'food.js';
+function loadFoodDb(){ return FOOD_P || (FOOD_P = new Promise((res)=>{ if(window.FOOD_LOADED) return res(); const sc = document.createElement('script'); sc.src = 'food.js';
   sc.onload = ()=>res(); sc.onerror = ()=>{ FOOD_P = null; res(); }; document.head.appendChild(sc); })); }
 function foodMatches(q){
-  if(!window.FOOD_LOADED) loadFood().then(()=>{ if(window.FOOD_LOADED && State.modal) renderModal(); });
+  if(!window.FOOD_LOADED) loadFoodDb().then(()=>{ if(window.FOOD_LOADED && State.modal) renderModal(); });
   const I = foodIdx(), recent = [], seen = new Set();
   (State.foodRows||[]).filter(r=>r.user_id===foodUid()).reverse().forEach(r=>{ const k = normName(r.name); if(!seen.has(k) && +r.grams>0){ seen.add(k);
     const g = +r.grams/100, cat0 = I.byKey.get(k), al = FOOD_ALIASES[r.name];
@@ -5903,7 +5903,7 @@ setInterval(async ()=>{
 // ===== обновления: и мини-приложение в Telegram, и установленное приложение подхватывают новую версию сами =====
 // Номер сборки совпадает с version.json на сайте. При открытии и при возврате в приложение (не чаще раза в 10 минут)
 // сверяемся; если версия новее — сохраняем данные и перезапускаемся, но только когда не открыто окно (тренировка, ввод).
-const APP_BUILD = '2026-12-13.48';
+const APP_BUILD = '2026-12-13.49';
 let updChecked = 0, updPending = false;
 async function checkUpdate(force){
   if(!force && Date.now() - updChecked < 10*60*1000) return; updChecked = Date.now();
@@ -7780,7 +7780,7 @@ function workoutAdvice(w){
   if(openV==='food' || openV==='stats' || openV==='steps' || (openV==='admin' && isAdmin())){ State.view = openV; if(openV==='stats') State.profTab = 'stats'; }
   rerender();
   loadLinks();
-  setTimeout(()=>{ (window.requestIdleCallback||setTimeout)(()=>loadFood()); }, 4000);   // справочник продуктов — заранее, но не мешая запуску
+  setTimeout(()=>{ (window.requestIdleCallback||setTimeout)(()=>loadFoodDb()); }, 4000);   // справочник продуктов — заранее, но не мешая запуску
   if(IN_APP) setTimeout(nativeSetup, 800);
   // ярлык Chrome на Android, а приложение уже стоит — подсказать убрать лишний значок (один раз)
   else if(PLATFORM.android && PLATFORM.standalone && coach().hasAndroidApp && !coach().pwaHint){ coach().pwaHint = true; saveCoach(); setTimeout(()=>toast(trn('Теперь есть приложение Light Weight — этот значок можно удалить: удержите его → «Удалить»')), 2000); }
