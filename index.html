@@ -400,7 +400,8 @@ body,button,input,select,textarea{font-family:var(--app-font,'Manrope'),-apple-s
 .dp-actions .btn{justify-content:center;height:46px;border-radius:14px;}
 
 /* ===== питание: карусель колец и карточки приёмов пищи ===== */
-.kcar{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:4px;margin:0 0 6px;}
+.kcar{position:relative;display:flex;justify-content:center;align-items:flex-start;margin:0 0 6px;}
+.kcar>.kmini{position:absolute;top:0;z-index:1}.kcar>.kmini:first-child{left:0}.kcar>.kmini:last-child{right:0}
 .kcar>.kmini:first-child{justify-self:start;margin-top:6px}.kcar>.kmini:last-child{justify-self:end;margin-top:6px}
 .kcar .kmini svg{width:46px;height:46px}
 .kcar-c{position:relative}.kc-today{position:absolute;left:50%;top:24%;transform:translateX(-50%);z-index:2;border:0;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:700;background:var(--surface2);color:var(--text);cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.18)}
@@ -802,6 +803,9 @@ body.has-fab .overlay .modal{padding-bottom:96px}
 .ss-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px 6px}.ss-kind{border:0;background:var(--surface);border-radius:10px;padding:6px 8px;font-weight:800;font-size:12.5px;color:var(--text)}
 .ss-grp .ex-card{margin:0}.ss-plus{text-align:center;color:var(--muted);font-weight:800;font-size:13px;line-height:18px}
 .ss-add{width:100%;margin-top:6px;border:1.5px dashed var(--border);background:none;border-radius:12px;padding:9px;color:var(--accent);font-weight:800;font-size:13px}
+.tpl-for{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--muted)}.tpl-for select{flex:1;min-width:0;padding:4px 8px}.tpl-who{display:flex;align-items:center;gap:2px;font-weight:700;margin:10px 0 0}
+.ex-dragging #modalRoot .ex-card{transition:transform .15s ease}.ex-dragging,.ex-dragging *{user-select:none!important;-webkit-user-select:none!important;-webkit-touch-callout:none}
+.ex-card.ex-row,.ex-card .exo-h{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .ex-card.dragging{position:relative;z-index:40;box-shadow:0 14px 30px rgba(0,0,0,.5);transition:none!important;opacity:.96}
 #modalRoot .ex-card{transition:transform .18s ease}
 .undo-toast{display:flex;align-items:center;gap:14px}.undo-toast button{border:0;background:none;color:var(--accent,#E6D3B3);font-weight:800;font-size:14px}
@@ -2688,7 +2692,7 @@ function dayInfo(ds, today, since){
     return {cls:'w', bg, cols:c, fg: lum < 140 ? '#fff' : '#0E1A12', more: pids.length>4 ? pids.length-4 : 0, planned};
   }
   const act = (DB.activity||[]).find(a=>a.date===ds && a.user_id===me);
-  if(act && act.kind!=='none' && act.kind!=='sick' && ((Number(act.steps)||0) >= stepsGoal() || (act.kind && act.kind!=='steps' && act.kind!=='work'))) return {cls:'act', cols:['var(--work,var(--accent))'], op:.4, planned};
+  if(act && act.kind!=='none' && act.kind!=='sick' && (daySteps(me, ds) >= stepsGoal() || (act.kind && act.kind!=='steps' && act.kind!=='work'))) return {cls:'act', cols:['var(--work,var(--accent))'], op:.4, planned};
   if(ds<today && since && ds>=since && !(act && (act.kind==='sick' || Number(act.steps)>0))) return {cls:'none', cols:['var(--cherry,#650E15)'], planned};
   return {cls:'', planned};
 }
@@ -2738,10 +2742,11 @@ window.addEventListener('scroll', calOnScroll, {passive:true}); window.addEventL
 const DAY_SUMS = [['arc','Полукруг'],['rings','Кольца со значками'],['bars','Полосы'],['triple','Тройное кольцо'],['fight','Файтинг'],['marker','Маркер']];
 function daySummary(ds){
   const me = selfParticipantId(), today = dstr(new Date()); if(ds>today) return '';
-  const own = typeof foodUid==='function' && foodUid()===me, L = State.foodLoaded && State.foodLoaded[me];
-  if(own && !(L && L[ds]) && !(State.sumReq||{})[ds]){ (State.sumReq = State.sumReq||{})[ds] = 1; loadFood(ds); }
+  const L = State.foodLoaded && State.foodLoaded[me];
+  if(!(L && L[ds]) && !(State.sumReq||{})[ds]){ (State.sumReq = State.sumReq||{})[ds] = 1; loadFood(ds, me); }
+  refreshToday();
   const rows = (State.foodRows||[]).filter(r=>r.user_id===me && r.date===ds), n = foodNorm(me), act = (DB.activity||[]).find(a=>a.date===ds && a.user_id===me);
-  const K = {v: Math.round(sumFood(rows.filter(r=>!isWater(r))).kcal), n: n && n.kcal || 0}, W = {v: rows.filter(isWater).reduce((a,r)=>a+(+r.grams||0),0), n: waterNorm(me, ds).ml}, S = {v: Number(act && act.steps)||0, n: stepsGoal()};
+  const K = {v: Math.round(sumFood(rows.filter(r=>!isWater(r))).kcal), n: n && n.kcal || 0}, W = {v: rows.filter(isWater).reduce((a,r)=>a+(+r.grams||0),0), n: waterNorm(me, ds).ml}, S = {v: daySteps(me, ds), n: stepsGoal()};
   const items = [{k:'kcal', ic:'fire', col:'var(--accent)', l:trn('Калории'), v:K.v, n:K.n, t:`${nf(K.v)}${K.n?' / '+nf(K.n):''} ${trn('ккал')}`},
     {k:'water', ic:'drop', col:'var(--water)', l:trn('Вода'), v:W.v, n:W.n, t:`${ltr(W.v)} / ${ltr(W.n)} ${trn('л')}`},
     {k:'steps', ic:'steps', col:'var(--success,#4caf50)', l:trn('Шаги'), v:S.v, n:S.n, t:`${nf(S.v)} / ${nf(S.n)}`}].map(x=>({...x, p: x.n ? Math.min(1, x.v/x.n) : 0}));
@@ -2870,7 +2875,7 @@ function openWorkoutModal(opts){
   } else if(opts.templateId){
     const t = DB.templates.find(x=>x.id===opts.templateId);
     w = {id:Storage.uid(), date:opts.date||dstr(new Date()), time:nowTimeFor(opts.date), duration:'', name:t.name,
-      participantId:(DB.participants[0]||{}).id, type:'strength', blocks:templatePlaceholders(t.blocks),
+      participantId:opts.participantId||(DB.participants[0]||{}).id, type:'strength', blocks:templatePlaceholders(t.blocks),
       notes:'', result:'', recurringId:null};
   } else {
     w = {id:Storage.uid(), date:opts.date||dstr(new Date()), time:nowTimeFor(opts.date), duration:'', name:'',
@@ -2908,8 +2913,16 @@ function exTouch(w, ex){
   let other = false; (w.blocks||[]).forEach(b=>(b.exercises||[]).forEach(e=>{ if(e!==ex && State.exOpen.has(e)) other = true; }));
   if(!other && State.exOpen.has(ex)) return;
   const act = document.activeElement, ds = act && act.dataset && act.dataset.set;
+  // поле, в котором сейчас печатают, не сворачиваем и оставляем под пальцем (иначе после первой цифры подход схлопывался, а экран уезжал вниз)
+  let y0 = null, val = null, cur = null;
+  if(ds){ const p = ds.split('.'); State.openSets = State.openSets||{}; State.openSets[setKey(w,+p[0],+p[1],+p[2])] = true;
+    y0 = act.getBoundingClientRect().top; val = act.value; try{ cur = act.selectionStart; }catch(_){} }
   State.exOpen = new WeakSet([ex]); renderModalKeep();
-  if(ds){ const el = document.querySelector(`#modalRoot [data-set="${ds}"]`); if(el){ el.focus(); try{ const n = el.value.length; el.setSelectionRange(n, n); }catch(_){} } }
+  if(ds){ const el = document.querySelector(`#modalRoot [data-set="${ds}"]`); if(el){
+    if(val!=null && el.value!==val) el.value = val;
+    const o = document.querySelector('#modalRoot .overlay'); if(o && y0!=null) o.scrollTop += el.getBoundingClientRect().top - y0;
+    try{ el.focus({preventScroll:true}); }catch(_){ el.focus(); }
+    try{ const n = cur!=null ? cur : el.value.length; el.setSelectionRange(n, n); }catch(_){} } }
 }
 const exFlatNo = (w, bi, ei) => { let n = 0; for(let i=0;i<bi;i++) n += (w.blocks[i].exercises||[]).length; return n + ei + 1; };
 // «Назад»/закрыть: всегда ровно на один шаг — во вложенном окне (выбор упражнения, справка, шаблон, подтверждение)
@@ -2980,13 +2993,16 @@ function renderModal(){
   const root = document.getElementById('modalRoot');
   syncBackButton();
   const ov = root.querySelector('.overlay'), prevKind = root.dataset.kind, prevScroll = ov ? ov.scrollTop : 0;
+  // поле под пальцем остаётся на том же месте экрана, даже если выше что-то свернулось или развернулось
+  const ae = document.activeElement, aKey = ae && root.contains(ae) && ae.dataset && ae.dataset.set, aTop = aKey ? ae.getBoundingClientRect().top : null;
   if(prevKind==='workout' && State.modal && State.modal.kind!=='workout') State.workoutScroll = prevScroll;   // ушли в выбор упражнения — запомним место
   if(!State.modal){ root.innerHTML=''; root.dataset.kind=''; return; }
   if(State.modal.kind==='workout') autosaveWorkout();
   renderModalInner(root);
   root.dataset.kind = State.modal.kind;
   const nov = root.querySelector('.overlay');
-  if(nov){ if(prevKind===State.modal.kind) nov.scrollTop = prevScroll;
+  if(nov){ if(prevKind===State.modal.kind){ nov.scrollTop = prevScroll;
+      if(aKey){ const el = root.querySelector(`[data-set="${aKey}"]`); if(el && aTop!=null) nov.scrollTop += el.getBoundingClientRect().top - aTop; } }
     else if(State.modal.kind==='workout' && prevKind==='exercisePicker' && State.workoutScroll!=null) nov.scrollTop = State.workoutScroll; }
 }
 function syncBackButton(){
@@ -3405,6 +3421,7 @@ function renderSaveTemplateModal(){
   return `<div class="overlay" data-close-overlay="1"><div class="modal" data-stop style="max-width:380px">
     <h2>Сохранить как шаблон</h2>
     <div class="field"><label>Название шаблона</label><input type="text" id="tplName" value="${esc(State.modal.suggestedName||'')}"></div>
+    ${myTraineeIds().length ? `<div class="field"><label>${trn('Для кого')}</label><select id="tplFor">${traineeOpts(State.modal.forId||'')}</select></div>` : ''}
     <div class="row" style="justify-content:flex-end">
       <button class="btn ghost" data-close-modal="1">Отмена</button>
       <button class="btn primary" data-confirm-template="1">Сохранить</button>
@@ -3440,25 +3457,52 @@ function undoToast(msg, undo){
 }
 // перетаскивание упражнения за ⠿: можно вставить между карточками, внутрь суперсета или вынуть из него
 (function(){
-  let drag = null;
+  // перетаскивание упражнений: сразу — за ⠿; или долгим нажатием (0,35 с) на само упражнение.
+  // Позиции карточек запоминаем в начале (без учёта сдвигов), у краёв экрана список сам прокручивается.
+  let drag = null, press = null, eatClick = false;
+  const ovEl = () => document.querySelector('#modalRoot .overlay');
+  function start(card, k, y, id){
+    const cards = [...document.querySelectorAll('#modalRoot .ex-card')], ov = ovEl();
+    const st0 = ov ? ov.scrollTop : 0;
+    drag = {k, card, y0:y, y, cards, h:card.getBoundingClientRect().height, idx:cards.indexOf(card), to:cards.indexOf(card), id, st0,
+      mids: cards.map(c=>{ const r = c.getBoundingClientRect(); return r.top + r.height/2 + st0; })};
+    card.classList.add('dragging'); document.body.classList.add('ex-dragging');
+    try{ navigator.vibrate && navigator.vibrate(15); }catch(_){}
+    const tick = ()=>{ if(!drag) return; const o = ovEl(); if(o){ const v = drag.y < 90 ? -Math.ceil((90-drag.y)/6) : drag.y > innerHeight-90 ? Math.ceil((drag.y-innerHeight+90)/6) : 0; if(v){ o.scrollTop += v; move(); } } drag.raf = requestAnimationFrame(tick); };
+    drag.raf = requestAnimationFrame(tick);
+  }
+  function move(){
+    const d = drag, o = ovEl(), sc = o ? o.scrollTop : 0;
+    const dy = d.y - d.y0 + (sc - d.st0); d.card.style.transform = `translateY(${dy}px)`;
+    const y = d.y + sc; let to = d.cards.length;
+    for(let i=0;i<d.cards.length;i++){ if(i===d.idx) continue; if(y < d.mids[i]){ to = i; break; } }
+    d.to = to; d.cards.forEach((c,i)=>{ if(i===d.idx) return; c.style.transform = (i>=to && i<d.idx) ? `translateY(${d.h+8}px)` : (i<to && i>d.idx) ? `translateY(${-d.h-8}px)` : ''; });
+  }
   document.addEventListener('pointerdown', e=>{
-    const h = e.target.closest && e.target.closest('#modalRoot [data-drag]'); if(!h || !State.modal || State.modal.kind!=='workout') return;
-    e.preventDefault(); const card = h.closest('.ex-card'); if(!card) return;
-    const cards = [...document.querySelectorAll('#modalRoot .ex-card')], r = card.getBoundingClientRect();
-    drag = {k:h.dataset.drag, card, y0:e.clientY, cards, h:r.height, idx:cards.indexOf(card), to:cards.indexOf(card), id:e.pointerId};
-    card.classList.add('dragging'); try{ h.setPointerCapture(e.pointerId); }catch(_){}
+    if(!State.modal || State.modal.kind!=='workout' || drag) return;
+    const h = e.target.closest && e.target.closest('#modalRoot [data-drag]');
+    if(h){ e.preventDefault(); const card = h.closest('.ex-card'); if(card){ start(card, h.dataset.drag, e.clientY, e.pointerId); try{ h.setPointerCapture(e.pointerId); }catch(_){} } return; }
+    // долгое нажатие на свёрнутое упражнение или заголовок открытого (не на кнопках и полях)
+    const zone = e.target.closest && e.target.closest('#modalRoot .ex-row, #modalRoot .exo-h');
+    if(!zone || e.target.closest('button:not([data-ex-tog]),input,select,textarea,[data-ex-menu]')) return;
+    const card = zone.closest('.ex-card'), dh = card && card.querySelector('[data-drag]'); if(!dh) return;
+    press = {x:e.clientX, y:e.clientY, id:e.pointerId, t:setTimeout(()=>{ if(press){ start(card, dh.dataset.drag, press.y, press.id); press = null; eatClick = true; } }, 350)};
   });
   document.addEventListener('pointermove', e=>{
-    if(!drag || e.pointerId!==drag.id) return; e.preventDefault();
-    const dy = e.clientY - drag.y0; drag.card.style.transform = `translateY(${dy}px)`;
-    const y = e.clientY; let to = drag.cards.length;
-    for(let i=0;i<drag.cards.length;i++){ if(drag.cards[i]===drag.card) continue; const r = drag.cards[i].getBoundingClientRect(); if(y < r.top + r.height/2){ to = i; break; } }
-    drag.to = to; drag.cards.forEach((c,i)=>{ if(c===drag.card) return; c.style.transform = (i>=to && i<drag.idx) ? `translateY(${drag.h+8}px)` : (i<to && i>drag.idx) ? `translateY(${-drag.h-8}px)` : ''; });
-    const ov = document.querySelector('#modalRoot .overlay'); if(ov){ if(y < 70) ov.scrollTop -= 12; else if(y > innerHeight-70) ov.scrollTop += 12; }
+    if(press && e.pointerId===press.id && Math.hypot(e.clientX-press.x, e.clientY-press.y) > 8){ clearTimeout(press.t); press = null; }
+    if(!drag || e.pointerId!==drag.id) return; e.preventDefault(); drag.y = e.clientY; move();
   }, {passive:false});
+  // пока тащим — страница не прокручивается пальцем (иначе браузер забирает жест и перетаскивание обрывается)
+  document.addEventListener('touchmove', e=>{ if(drag) e.preventDefault(); }, {passive:false});
+  document.addEventListener('contextmenu', e=>{ if(drag || press) e.preventDefault(); });
+  document.addEventListener('click', e=>{ if(eatClick){ eatClick = false; e.stopPropagation(); e.preventDefault(); } }, true);
   const end = e=>{
+    if(press && (e.pointerId===undefined || e.pointerId===press.id)){ clearTimeout(press.t); press = null; }
     if(!drag || (e.pointerId!==undefined && e.pointerId!==drag.id)) return;
-    const d = drag; drag = null; d.cards.forEach(c=>{ c.style.transform = ''; c.classList.remove('dragging'); });
+    if(e.type==='pointercancel' && drag.cancelOk!==true){ /* браузер забрал жест — завершаем там, где отпустили */ }
+    const d = drag; drag = null; cancelAnimationFrame(d.raf); document.body.classList.remove('ex-dragging');
+    d.cards.forEach(c=>{ c.style.transform = ''; c.classList.remove('dragging'); });
+    setTimeout(()=>{ eatClick = false; }, 400);
     if(d.to===d.idx || d.to===d.idx+1) return;
     const m = State.modal; if(!m || m.kind!=='workout') return; const w = m.w;
     const flat = []; w.blocks.forEach((b,bi)=>b.exercises.forEach((ex,ei)=>flat.push({ex, b})));
@@ -3534,7 +3578,7 @@ function handleModalClick(e, ds){
     if(ds.step!==undefined){ const p = ds.step.split('.'); stepSet(p.slice(0,3).join('.'), p[3], +p[4]); exTouch(w, w.blocks[+p[0]].exercises[+p[1]]); return true; }
     if(ds.setDone!==undefined){ const p = ds.setDone.split('.'); doneSet(ds.setDone); exTouch(w, (w.blocks[+p[0]]||{exercises:[]}).exercises[+p[1]]); return true; }
     if(ds.setOpen!==undefined){ const [bi,ei,si] = ds.setOpen.split('.'); const k = setKey(modal.w,bi,ei,si); State.openSets = State.openSets||{}; State.openSets[k] = !State.openSets[k]; modal.curSet = ds.setOpen; renderModalKeep(); return true; }
-    if(ds.saveAsTemplate!==undefined){ autosaveWorkout(); State.modal={kind:'saveTemplate', suggestedName:w.name, sourceBlocks:w.blocks, back:modal}; renderModal(); return true; }
+    if(ds.saveAsTemplate!==undefined){ autosaveWorkout(); State.modal={kind:'saveTemplate', suggestedName:w.name, sourceBlocks:w.blocks, forId: w.participantId!==selfParticipantId() ? w.participantId : '', back:modal}; renderModal(); return true; }
     if(ds.deleteWorkout!==undefined){
       State.modal={kind:'confirmDelete', title:'Удалить тренировку?', text:'Это действие нельзя отменить.', back:modal, onYes:()=>{
         if(w.recurringId){ State.modal={kind:'recurEdit', mode:'delete', w}; renderModal(); return; }
@@ -3592,7 +3636,9 @@ function handleModalClick(e, ds){
   } else if(modal.kind==='saveTemplate'){
     if(ds.confirmTemplate!==undefined){
       const name = document.getElementById('tplName').value.trim() || 'Без названия';
-      DB.templates.push({id:Storage.uid(), ownerId:selfParticipantId(), name, blocks: JSON.parse(JSON.stringify(modal.sourceBlocks))});
+      const tid = Storage.uid(), fsel = document.getElementById('tplFor');
+      DB.templates.push({id:tid, ownerId:selfParticipantId(), name, blocks: JSON.parse(JSON.stringify(modal.sourceBlocks))});
+      setTplFor(tid, fsel ? fsel.value : (modal.forId||''));
       Storage.save(); closeModal(); toast('Шаблон сохранён'); if(State.view==='templates') rerender();
       return true;
     }
@@ -3928,6 +3974,15 @@ function viewHistory(){
 }
 
 /* ===================== TEMPLATES VIEW ===================== */
+// для кого шаблон: тренер сохраняет тренировку подопечного — шаблон сразу «для него» (хранится в настройках тренера, без изменений базы)
+function tplForOf(t){ if(!t) return ''; const me = selfParticipantId(); const f = (coach().tplFor||{})[t.id];
+  if(f && f!==me && DB.participants.some(p=>p.id===f)) return f;
+  if(t.ownerId && t.ownerId!==me && (DB.trainerLinks||[]).some(l=>l.trainer_id===me && l.trainee_id===t.ownerId && l.active!==false)) return t.ownerId;   // шаблон самого подопечного
+  return ''; }
+function setTplFor(tid, pid){ const c = coach(); c.tplFor = c.tplFor || {}; if(pid && pid!==selfParticipantId()) c.tplFor[tid] = pid; else delete c.tplFor[tid];
+  Object.keys(c.tplFor).forEach(k=>{ if(!DB.templates.some(t=>t.id===k)) delete c.tplFor[k]; }); saveCoach(); }
+function traineeOpts(sel){ const me = selfParticipantId(); const ids = [...new Set((DB.trainerLinks||[]).filter(l=>l.trainer_id===me && l.active!==false && (l.status||'accepted')==='accepted').map(l=>l.trainee_id))];
+  const P = id => DB.participants.find(p=>p.id===id); return [`<option value="">${trn('Для себя')}</option>`].concat(ids.filter(P).map(id=>`<option value="${id}" ${id===sel?'selected':''}>${esc(P(id).name)}</option>`)).join(''); }
 function templateCard(t){
   const exCount = t.blocks.reduce((a,b)=>a+b.exercises.length,0);
   const mine = t.ownerId===selfParticipantId();
@@ -3936,6 +3991,7 @@ function templateCard(t){
     <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b style="min-width:0;overflow-wrap:anywhere">${esc(t.ownerId?t.name:t.name.split(' · ').slice(2).join(' · ')||t.name)}</b>
       ${canEdit?`<button class="btn sm ghost del-link" data-delete-template="${t.id}">Удалить</button>`:''}</div>
     <div class="muted">${t.blocks.length} блок(ов), ${exCount} упражнений${!mine?` · ${t.ownerId?('автор: '+esc(t.authorName||'участник')):'базовая программа'}`:''}</div>
+    ${mine && myTraineeIds().length ? `<label class="tpl-for">${trn('Для')}: <select data-tpl-for="${t.id}">${traineeOpts(tplForOf(t))}</select></label>` : ''}
     <div class="row" style="margin-top:8px;flex-wrap:wrap">
       <button class="btn sm primary" data-use-template="${t.id}">Создать тренировку</button>
       <button class="btn sm play-btn" data-gm="tpl" data-id="${t.id}" title="Начать тренировку по шаблону в минималистичном режиме">${PLAY_ICO}</button>
@@ -3950,8 +4006,8 @@ function viewTemplates(){
   const me = selfParticipantId();
   const traineeIds = new Set((DB.trainerLinks||[]).filter(l=>l.trainer_id===me && l.active!==false && (l.status||'accepted')==='accepted').map(l=>l.trainee_id));
   const friendIds = new Set((DB.friends||[]).filter(f=>f.status==='accepted').map(f=>f.other_id));
-  const mine = DB.templates.filter(t=>t.ownerId===me);
-  const trainees = DB.templates.filter(t=>t.ownerId && t.ownerId!==me && traineeIds.has(t.ownerId));
+  const mine = DB.templates.filter(t=>t.ownerId===me && !tplForOf(t));
+  const trainees = DB.templates.filter(t=>(t.ownerId===me && tplForOf(t)) || (t.ownerId && t.ownerId!==me && traineeIds.has(t.ownerId)));
   const friends = DB.templates.filter(t=>t.ownerId && t.ownerId!==me && !traineeIds.has(t.ownerId) && friendIds.has(t.ownerId));
   const shared = DB.templates.filter(t=>t.ownerId && t.ownerId!==me && !traineeIds.has(t.ownerId) && !friendIds.has(t.ownerId));
   const base = DB.templates.filter(t=>!t.ownerId).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
@@ -3959,8 +4015,10 @@ function viewTemplates(){
   const groups = {}; base.forEach(t=>{ const g=(t.name.split(' · ')[1]||'Другое'); (groups[g]=groups[g]||[]).push(t); });
   const grid = list => `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:8px 0 14px">${list.map(templateCard).join('')}</div>`;
   // раздел: свёрнут по умолчанию (кроме «Моих»), состояние запоминается (data-fold)
+  const byWho = list => { const g = {}; list.forEach(t=>{ const k = tplForOf(t); (g[k]=g[k]||[]).push(t); });
+    return Object.keys(g).map(k=>{ const p = DB.participants.find(x=>x.id===k); return `<div class="tpl-who">${p?uAva(p.id,p.name,p.color,'sm')+esc(p.name):''}</div>${grid(g[k])}`; }).join(''); };
   const sec = (key, title, list, empty, openDef) => { const f = (State.fold||{})['t_'+key]; const open = f===undefined ? openDef : f;
-    return `<details class="tpl-sec" data-fold="t_${key}" ${open?'open':''}><summary><b>${title}</b> <span class="muted">${list.length}</span></summary>${list.length ? grid(list) : `<div class="muted" style="margin:6px 0 14px">${empty}</div>`}</details>`; };
+    return `<details class="tpl-sec" data-fold="t_${key}" ${open?'open':''}><summary><b>${title}</b> <span class="muted">${list.length}</span></summary>${list.length ? (key==='trainees' ? byWho(list) : grid(list)) : `<div class="muted" style="margin:6px 0 14px">${empty}</div>`}</details>`; };
   return `${backTo()}<div class="topbar"><h2>Шаблоны</h2><button class="btn" data-import-templates="1">Импорт</button></div>
   ${programsCard()}
   ${sec('mine', trn('Мои шаблоны'), mine, trn('Пока нет шаблонов. Сохраните тренировку как шаблон или импортируйте.'), true)}
@@ -4603,10 +4661,42 @@ const STEPS_APK = 'https://github.com/newgden-ai/GymDiary/releases/download/step
 // ===== update41: вкладка «Шаги» — одна и та же в приложении Android (живой шагомер), на iPhone и в Telegram =====
 function nativeState(){ try{ return window.LWNative ? JSON.parse(LWNative.state()) : null; }catch(e){ return null; } }
 const IN_APP = !!window.LWNative;
+// одни и те же шаги везде (календарь, сводка дня, вкладка «Шаги»): запись дня + живой счёт этого телефона (Android-приложение)
+function daySteps(pid, ds){
+  const a = (DB.activity||[]).find(x=>x.user_id===pid && x.date===ds); let v = Number(a && a.steps)||0;
+  if(pid===selfParticipantId() && ds===dstr(new Date())){ const N = typeof nativeState==='function' ? nativeState() : null; if(N && N.enabled) v = Math.max(v, Number(N.account)||0); }
+  return v;
+}
+// свежие шаги и еда за сегодня/вчера с сервера: шаги приходят с телефонов в фоне, еду могут добавить на другом устройстве
+let todayAt = 0;
+async function refreshToday(force){
+  const c = Auth.getClient(), me = selfParticipantId();
+  if(!c || !me || isOffline() || (!force && Date.now()-todayAt < 120000)) return; todayAt = Date.now();
+  const from = dstr(new Date(Date.now()-864e5));
+  try{
+    const [a, f] = await Promise.all([ c.from('daily_activity').select('*').eq('user_id', me).gte('date', from),
+      State.foodLoaded && State.foodLoaded[me] ? c.from('food_log').select('*').eq('user_id', me).gte('date', from).order('created_at') : Promise.resolve({data:null}) ]);
+    let ch = false; DB.activity = DB.activity || [];
+    if(a && !a.error && a.data) for(const r of a.data){
+      const i = DB.activity.findIndex(x=>x.user_id===me && x.date===r.date), o = i>=0 ? DB.activity[i] : null;
+      if(!o || +o.steps!==+r.steps || +(o.floors||0)!==+(r.floors||0) || o.kind!==r.kind){ ch = true; if(i>=0) DB.activity[i] = {...o, ...r}; else DB.activity.push(r); }
+    }
+    if(f && !f.error && f.data){
+      const ids = new Set(f.data.map(r=>r.id)), mine = r=>r.user_id===me && r.date>=from;
+      const fresh = (State.foodRows||[]).filter(r=>mine(r) && !ids.has(r.id) && Date.now()-Date.parse(r.created_at||0) < 60000);   // только что добавленное — не трогаем
+      const sig = x=>x.map(r=>r.id+':'+r.grams+':'+r.meal).sort().join('|');
+      const next = f.data.concat(fresh);
+      if(sig((State.foodRows||[]).filter(mine)) !== sig(next)){ ch = true; State.foodRows = (State.foodRows||[]).filter(r=>!mine(r)).concat(next); }
+    }
+    if(ch && !State.modal && ['calendar','food','steps','stats'].includes(State.view)) renderMain();
+  }catch(_){ }
+}
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') setTimeout(()=>refreshToday(true), 800); });
+setInterval(()=>{ if(document.visibilityState==='visible' && ['calendar','food','steps'].includes(State.view)) refreshToday(); }, 180000);
 function stepsDayMap(pid){ const m = {}; (DB.activity||[]).filter(a=>a.user_id===pid).forEach(a=>{ m[a.date] = {steps:Number(a.steps)||0, floors:Number(a.floors)||0}; }); return m; }
 function viewSteps(){
   const me = selfParticipantId(), N = nativeState(), goal = stepsGoal(), td = dstr(new Date()), map = stepsDayMap(me);
-  const today = Math.max(N && N.enabled ? (N.account||0) : 0, (map[td]||{}).steps||0);
+  const today = daySteps(me, td); refreshToday();
   const week = []; for(let i=6;i>=0;i--){ const d = dstr(new Date(Date.now()-i*864e5)); week.push({d, v: i===0 ? today : (map[d]||{}).steps||0}); }
   let streak = 0; for(let i = today>=goal ? 0 : 1; i<400; i++){ const d = dstr(new Date(Date.now()-i*864e5)); if(((i===0?today:(map[d]||{}).steps)||0) >= goal) streak++; else break; }
   const met = week.filter(x=>x.v>=goal).length, pct = Math.min(100, Math.round(today/goal*100)), mx = Math.max(goal*1.1, ...week.map(x=>x.v));
@@ -4656,7 +4746,7 @@ document.addEventListener('click', async e=>{
 // мост из приложения: назад, открыть вкладку, вернулись в приложение, шагомер включён, пульс
 window.lwBack = () => goBack();
 window.lwOpen = v => { if(['steps','food','calendar','stats'].includes(v)){ State.modal = null; State.view = v; renderModal(); rerender(); } };
-window.lwStepsChanged = () => { if(State.view==='steps') rerender(); };
+window.lwStepsChanged = () => { if((State.view==='steps' || State.view==='calendar') && !State.modal) rerender(); };
 window.lwResume = () => { if(window.LWNative){ try{ LWNative.sendNow(); }catch(e){} } if(State.view==='steps') setTimeout(()=>{ if(State.view==='steps' && !State.modal) rerender(); }, 2500); };
 window.lwHr = d => { State.hr = d; if(State.view==='steps') rerender(); };
 // приложение: ключ шагомера создаётся сам (свой на каждый телефон), вопрос «Считать шаги?» — один раз
@@ -4995,8 +5085,8 @@ function dayScore(s, n, drunk, wNorm){
 const sumFood = rows => rows.reduce((a,r)=>({kcal:a.kcal+(+r.kcal||0), p:a.p+(+r.protein||0), f:a.f+(+r.fat||0), c:a.c+(+r.carbs||0)}), {kcal:0,p:0,f:0,c:0});
 
 // дневник: сразу последние 60 дней (для недельного графика и «недавних»), более ранние даты — по запросу
-async function loadFood(date){
-  const c = Auth.getClient(), uid = foodUid();
+async function loadFood(date, who){
+  const c = Auth.getClient(), uid = who || foodUid();
   State.foodLoaded = State.foodLoaded || {}; State.foodRows = State.foodRows || [];
   let q = c.from('food_log').select('*').eq('user_id', uid);
   if(!State.foodLoaded[uid]){
@@ -5941,7 +6031,7 @@ setInterval(async ()=>{
 // ===== обновления: и мини-приложение в Telegram, и установленное приложение подхватывают новую версию сами =====
 // Номер сборки совпадает с version.json на сайте. При открытии и при возврате в приложение (не чаще раза в 10 минут)
 // сверяемся; если версия новее — сохраняем данные и перезапускаемся, но только когда не открыто окно (тренировка, ввод).
-const APP_BUILD = '2026-12-13.52';
+const APP_BUILD = '2026-12-20.55';
 let updChecked = 0, updPending = false;
 async function checkUpdate(force){
   if(!force && Date.now() - updChecked < 10*60*1000) return; updChecked = Date.now();
@@ -6040,6 +6130,7 @@ async function loadAvas(){
 }
 async function loadPhotoThumb(id){ if(loadPhotoThumb.q && loadPhotoThumb.q[id]) return; (loadPhotoThumb.q = loadPhotoThumb.q||{})[id] = 1;
   try{ const r = await botCall({action:'photo_get', id}); if(!r.ok) return; PHOTO_URLS[id] = URL.createObjectURL(await r.blob()); if(State.view==='participants') renderMain(); }catch(e){} }
+document.addEventListener('change', e=>{ const sel = e.target.closest && e.target.closest('#main [data-tpl-for]'); if(sel){ setTplFor(sel.dataset.tplFor, sel.value); renderMain(); } });
 document.addEventListener('change', e=>{ if(e.target.id==='progPhotoIn' && e.target.files && e.target.files[0]){ addProgressPhoto(e.target.files[0]); e.target.value=''; } });
 document.addEventListener('click', e=>{ const t = e.target.closest('[data-photo-open],[data-photo-del]'); if(!t) return;
   if(t.dataset.photoOpen){ const p = (State.photos||[]).find(x=>x.id===t.dataset.photoOpen); if(!p) return; State.modal = {kind:'photo', p}; renderModal(); }
@@ -6726,7 +6817,7 @@ function handleMainClick(e, ds){
     DB.workouts.push(copy); Storage.save();
     openWorkoutModal({workoutId:copy.id}); return true;
   }
-  if(ds.useTemplate!==undefined){ const d0 = State.calSel && State.calSel>=dstr(new Date()) ? State.calSel : dstr(new Date()); openWorkoutModal({templateId:ds.useTemplate, date:d0}); return true; }
+  if(ds.useTemplate!==undefined){ const d0 = State.calSel && State.calSel>=dstr(new Date()) ? State.calSel : dstr(new Date()); openWorkoutModal({templateId:ds.useTemplate, date:d0, participantId: tplForOf(DB.templates.find(x=>x.id===ds.useTemplate))||undefined}); return true; }
   if(ds.deleteTemplate!==undefined){
     const id=ds.deleteTemplate, t=DB.templates.find(x=>x.id===id);
     askConfirm('Удалить шаблон?','«'+t.name+'» будет удалён'+(t.isPublic?' у всех пользователей':'')+'. Созданные из него тренировки останутся.','Да, удалить', ()=>{
@@ -6906,13 +6997,15 @@ function handleMainChange(e, ds){
   if(ds.statsParticipant!==undefined){ State.statsParticipant=e.target.value; renderMain(); return true; }
   if(ds.statsPeriod!==undefined){ State.statsPeriod=e.target.value; renderMain(); return true; }
   if(ds.ui!==undefined){ const c = coach(), v = e.target.value; if(ds.ui==='font') c.font = v; if(ds.ui==='size') c.textSize = v; if(ds.ui==='mark') c.dayMark = v; if(ds.ui==='rest') c.restAnim = v; saveCoach(); applyUi(); renderMain(); return true; }
-  if(ds.coachSteps!==undefined){ const v = parseInt(e.target.value,10); const c = coach(); c.stepsGoal = v>=1000 && v<=50000 ? v : null; saveCoach(); toast(TT('Норма шагов: {n}', {n:fmtNum(stepsGoal())})); return true; }
+  if(ds.coachSteps!==undefined){ const v = parseInt(e.target.value,10); const c = coach(); c.stepsGoal = v>=1000 && v<=50000 ? v : null;
+    clearTimeout(State.stepsGoalT); State.stepsGoalT = setTimeout(()=>{ saveCoach(); toast(TT('Норма шагов: {n}', {n:fmtNum(stepsGoal())})); }, 900); return true; }
   if(ds.setting!==undefined){
     const key = ds.setting; const val = e.target.value;
     DB.settings[key] = (key==='restDefault') ? Number(val) : val;
     Storage.save();
     if(key==='theme') applyTheme();
     if(key==='restDefault' && !timerRunning) timerLeft = Number(val)||120;
+    if(e.target.tagName==='INPUT' && e.target.type==='text') return true;   // число печатают — экран не перерисовываем (курсор не слетает)
     preserveFocusAndRerender(renderMain); return true;
   }
   if(e.target.id==='pdMemTerm'){ document.getElementById('pdMemEndWrap').classList.toggle('hidden', e.target.value!=='custom'); return true; }
@@ -7116,9 +7209,9 @@ function nextProgramDayRaw(){
   return P.days[(titles.indexOf(last.name)+1) % P.days.length];
 }
 // новая тренировка на сегодня (из программы или шаблона): сразу в дневнике как «не завершена»
-function newGuidedWorkout(name, blocks){
+function newGuidedWorkout(name, blocks, pid){
   const now = new Date();
-  const w = {id:Storage.uid(), date:dstr(now), time:'', duration:'', name, participantId:selfParticipantId(), type:'strength', blocks, notes:'', result:'', status:'planned', bodyWeight:''};
+  const w = {id:Storage.uid(), date:dstr(now), time:'', duration:'', name, participantId:pid||selfParticipantId(), type:'strength', blocks, notes:'', result:'', status:'planned', bodyWeight:''};
   DB.workouts.push(w); Storage.save(); return w;
 }
 function programBlocks(day){
@@ -7374,7 +7467,7 @@ function guidedClick(a, el){
   if(a==='tpl'){ const t = DB.templates.find(x=>x.id===el.dataset.id); if(!t) return;
     const blocks = templatePlaceholders(t.blocks).map(b=>({...b, id:Storage.uid()}));
     if(!blocks.some(b=>(b.exercises||[]).length)){ toast('В шаблоне нет упражнений'); return; }
-    State.modal = null; startGuided(newGuidedWorkout(t.ownerId ? t.name : t.name.split(' · ').slice(2).join(' · ')||t.name, blocks)); return; }
+    State.modal = null; startGuided(newGuidedWorkout(t.ownerId ? t.name : t.name.split(' · ').slice(2).join(' · ')||t.name, blocks, tplForOf(t))); return; }
   if(a==='go'){ const mm = State.modal; if(!mm || mm.kind!=='workout') return; const w = mm.w;
     if(!(w.blocks||[]).some(b=>(b.exercises||[]).length)){ toast('Добавьте в тренировку упражнения'); return; }
     autosaveWorkout(); if(!DB.workouts.some(x=>x.id===w.id)) DB.workouts.push(w); startGuided(w); return; }
