@@ -25,10 +25,13 @@ final class Sender {
     static JSONObject last;
 
     /** @return HTTP-код ответа, 0 — нет сети. */
-    static int send(Context c, String token, String date, int steps) {
+    static int send(Context c, String token, String date, int steps) { return send(c, token, date, steps, false); }
+
+    static int send(Context c, String token, String date, int steps, boolean fix) {
         try {
             JSONObject b = new JSONObject();
             b.put("action", "steps");
+            if (fix) b.put("fix", true);   // человек сам исправил число — сервер ставит его, а не большее
             b.put("token", token);
             b.put("steps", steps);
             b.put("date", date);
@@ -146,8 +149,10 @@ final class Sender {
         int steps = StepStore.effective(c);
         long now = System.currentTimeMillis();
         boolean changed = steps != p.getInt("sentSteps", -1) || !StepStore.today().equals(p.getString("sentDay", ""));
-        if (!force && (!changed || now - p.getLong("sentAt", 0) < 30 * 60_000L)) return;
-        int code = send(c, token, StepStore.today(), steps);
+        boolean fix = p.getBoolean("fixPend", false) && StepStore.today().equals(p.getString("fixDay", ""));
+        if (!force && !fix && (!changed || now - p.getLong("sentAt", 0) < 30 * 60_000L)) return;
+        int code = send(c, token, StepStore.today(), steps, fix);
+        if (code == 200 && fix) p.edit().putBoolean("fixPend", false).apply();
         if (code == 200) keep(c, StepStore.today(), steps);
         if (code == 200) p.edit().putInt("sentSteps", steps).putString("sentDay", StepStore.today()).putLong("sentAt", now).apply();
         status(c, code);

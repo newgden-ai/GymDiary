@@ -21,13 +21,61 @@ final class StepStore {
         SharedPreferences.Editor e = p.edit();
         int steps = rollDay(p, e);
         float last = p.getFloat("last", -1f);
+        long now = System.currentTimeMillis();
         if (last >= 0f) {
             float delta = counter - last;
             if (delta < 0f) delta = counter;                 // телефон перезагрузили — счёт датчика начался с нуля
-            if (delta > 0f && delta < 40000f) steps += (int) delta;
+            if (delta > 0f && delta < 200000f) {
+                // update43: служба могла долго спать (ночь, экономия батареи). Датчик отдаёт сумму за весь перерыв —
+                // в «сегодня» идёт только часть после полуночи (по дневным часам 7–23), остальное — во вчера.
+                long lastAt = p.getLong("lastAt", 0);
+                if (lastAt <= 0) lastAt = Math.max(p.getLong("sentAt", 0), p.getLong("jobAt", 0));   // первое чтение после обновления
+                long mid = midnight(now);
+                int add = (int) delta;
+                if (lastAt > 0 && lastAt < mid) {
+                    double all = awake(lastAt, now), td = awake(mid, now);
+                    add = all > 0 ? (int) Math.round(delta * td / all)
+                                  : (int) Math.round(delta * (double) (now - mid) / Math.max(1, now - lastAt));   // весь перерыв ночью — по времени
+                    int yPart = (int) delta - add;
+                    String yd = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date(mid - 3_600_000L));
+                    if (yPart > 0 && yd.equals(p.getString("pendDay", null))) e.putInt("pendSteps", Math.min(200000, p.getInt("pendSteps", 0) + yPart));
+                }
+                steps += Math.min(add, 60000);
+            }
         }
-        e.putFloat("last", counter).putInt("steps", steps).apply();
+        e.putFloat("last", counter).putLong("lastAt", now).putInt("steps", steps).apply();
         return steps;
+    }
+
+    static long midnight(long t) {
+        java.util.Calendar c = java.util.Calendar.getInstance();
+        c.setTimeInMillis(t);
+        c.set(java.util.Calendar.HOUR_OF_DAY, 0); c.set(java.util.Calendar.MINUTE, 0); c.set(java.util.Calendar.SECOND, 0); c.set(java.util.Calendar.MILLISECOND, 0);
+        return c.getTimeInMillis();
+    }
+
+    /** Сколько «дневных» минут (7:00–23:00) между a и b — ночью шагов почти нет. */
+    static double awake(long a, long b) {
+        double m = 0;
+        long d = midnight(a);
+        for (int i = 0; i < 400 && d < b; i++) {
+            java.util.Calendar c = java.util.Calendar.getInstance();
+            c.setTimeInMillis(d); c.add(java.util.Calendar.DAY_OF_MONTH, 1);
+            long next = c.getTimeInMillis();
+            long s = Math.max(a, d + 7 * 3_600_000L), f = Math.min(b, d + 23 * 3_600_000L);
+            if (f > s) m += (f - s) / 60000.0;
+            d = next;
+        }
+        return m;
+    }
+
+    /** Человек сам поправил число за сегодня (в «Шагах» → шестерёнка). Дальше датчик считает от этого числа. */
+    static synchronized void fixToday(Context c, int n) {
+        SharedPreferences p = prefs(c);
+        SharedPreferences.Editor e = p.edit();
+        rollDay(p, e);
+        e.putString("day", today()).putInt("steps", n).putString("fixDay", today())
+         .putInt("acct", n).putInt("acctBase", n).putString("acctDay", today()).putBoolean("fixPend", true).apply();
     }
 
     /** Новый день: вчерашнее число запоминаем для отправки, сегодняшнее — с нуля. */
@@ -65,7 +113,7 @@ final class StepStore {
     static int effective(Context c) {
         int s = steps(c);
         SharedPreferences p = prefs(c);
-        if (p.getBoolean("hcOn", false) && today().equals(p.getString("hcDay", ""))) s = Math.max(s, p.getInt("hc", 0));
+        if (p.getBoolean("hcOn", false) && today().equals(p.getString("hcDay", "")) && !today().equals(p.getString("fixDay", ""))) s = Math.max(s, p.getInt("hc", 0));
         return s;
     }
 

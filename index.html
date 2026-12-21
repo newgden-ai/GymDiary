@@ -4810,6 +4810,7 @@ function viewSteps(){
   const panel = more ? `<div class="card st-more">
       ${N ? `${N.enabled && N.bg===false ? `<button class="st-li st-warn" data-steps-act="bg">${trn('Разрешить работу в фоне')}<small>${trn('иначе телефон может остановить подсчёт шагов. Батарею почти не тратит')}</small></button>` : N.enabled && N.bg ? `<div class="st-li st-ok">✓ ${trn('Работа в фоне разрешена')}</div>` : ''}
         ${N.enabled && N.autostart ? `<button class="st-li" data-steps-act="autostart">${trn('Автозапуск')}<small>${trn('на этом телефоне включите автозапуск для Light Weight — тогда шаги считаются, даже если приложение долго не открывать')}</small></button>` : ''}
+        ${N.enabled && window.LWNative && LWNative.fixToday ? `<button class="st-li" data-steps-act="fix">${trn('Исправить шаги за сегодня')}<small>${trn('если телефон посчитал неверно — введите точное число, дальше счёт пойдёт от него')}</small></button>` : ''}
         ${N.pin!==false?`<button class="st-li" data-steps-act="widget">＋ ${trn('Виджет на рабочий стол')}</button>`:''}
         <button class="st-li" data-steps-act="settings">⚙ ${trn('Настройки шагомера')}<small>${trn('батарея, Health Connect, пульс')}</small></button>
         ${floors>0?`<button class="st-li" data-steps-act="stairs">🪜 ${TT('Сохранить {n} эт. в дневник', {n:floors})}</button>`:''}
@@ -4845,6 +4846,10 @@ document.addEventListener('click', async e=>{
   if(a==='settings' && window.LWNative) LWNative.openSettings();
   if(a==='update' && window.LWNative){ LWNative.update(); toast(trn('Скачиваем обновление…')); }
   if(a==='stairs' && window.LWNative){ LWNative.saveStairs(); toast(trn('Сохранено')); }
+  if(a==='fix' && window.LWNative && LWNative.fixToday){ askText(trn('Сколько шагов сегодня на самом деле?'), daySteps(selfParticipantId(), dstr(new Date())), v=>{ const n = parseInt(String(v||'').replace(/\D/g,''), 10);
+    if(!(n>=0 && n<=100000)){ toast(trn('От 0 до 100 000 шагов')); return; }
+    LWNative.fixToday(n); const r = (DB.activity||[]).find(x=>x.user_id===selfParticipantId() && x.date===dstr(new Date())); if(r) r.steps = n;
+    toast(trn('Сохранено')); rerender(); setTimeout(()=>{ try{ refreshToday(true); }catch(e){} }, 6000); }, true); }
   if(a==='goal'){ askText(trn('Цель шагов в день'), stepsGoal(), v=>{ const n = parseInt(String(v||'').replace(/\D/g,''), 10);
     if(!(n>=1000 && n<=50000)){ toast(trn('Цель — от 1 000 до 50 000 шагов')); return; }
     coach().stepsGoal = n; saveCoach(); if(window.LWNative) LWNative.setGoal(n); rerender(); }, true); }
@@ -6205,7 +6210,7 @@ setInterval(async ()=>{
 // ===== обновления: и мини-приложение в Telegram, и установленное приложение подхватывают новую версию сами =====
 // Номер сборки совпадает с version.json на сайте. При открытии и при возврате в приложение (не чаще раза в 10 минут)
 // сверяемся; если версия новее — сохраняем данные и перезапускаемся, но только когда не открыто окно (тренировка, ввод).
-const APP_BUILD = '2026-12-21.61';
+const APP_BUILD = '2026-12-21.62';
 let updChecked = 0, updPending = false;
 async function checkUpdate(force){
   if(!force && Date.now() - updChecked < 10*60*1000) return; updChecked = Date.now();

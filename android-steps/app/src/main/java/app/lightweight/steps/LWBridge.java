@@ -73,6 +73,13 @@ public class LWBridge {
         sendNow();
     }
 
+    /** Исправить шаги за сегодня вручную (0–100000) и сразу отправить. */
+    @JavascriptInterface public void fixToday(int n) {
+        if (n < 0 || n > 100000) return;
+        StepStore.fixToday(a, n);
+        sendNow();
+    }
+
     @JavascriptInterface public void sendNow() {
         a.runOnUiThread(() -> { try { if (StepStore.prefs(a).getBoolean("enabled", false)) a.startService(new Intent(a, StepService.class).putExtra("send", true)); } catch (Exception ignored) {} });
     }
