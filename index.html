@@ -46,6 +46,12 @@ h1,h2,h3{margin:0 0 8px;font-weight:600;}
 .app{display:flex;min-height:100vh;}
 .sidebar{width:210px;flex:0 0 210px;background:var(--surface);border-right:1px solid var(--border);padding:16px 10px;position:sticky;top:0;height:100vh;overflow:auto;}
 .brand{font-weight:700;font-size:17px;padding:6px 10px 18px;letter-spacing:.2px;}
+/* фирменный знак, вариант E: логотип | GYM DIARY (Anton, только эти буквы — 4 КБ) */
+@font-face{font-family:'LW Anton';src:url(data:font/woff;base64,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) format('woff');font-display:block}
+.lw-lock{--h:38px;display:inline-flex;align-items:center;gap:calc(var(--h)*.11);line-height:1;vertical-align:middle}
+.lw-lock img{height:var(--h);width:auto;display:block}
+.lw-lock .lw-bar{width:max(1.5px,calc(var(--h)*.014));height:calc(var(--h)*.62);background:#E8303A;transform:skewX(-12deg);border-radius:1px}
+.lw-lock b{font:400 calc(var(--h)*.27)/0.95 'LW Anton',Impact,'Arial Narrow',sans-serif;letter-spacing:.04em;color:var(--text,#fff);text-transform:uppercase}
 .navitem{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius);color:var(--text-dim);cursor:pointer;margin-bottom:2px;background:none;border:none;width:100%;text-align:left;}
 .navitem:hover{background:var(--surface2);}
 .navitem.active{background:var(--accent);color:var(--on-accent,#fff);}
@@ -449,6 +455,7 @@ html[data-tid] .g-run,html[data-tid] .g-card{background:var(--surface);}
 /* шапка календаря: логотип, журнал, аватар */
 .app-top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 14px;}
 .app-logo{height:28px;}
+.app-top .lw-lock{--h:40px}
 .app-top-r{display:flex;gap:8px;align-items:center;}
 .top-ava{width:40px;height:40px;border-radius:50%;border:none;background:var(--surface);color:var(--text);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:0;cursor:pointer;}
 .top-ava img{width:100%;height:100%;object-fit:cover;}
@@ -803,6 +810,26 @@ body.has-fab .overlay .modal{padding-bottom:96px}
 .ss-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px 6px}.ss-kind{border:0;background:var(--surface);border-radius:10px;padding:6px 8px;font-weight:800;font-size:12.5px;color:var(--text)}
 .ss-grp .ex-card{margin:0}.ss-plus{text-align:center;color:var(--muted);font-weight:800;font-size:13px;line-height:18px}
 .ss-add{width:100%;margin-top:6px;border:1.5px dashed var(--border);background:none;border-radius:12px;padding:9px;color:var(--accent);font-weight:800;font-size:13px}
+.ready{margin-top:14px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);font-size:13.5px;line-height:1.4}.ready b{display:block;margin-bottom:3px}
+.ready-full{border-color:#3e8e5a}.ready-easy{border-color:#c9a227}.ready-rest{border-color:var(--danger,#c0392b)}
+.dl-card{margin-top:12px}
+.st-warn{border-color:#d9a441!important}.st-ok{color:#5FC08F;font-size:13px;padding:8px 4px}
+.st-diag{font-size:12px;color:var(--muted);padding:8px 4px 2px;line-height:1.4}.st-diag.bad{color:#d9a441}
+.gr-user{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.pr-pop{position:fixed;left:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:2147483001;width:96px;padding:10px 8px 9px;border-radius:16px;background:var(--card,#1b1b1f);border:1px solid var(--accent);box-shadow:0 6px 24px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;overflow:hidden;animation:prIn .38s cubic-bezier(.2,1.4,.4,1) both;pointer-events:none}
+.pr-pop .icon{width:26px;height:26px;color:var(--accent);animation:prCup 1.1s ease .15s both}
+.pr-pop b{font-size:13px;line-height:1.1}.pr-pop span{font-size:11.5px;color:var(--muted)}
+.pr-pop.out{animation:prOut .35s ease both}
+.pr-burst{position:absolute;left:50%;top:30px;width:0;height:0}
+.pr-burst i{position:absolute;width:5px;height:5px;border-radius:2px;background:var(--accent);opacity:0;transform:rotate(var(--a)) translateY(0);animation:prDot .9s ease-out var(--d) both}
+.pr-burst i:nth-child(3n){background:#f2c14e}.pr-burst i:nth-child(4n){background:#fff}
+@keyframes prIn{from{transform:translateY(16px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes prOut{to{transform:translateY(10px) scale(.9);opacity:0}}
+@keyframes prCup{0%{transform:scale(.4) rotate(-12deg)}55%{transform:scale(1.18) rotate(6deg)}100%{transform:none}}
+@keyframes prDot{0%{opacity:1;transform:rotate(var(--a)) translateY(0)}100%{opacity:0;transform:rotate(var(--a)) translateY(-34px)}}
+@media (prefers-reduced-motion:reduce){.pr-pop,.pr-pop .icon,.pr-burst i{animation:none!important;opacity:1}}
+.pe-prio{margin-top:6px}.pe-prio.on{color:var(--accent);border-color:var(--accent)}.pe-gap{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.pro-lock{border:1px dashed var(--line);border-radius:14px;padding:12px 14px;margin:4px 0 10px;color:var(--muted)}.trial-card{border-color:var(--accent)}
 .tpl-for{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--muted)}.tpl-for select{flex:1;min-width:0;padding:4px 8px}.tpl-who{display:flex;align-items:center;gap:2px;font-weight:700;margin:10px 0 0}
 .ex-dragging #modalRoot .ex-card{transition:transform .15s ease}.ex-dragging,.ex-dragging *{user-select:none!important;-webkit-user-select:none!important;-webkit-touch-callout:none}
 .ex-card.ex-row,.ex-card .exo-h{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
@@ -1246,10 +1273,17 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--border);}
 </head>
 <body>
 <div id="authOverlay" style="position:fixed;inset:0;background:#0b0c10;color:#e9e8e2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:-apple-system,sans-serif;z-index:999;padding:20px 20px calc(24px + env(safe-area-inset-bottom,0px));text-align:center">
-  <div id="splashLW" style="position:relative;width:min(44vw,190px);aspect-ratio:351/354;pointer-events:none">
+  <div id="splashRow" style="display:flex;flex-direction:column;align-items:center;pointer-events:none">
+  <div id="splashLW" style="position:relative;width:min(40vw,176px);aspect-ratio:351/354;pointer-events:none">
     <img src="img/lwtext/white.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;opacity:.22">
     <img id="splashLWfill" src="img/lwtext/100.webp" alt="Light weight" style="position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 100% 0 0);-webkit-clip-path:inset(0 100% 0 0);filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))">
   </div>
+  <div id="splashGD" style="display:flex;flex-direction:column;align-items:center;opacity:0;animation:splGD2 .6s ease .4s forwards">
+    <i style="display:block;width:min(35vw,150px);height:2px;background:#E8303A;transform:rotate(-6deg);margin:min(4.6vw,20px) 0 min(7.4vw,32px)"></i>
+    <b style="display:block;font:400 min(8.6vw,34px)/0.74 'LW Anton',Impact,'Arial Narrow',sans-serif;padding-top:.04em;letter-spacing:.06em;color:#fff;white-space:nowrap">GYM DIARY</b>
+  </div>
+  </div>
+  <style>@keyframes splGD2{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){#splashGD{animation:none!important;opacity:1!important}}</style>
   <div id="splashDay" style="position:absolute;left:20px;right:20px;bottom:calc(28px + env(safe-area-inset-bottom,0px));font-size:15px;font-weight:500;letter-spacing:.02em;color:#8E8C95;min-height:20px;font-family:Manrope,-apple-system,sans-serif"></div>
   <div id="authStatus" style="position:absolute;left:20px;right:20px;bottom:calc(58px + env(safe-area-inset-bottom,0px));font-size:13px;opacity:.7"></div>
   <pre id="authLog" style="position:relative;font-size:11px;color:#c9ccc4;white-space:pre-wrap;max-width:420px;background:rgba(20,22,20,.9);padding:10px;border-radius:8px;display:none;text-align:left"></pre>
@@ -1398,6 +1432,40 @@ const LocalDB = (function(){
   return { get: k => tx('readonly', st=>st.get(k)).catch(()=>undefined), set: (k, v) => tx('readwrite', st=>st.put(v, k)).catch(()=>{}), del: k => tx('readwrite', st=>st.delete(k)).catch(()=>{}), clear: () => tx('readwrite', st=>st.clear()).catch(()=>{}) };
 })();
 const isOffline = () => navigator.onLine === false;
+// очередь записей питания, воды и замеров без сети: пишем сразу на телефон, на сервер — когда появится связь
+const OQ = (function(){
+  let busy = false;
+  const key = () => 'oq:' + (typeof selfParticipantId==='function' ? (selfParticipantId()||'') : '');
+  const netErr = e => !!e && /failed to fetch|networkerror|load failed|network request|internet|timeout|aborterror|offline/i.test(String(e.message||e));
+  const list = async () => (await LocalDB.get(key())) || [];
+  async function push(op){ const q = await list(); q.push(op); await LocalDB.set(key(), q); OQ.n = q.length; if(typeof netBadge==='function') netBadge(); }
+  async function run(op){ const c = Auth.getClient(); if(!c) throw new Error('offline');
+    if(op.t==='ins') return c.from(op.tb).upsert(op.row, {onConflict:'id'}).select().single();
+    if(op.t==='upd') return c.from(op.tb).update(op.patch).eq('id', op.id).select().single();
+    if(op.t==='del') return c.from(op.tb).delete().eq('id', op.id);
+    if(op.t==='mup') return c.from('body_measurements').upsert(op.row, {onConflict:'user_id,date'}).select().single();
+    if(op.t==='mdel') return c.from('body_measurements').delete().eq('user_id', op.uid).eq('date', op.date);
+    return {error:null}; }
+  // сразу на сервер; нет сети — в очередь, а ответ такой, будто сохранилось (запись уже видна в приложении)
+  async function exec(op){
+    if(!isOffline()){ try{ const r = await run(op); if(!r.error || !netErr(r.error)) return r; }catch(e){ if(!netErr(e)) return {error:e}; } }
+    await push(op);
+    if(!OQ.told){ OQ.told = true; toast(trn('Нет сети — сохранено на телефоне, отправим позже')); }
+    const data = op.t==='ins' || op.t==='mup' ? {...op.row, id: op.row.id || 'local-'+Date.now(), created_at: op.row.created_at || new Date().toISOString()} : op.t==='upd' ? {...(op.prev||{}), ...op.patch, id: op.id} : null;
+    return {data, error:null, queued:true}; }
+  async function flush(){
+    if(busy || isOffline() || !Auth.getClient()) return; busy = true; let failed = 0;
+    try{ let q = await list();
+      while(q.length){ let r; try{ r = await run(q[0]); }catch(e){ if(netErr(e)) break; r = {error:e}; }
+        if(r && r.error && netErr(r.error)) break;
+        if(r && r.error) failed++;
+        q.shift(); await LocalDB.set(key(), q); }
+      OQ.n = q.length; if(!q.length) OQ.told = false;
+    } finally { busy = false; if(typeof netBadge==='function') netBadge(); }
+    if(failed) toast(TT('{n} записей не удалось отправить на сервер', {n:failed}));
+  }
+  return { exec, flush, list, n: 0 };
+})();
 
 /* ===================== STORAGE MODULE (Supabase, с diff-синхронизацией) ===================== */
 const Storage = (function(){
@@ -1508,13 +1576,18 @@ const Storage = (function(){
   // ---- офлайн: копия DB и снимка на устройстве ----
   const KEEP = ['participants','friends','trainerLinks','details','meas','weights','activity','certs','me','exercises','templates','workouts','settings','coach'];
   let persistTimer = null;
-  function persist(){ clearTimeout(persistTimer); persistTimer = setTimeout(persistNow, 300); }
-  function persistNow(){ if(!selfId) return; const db = {}; KEEP.forEach(k=>{ if(DB[k]!==undefined) db[k] = DB[k]; });
-    try{ LocalDB.set('cache:'+selfId, JSON.parse(JSON.stringify({db, snapshot, at:Date.now()}))); LocalDB.set('lastUid', selfId); }catch(e){} }
-  async function restoreLast(){ const uid = await LocalDB.get('lastUid'); if(!uid) return false; const c = await LocalDB.get('cache:'+uid); if(!c || !c.db) return false;
+  // копия на телефон: не на каждую цифру, а когда человек перестал печатать (2 с и свободная минута); при уходе из приложения — сразу.
+  // Храним одной строкой JSON — это вдвое дешевле, чем копировать объект дважды
+  function persist(){ clearTimeout(persistTimer); persistTimer = setTimeout(()=>{ (window.requestIdleCallback ? requestIdleCallback(persistNow, {timeout:3000}) : persistNow()); }, 2000); }
+  function persistNow(){ if(!selfId) return; clearTimeout(persistTimer); const db = {}; KEEP.forEach(k=>{ if(DB[k]!==undefined) db[k] = DB[k]; });
+    try{ LocalDB.set('cache:'+selfId, JSON.stringify({db, snapshot, at:Date.now()})); LocalDB.set('lastUid', selfId); }catch(e){} }
+  const cacheOf = c => { if(typeof c==='string'){ try{ return JSON.parse(c); }catch(_){ return null; } } return c; };
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden' && persistTimer) persistNow(); });
+  window.addEventListener('pagehide', ()=>{ if(persistTimer) persistNow(); });
+  async function restoreLast(){ const uid = await LocalDB.get('lastUid'); if(!uid) return false; const c = cacheOf(await LocalDB.get('cache:'+uid)); if(!c || !c.db) return false;
     selfId = uid; Object.assign(DB, c.db); snapshot = c.snapshot || snapshot; return true; }
   async function mergeOffline(){
-    const c = await LocalDB.get('cache:'+selfId); if(!c || !c.db || !c.snapshot) return;
+    const c = cacheOf(await LocalDB.get('cache:'+selfId)); if(!c || !c.db || !c.snapshot) return;
     const apply = (key, toDb, fromDb, snapKey) => { const cur = (c.db[key]||[]).map(toDb), d = rowsToDiff(cur, c.snapshot[snapKey]||[], 'id'); if(!d.upserts.length && !d.deletes.length) return 0;
       const byId = new Map(DB[key].map(x=>[x.id, x])); d.upserts.forEach(r=>byId.set(r.id, fromDb(r))); d.deletes.forEach(id=>byId.delete(id)); DB[key] = [...byId.values()]; return d.upserts.length + d.deletes.length; };
     const n = apply('workouts', workoutToDb, workoutFromDb, 'workouts') + apply('templates', templateToDb, templateFromDb, 'templates');
@@ -2542,7 +2615,7 @@ function goBack(){
 }
 function renderNav(){
   const sb = document.getElementById('sidebar');
-  sb.innerHTML = '<div class="brand"><img src="img/lwtext/100.webp" alt="" class="brand-lw"> GymDiary</div>' + NAV_ITEMS.map(([id,icon,label])=>
+  sb.innerHTML = '<div class="brand"><span class="lw-lock" style="--h:44px" role="img" aria-label="Light Weight Gym Diary"><img src="img/lwtext/100.webp" alt=""><i class="lw-bar"></i><b>Gym<br>Diary</b></span></div>' + NAV_ITEMS.map(([id,icon,label])=>
     `<button class="navitem ${navActive(id)?'active':''}" data-nav="${id}">${ICON(id)} <span>${label}</span></button>`
   ).join('');
   sb.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{State.view=navGo(b.dataset.nav); State.participantProfile=null; State.setPage=null; rerender();});
@@ -2817,6 +2890,7 @@ function viewCalendar(){
       return `<div class="mc-ttl ${away?'mc-away':''}" data-cal-nav="today"><b class="cal-title" data-no-tr>${header}</b>${away ? `<span class="mc-today" role="button" aria-label="${trn('К сегодняшнему дню')}"><small>${trn('СЕГ')}</small>${td.getDate()}</span>` : ''}</div>`; })()}<button class="mc-arr" data-cal-nav="next" aria-label="next">›</button></div><div class="mc-head">${WEEKDAYS.map(w=>`<span>${w}</span>`).join('')}</div><div class="mc-gbox"><div class="mc-grid">${cells}</div></div>
       <div class="mc-legend"><span><i class="lg-w" style="background:${pColor(selfParticipantId())}"></i>${trn('тренировка')}</span><span><i class="lg-s"></i>${TT('шаги ≥ {n}', {n:fmtNum(stepsGoal())})}</span><span><i class="lgx-n"></i>${trn('без активности')}</span></div></div></div>
       ${daySummary(sel)}
+      ${sel===dstr(new Date()) ? deloadCard() : ''}
       ${dayPanel(sel)}`;
   } else if(State.calMode==='week'){
     const startOffset = (d.getDay()+6)%7;
@@ -2843,7 +2917,7 @@ function viewCalendar(){
   const u = tgUser(), me = DB.participants[0] || {};
   return `
   <div class="app-top">
-    <img class="app-logo" src="img/lwtext/100.webp" alt="Light Weight">
+    <span class="lw-lock app-logo-lock" role="img" aria-label="Light Weight Gym Diary"><img src="img/lwtext/100.webp" alt=""><i class="lw-bar"></i><b>Gym<br>Diary</b></span>
     <div class="app-top-r">
       <button class="icb" data-nav="history" title="Журнал тренировок" aria-label="Журнал">${ICON('stopwatch')}</button>
       <button class="top-ava" data-nav="profile" aria-label="Профиль">${avaUrl() || (u && u.photo_url) ? `<img src="${esc(avaUrl() || u.photo_url)}" alt="">` : esc((me.name||'?').slice(0,1).toUpperCase())}</button>
@@ -3224,6 +3298,7 @@ function exRowHtml(ex, bi, ei, w, units, info){
 }
 
 function renderExerciseCard(ex,bi,ei,w,units){
+  if(State.liveOnly && State.liveOnly!==bi+'.'+ei) return '';   // быстрый пересчёт при вводе: строим только изменённое упражнение
   const info = DB.exercises.find(x=>x.id===ex.exerciseId) || {name:ex.name||'—',type:ex.type||'strength'};
   const isCardio = info.type==='cardio', isStatic = !isCardio && isStaticEx(info.name);   // статика: секунды удержания
   const bw = Calc.bwFor(w, ex);
@@ -3248,7 +3323,7 @@ function renderExerciseCard(ex,bi,ei,w,units){
     ${(()=>{ const k = bi+'.'+ei, open = State.exNoteOpen===k, pn = ex.note ? '' : lastExNote(ex.exerciseId, w.participantId, w.id);
       if(open) return `<textarea class="ex-note-in" data-ex-note="${k}" maxlength="300" placeholder="${esc(pn||trn('Заметка: сиденье 4, хват шире…'))}">${esc(ex.note||'')}</textarea>`;
       return ex.note ? `<div class="ex-note" data-ex-note-open="${k}">✎ ${esc(ex.note)}</div>` : pn ? `<div class="ex-note prev" data-ex-note-open="${k}">✎ ${trn('прошлый раз:')} ${esc(pn)}</div>` : ''; })()}
-    ${(()=>{ if(isCardio || isStatic || ex.sets.some(setDone) || w.participantId!==selfParticipantId()) return ''; const r = recommendFor(ex.exerciseId, ex.target||'8–12', w.id);
+    ${(()=>{ if(isCardio || isStatic || ex.sets.some(setDone) || w.participantId!==selfParticipantId() || !proOk()) return ''; const r = recommendFor(ex.exerciseId, ex.target||'8–12', w.id);
       return r.why && prev ? `<div class="g-why ed-rec">${ICON('bulb','flat sm')} ${r.weight>0?`<b data-no-tr>${nf(convW(r.weight,units))} ${u}</b> — `:''}${esc(r.why)}</div>` : ''; })()}
     ${prev?`<div class="muted"><span>Пред.:</span> <span data-no-tr>${prev.sets.map(s=>isCardio?`${s.time||''}${s.distance?(' '+s.distance+'км'):''}`:`${convW(s.weight,units)}×${s.reps}`).join(', ')} (${fmtDateShort(prev.date)})</span></div>`:''}
     ${bwEx && !isCardio ? `<div class="bw-row"><span class="bw-chip">${ICON('kettlebell')} ${bw>0 ? TT('свой вес {n} {u}', {n:nf(convW(bw,units)), u}) : trn('свой вес не указан')}</span><span class="muted">${trn('в поле — добавленный вес, помощь — со знаком «−»')}</span></div>` : ''}
@@ -3648,11 +3723,12 @@ function handleModalClick(e, ds){
 
 // при вводе подхода не перерисовываем всё окно (на iPhone это дёргает клавиатуру) — обновляем только цифры
 let liveRaf = 0;
-function liveUpdateModal(){
+function liveUpdateModal(only){
   cancelAnimationFrame(liveRaf);
   autosaveWorkout();
   liveRaf = requestAnimationFrame(()=>{ if(!State.modal || State.modal.kind!=='workout') return;
-    const tmp = document.createElement('div'); tmp.innerHTML = renderWorkoutModal();
+    const tmp = document.createElement('div'); State.liveOnly = only || null;
+    try{ tmp.innerHTML = renderWorkoutModal(); } finally { State.liveOnly = null; }
     tmp.querySelectorAll('[data-live]').forEach(n=>{ const cur = document.querySelector(`#modalRoot [data-live="${n.dataset.live}"]`);
       if(cur && cur.innerHTML !== n.innerHTML) cur.innerHTML = n.innerHTML; }); });
 }
@@ -3708,7 +3784,7 @@ function handleModalChange(e, ds){
       if(field==='weight') target.weight = val.replace(/^\+/,'')==='' ? '' : toKg(val.replace(/^\+/,''), DB.settings.units);
       else if(['reps','time','distance','incline'].includes(field)) target[field] = val==='' ? '' : numIn(val);
       else target[field] = e.target.value;
-      liveUpdateModal(); exTouch(w, w.blocks[bi].exercises[ei]); return true;
+      liveUpdateModal(bi+'.'+ei); exTouch(w, w.blocks[bi].exercises[ei]); return true;
     }
     if(ds.recurOn!==undefined){ modal.recurRule.on = e.target.checked; renderModal(); return true; }
     if(ds.recurFreq!==undefined){ modal.recurRule.freq = e.target.value; renderModal(); return true; }
@@ -3724,10 +3800,32 @@ function handleModalChange(e, ds){
 }
 
 // время записи подхода: длительность тренировки = от начала до последнего записанного подхода
+// новый рекорд подхода: лучше всех прошлых подходов этого упражнения (сила по Эпли: вес × (1 + повт/30); без веса — повторы)
+const prScore = s => { const wt = Number(s.weight)||0, r = Number(s.reps)||0; if(s.warm || !(r>0)) return 0; return wt>0 ? wt*(1+Math.min(r,12)/30) : r/1000; };
+function prCheck(w, ex, st){
+  if(!w || !ex || !st) return; const sc = prScore(st); if(!sc) return;
+  const info = DB.exercises.find(e=>e.id===ex.exerciseId); if(info && (info.type==='cardio' || isStaticEx(info.name))) return;
+  let best = 0, any = false;
+  for(const x of DB.workouts){ if(x.id===w.id || x.participantId!==w.participantId || x.date>w.date) continue;
+    for(const b of x.blocks||[]) for(const e of b.exercises||[]) if(e.exerciseId===ex.exerciseId) for(const z of e.sets||[]){ const v = prScore(z); if(v){ any = true; if(v>best) best = v; } } }
+  if(!any || sc <= best*1.0001) return;   // первый раз — не рекорд
+  State.prShown = State.prShown || {}; const k = w.id+'|'+ex.exerciseId;
+  if(State.prShown[k] && sc <= State.prShown[k]) return; State.prShown[k] = sc;
+  const u = DB.settings.units, txt = Number(st.weight)>0 ? `${nf(convW(st.weight,u))} ${trn(unitLabel(u))} × ${st.reps}` : `${st.reps} ${trn('повт.')}`;
+  prPop(txt);
+}
+function prPop(txt){
+  let el = document.getElementById('prPop'); if(el) el.remove();
+  el = document.createElement('div'); el.id = 'prPop'; el.className = 'pr-pop'; el.setAttribute('role','status');
+  el.innerHTML = `<div class="pr-burst">${Array.from({length:10},(_,i)=>`<i style="--a:${i*36}deg;--d:${(i%3)*60}ms"></i>`).join('')}</div>${ICON('trophy','flat')}<b>${trn('Рекорд')}</b><span data-no-tr>${esc(txt)}</span>`;
+  document.body.appendChild(el);
+  try{ navigator.vibrate && navigator.vibrate([18,50,18]); }catch(_){}
+  setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>el.remove(), 400); }, 3200);
+}
 function stampSet(el){
   const m = State.modal, p = el.dataset.set.split('.'); if(!m || m.kind!=='workout' || el.value.trim()==='') return;
   const b = m.w.blocks[+p[0]], ex = b && b.exercises[+p[1]], st = ex && ex.sets[+p[2]];
-  if(st && setDoneAny(st)){ const first = !st.at; st.at = new Date().toISOString();
+  if(st && setDoneAny(st)){ const first = !st.at; st.at = new Date().toISOString(); prCheck(m.w, ex, st);
     if(first && p[3]==='reps'){ const r = Rest.t ? Rest.settle() : State.pendingRest; State.pendingRest = null; if(r!=null) st.rest = r; } }
 }
 // заметка к упражнению с прошлой тренировки (настройка тренажёра, хват…)
@@ -4090,7 +4188,7 @@ function mmDetail(id){
     : freq<=2 ? trn('У вас 1–2 тренировки в неделю — подойдёт «Фулбади, 3 дня» (можно делать 2 дня из 3).') : freq===3 ? trn('3 тренировки в неделю — «Фулбади, 3 дня» или «Сила 5×5».') : freq===4 ? trn('4 тренировки в неделю — «Верх / низ, 4 дня».') : trn('5+ тренировок в неделю — «Тяни / толкай / ноги».');
   return `<div class="card mm-panel"><button class="btn sm ghost" data-mm-ex="">‹ ${trn(MM_NAMES[State.mm.sel]||'Назад')}</button>
     <h3 style="margin:8px 0 2px">${esc(trn(e.name))}</h3><div class="muted">${esc(e.equipment||'')}</div>
-    <div class="mm-rec"><b>${trn('Совет на сегодня')}</b><div class="mm-big" data-no-tr>${r.weight>0 ? nf(convW(r.weight,units))+' '+u+' × 8–12' : '3 × 10–12'}</div><div class="muted">${esc(r.why || trn('Вы ещё не делали это упражнение. Возьмите вес, с которым остаются 2–3 повтора в запасе.'))}</div></div>
+    ${proOk() ? `<div class="mm-rec"><b>${trn('Совет на сегодня')}</b><div class="mm-big" data-no-tr>${r.weight>0 ? nf(convW(r.weight,units))+' '+u+' × 8–12' : '3 × 10–12'}</div><div class="muted">${esc(r.why || trn('Вы ещё не делали это упражнение. Возьмите вес, с которым остаются 2–3 повтора в запасе.'))}</div></div>` : proLock('Совет по весу на сегодня')}
     ${last.length?`<div class="set-gh">${trn('Ваша история')}</div>${last.map(x=>`<div class="mm-hist"><span>${fmtDateShort(x.date)}</span><b data-no-tr>${x.work.map(s=>(Number(s.weight)>0?nf(convW(s.weight,units))+'×':'')+s.reps).join(', ')}</b></div>`).join('')}`:''}
     <div class="set-gh">${trn('Какую программу взять')}</div><div class="muted">${esc(prog)}</div>
     <div class="row" style="gap:6px;margin-top:12px;flex-wrap:wrap">${findHelp && findHelp(e.name) ? `<button class="btn" data-help="${esc(e.name)}">${trn('Техника')}</button>` : ''}<button class="btn primary" data-mm-add="${esc(e.id)}">+ ${trn('Добавить в тренировку')}</button></div>
@@ -4354,7 +4452,7 @@ function friendSharedCard(pid){
 // ачивки друга / тренера: его проведённые тренировки приходят с сервера (friend_achievement_data), считаем как свои
 async function loadFriendAch(pid){
   State.friendAch = State.friendAch || {}; State.friendAch[pid] = {loading:true};
-  const {data, error} = await Auth.getClient().rpc('friend_achievement_data', {p_user: pid});
+  let {data, error} = await Auth.getClient().rpc('friend_achievement_data', {p_user: pid}); data = data || {};
   State.friendAch[pid] = error ? {error: error.message} : { workouts:(data.workouts||[]).map(Storage.workoutFromDb),
     exercises:(data.exercises||[]).map(Storage.exerciseFromDb), weights:data.weights||[] };
   if(State.view==='participants' && State.participantProfile===pid) renderMain();
@@ -4681,7 +4779,7 @@ async function refreshToday(force){
       const i = DB.activity.findIndex(x=>x.user_id===me && x.date===r.date), o = i>=0 ? DB.activity[i] : null;
       if(!o || +o.steps!==+r.steps || +(o.floors||0)!==+(r.floors||0) || o.kind!==r.kind){ ch = true; if(i>=0) DB.activity[i] = {...o, ...r}; else DB.activity.push(r); }
     }
-    if(f && !f.error && f.data){
+    if(f && !f.error && f.data && !OQ.n){
       const ids = new Set(f.data.map(r=>r.id)), mine = r=>r.user_id===me && r.date>=from;
       const fresh = (State.foodRows||[]).filter(r=>mine(r) && !ids.has(r.id) && Date.now()-Date.parse(r.created_at||0) < 60000);   // только что добавленное — не трогаем
       const sig = x=>x.map(r=>r.id+':'+r.grams+':'+r.meal).sort().join('|');
@@ -4710,10 +4808,16 @@ function viewSteps(){
   if(!lg) leagueCard();   // подгрузит гонку недели в фоне
   const off = N && (!N.enabled || !N.perm);
   const panel = more ? `<div class="card st-more">
-      ${N ? `${N.pin!==false?`<button class="st-li" data-steps-act="widget">＋ ${trn('Виджет на рабочий стол')}</button>`:''}
+      ${N ? `${N.enabled && N.bg===false ? `<button class="st-li st-warn" data-steps-act="bg">${trn('Разрешить работу в фоне')}<small>${trn('иначе телефон может остановить подсчёт шагов. Батарею почти не тратит')}</small></button>` : N.enabled && N.bg ? `<div class="st-li st-ok">✓ ${trn('Работа в фоне разрешена')}</div>` : ''}
+        ${N.enabled && N.autostart ? `<button class="st-li" data-steps-act="autostart">${trn('Автозапуск')}<small>${trn('на этом телефоне включите автозапуск для Light Weight — тогда шаги считаются, даже если приложение долго не открывать')}</small></button>` : ''}
+        ${N.pin!==false?`<button class="st-li" data-steps-act="widget">＋ ${trn('Виджет на рабочий стол')}</button>`:''}
         <button class="st-li" data-steps-act="settings">⚙ ${trn('Настройки шагомера')}<small>${trn('батарея, Health Connect, пульс')}</small></button>
         ${floors>0?`<button class="st-li" data-steps-act="stairs">🪜 ${TT('Сохранить {n} эт. в дневник', {n:floors})}</button>`:''}
-        ${N.update?`<button class="st-li" data-steps-act="update">⬆ ${trn('Обновить приложение')}</button>`:''}`
+        ${N.update?`<button class="st-li" data-steps-act="update">⬆ ${trn('Обновить приложение')}</button>`:''}
+        ${(()=>{ const at = Math.max(N.sentAt||0, 0), ago = at ? Math.round((Date.now()-at)/60000) : null;
+          const t = at ? new Date(at).toTimeString().slice(0,5) : '';
+          const bad = N.enabled && (!at || ago > 180);
+          return `<div class="st-diag ${bad?'bad':''}">${at ? TT('Последняя отправка в дневник: {t}', {t: (new Date(at).toDateString()===new Date().toDateString() ? '' : fmtDateShort(dstr(new Date(at)))+' ')+t}) : trn('Шаги ещё не отправлялись')}${bad && N.status ? '<br>'+esc(N.status) : ''}${bad ? '<br>'+trn('Если долго нет отправки: нажмите «Разрешить работу в фоне» и включите автозапуск.') : ''}</div>`; })()}`
       : PLATFORM.android ? `<button class="st-li" data-open-ext="${STEPS_APK}">${ICON('download','flat sm')} ${trn('Приложение Light Weight для Android')}<small>${trn('шаги считаются сами, виджеты, лестница')}</small></button>`
       : PLATFORM.ios ? `<button class="st-li" data-install-guide="1">${trn('Подключить шаги с iPhone')}<small>${trn('через «Команды», раз в день')}</small></button>`
       : `<div class="muted" style="font-size:12.5px;padding:6px 2px">${trn('Шаги приходят с телефона: Android — приложение Light Weight, iPhone — «Команды».')}</div>`}
@@ -4736,6 +4840,8 @@ document.addEventListener('click', async e=>{
   if(a==='hr'){ State.hrOpen = !State.hrOpen; rerender(); return; }
   if(a==='enable' && window.LWNative) LWNative.enableSteps();
   if(a==='widget' && window.LWNative) LWNative.pinWidget();
+  if(a==='bg' && window.LWNative && LWNative.batteryExempt) LWNative.batteryExempt();
+  if(a==='autostart' && window.LWNative && LWNative.autostart) LWNative.autostart();
   if(a==='settings' && window.LWNative) LWNative.openSettings();
   if(a==='update' && window.LWNative){ LWNative.update(); toast(trn('Скачиваем обновление…')); }
   if(a==='stairs' && window.LWNative){ LWNative.saveStairs(); toast(trn('Сохранено')); }
@@ -4959,8 +5065,8 @@ function viewStats(){
     <div class="kpi"><div class="kpi-l">Часы тренировок</div><div class="kpi-n">${fmtNum(hours)}<small data-no-tr>${I18N.lang==='ru'?'ч':I18N.lang==='uk'?'год':'h'}</small></div></div>
   </div>
   ${activityCard(pid, list, State.statsPeriod)}
-  ${fold('ins', trn('Выводы'), ()=>`<div class="fold-flat">${insightsCard(pid)}</div>`)}
-  ${fold('prog', trn('Отчёт прогресса'), ()=>`<div class="fold-flat">${progressCard(pid)}</div>`)}
+  ${fold('ins', trn('Выводы'), ()=>`<div class="fold-flat">${proOk() ? insightsCard(pid) : proLock('Выводы за 7, 30 и 90 дней')}</div>`)}
+  ${fold('prog', trn('Отчёт прогресса'), ()=>`<div class="fold-flat">${proOk() ? progressCard(pid) : proLock('Отчёт «было → стало» по упражнениям')}</div>`)}
 
   ${focusGroupsCard(State.statsParticipant || selfParticipantId())}
   <div class="card" style="margin-bottom:10px">
@@ -5085,6 +5191,10 @@ function dayScore(s, n, drunk, wNorm){
 const sumFood = rows => rows.reduce((a,r)=>({kcal:a.kcal+(+r.kcal||0), p:a.p+(+r.protein||0), f:a.f+(+r.fat||0), c:a.c+(+r.carbs||0)}), {kcal:0,p:0,f:0,c:0});
 
 // дневник: сразу последние 60 дней (для недельного графика и «недавних»), более ранние даты — по запросу
+// копия своего дневника питания за 60 дней — для запуска без сети
+let foodCacheT = null;
+function foodCacheSave(){ clearTimeout(foodCacheT); foodCacheT = setTimeout(()=>{ const me = selfParticipantId(), since = dstr(new Date(Date.now()-60*864e5));
+  LocalDB.set('food:'+me, {at:Date.now(), rows:(State.foodRows||[]).filter(r=>r.user_id===me && r.date>=since)}); }, 400); }
 async function loadFood(date, who){
   const c = Auth.getClient(), uid = who || foodUid();
   State.foodLoaded = State.foodLoaded || {}; State.foodRows = State.foodRows || [];
@@ -5094,10 +5204,13 @@ async function loadFood(date, who){
     for(let d=parseD(since); d<=new Date(); d.setDate(d.getDate()+1)) L[dstr(d)] = 1;
     q = q.gte('date', since);
   } else { State.foodLoaded[uid][date] = 1; q = q.eq('date', date); }
-  const {data, error} = await q.order('created_at');
-  if(error){ toast('Не загрузился дневник питания: '+error.message); return; }
+  let {data, error} = isOffline() ? {data:null, error:{message:'offline'}} : await q.order('created_at');
+  if(error){ const cached = uid===selfParticipantId() ? await LocalDB.get('food:'+uid) : null;   // без сети — дневник с телефона
+    if(cached && Array.isArray(cached.rows)){ const have = new Set(State.foodRows.map(r=>r.id)); State.foodRows = State.foodRows.concat(cached.rows.filter(r=>!have.has(r.id))); State.foodFromCache = true; if(State.view==='food'||State.view==='calendar') renderMain(); return; }
+    if(!isOffline()) toast('Не загрузился дневник питания: '+error.message); delete State.foodLoaded[uid]; return; }
   const ids = new Set(State.foodRows.map(r=>r.id));
   State.foodRows.push(...(data||[]).filter(r=>!ids.has(r.id)));
+  if(uid===selfParticipantId()) foodCacheSave();
   if(State.view==='food' || State.view==='calendar') renderMain();
 }
 
@@ -5303,9 +5416,10 @@ async function waterSave(){
   const uid = foodUid(), date = foodDate(), W = waterState(), g = Math.max(0, to*WATER_ML - W.other), c = Auth.getClient(), tr = W.tr;
   State.waterBusy = true; let ok = true;
   try{
-    if(tr && g>0){ const {data, error} = await c.from('food_log').update({grams:g}).eq('id', tr.id).select().single(); if(error) throw error; State.foodRows = State.foodRows.map(r=>r.id===tr.id?data:r); }
-    else if(tr){ const {error} = await c.from('food_log').delete().eq('id', tr.id); if(error) throw error; State.foodRows = State.foodRows.filter(r=>r.id!==tr.id); }
-    else if(g>0){ const {data, error} = await c.from('food_log').insert({user_id:uid, date, meal:'snack1', name:'Вода', unit:'ml', grams:g, kcal:0, protein:0, fat:0, carbs:0}).select().single(); if(error) throw error; State.foodRows.push(data); }
+    if(tr && g>0){ const {data, error} = await OQ.exec({t:'upd', tb:'food_log', id:tr.id, patch:{grams:g}, prev:tr}); if(error) throw error; State.foodRows = State.foodRows.map(r=>r.id===tr.id?data:r); }
+    else if(tr){ const {error} = await OQ.exec({t:'del', tb:'food_log', id:tr.id}); if(error) throw error; State.foodRows = State.foodRows.filter(r=>r.id!==tr.id); }
+    else if(g>0){ const {data, error} = await OQ.exec({t:'ins', tb:'food_log', row:{id:Storage.uid(), user_id:uid, date, meal:'snack1', name:'Вода', unit:'ml', grams:g, kcal:0, protein:0, fat:0, carbs:0}}); if(error) throw error; State.foodRows.push(data); }
+    foodCacheSave();
   }catch(e){ ok = false; toast(trn('Не сохранено: ')+(e.message||e)); }
   State.waterBusy = false;
   if(State.waterAgain || (ok && State.waterTarget !== to)){ State.waterAgain = false; if(ok) return waterSave(); }
@@ -5412,11 +5526,12 @@ async function saveFoodEntry(){
   const r = foodCalc(item, grams), rd = v => Math.round(v*10)/10;
   const row = { user_id: m.uid, date: m.date, meal: m.meal, name: item.name, unit: unitOf(item)==='мл' ? 'ml' : 'g', grams: rd(grams), kcal: rd(r.kcal), protein: rd(r.p), fat: rd(r.f), carbs: rd(r.c) };
   const c = Auth.getClient();
-  const {data, error} = m.editId ? await c.from('food_log').update(row).eq('id', m.editId).select().single() : await c.from('food_log').insert(row).select().single();
+  const {data, error} = m.editId ? await OQ.exec({t:'upd', tb:'food_log', id:m.editId, patch:row, prev:(State.foodRows||[]).find(r=>r.id===m.editId)})
+    : await OQ.exec({t:'ins', tb:'food_log', row:{...row, id:Storage.uid()}});
   if(error) return toast('Не сохранено: '+error.message);
-  if(m.custom && m.cu.barcode && /^\d{6,14}$/.test(m.cu.barcode)){ const cl = v => Math.max(0, Math.min(100, rd(v)));
+  if(m.custom && m.cu.barcode && /^\d{6,14}$/.test(m.cu.barcode) && !isOffline()){ const cl = v => Math.max(0, Math.min(100, rd(v)));
     c.from('food_barcodes').insert({barcode:m.cu.barcode, name:item.name.slice(0,120), unit:row.unit, kcal:Math.min(950, rd(item.kcal)), protein:cl(item.p), fat:cl(item.f), carbs:cl(item.c)}).then(()=>{}, ()=>{}); }
-  State.foodRows = State.foodRows.filter(r=>r.id!==m.editId).concat([data]); State.modal = null; renderModal(); renderMain();
+  State.foodRows = State.foodRows.filter(r=>r.id!==m.editId).concat([data]); foodCacheSave(); State.modal = null; renderModal(); renderMain();
 }
 
 // N3 сканер штрихкода: BarcodeDetector (Android) или ZXing (iPhone, подгружается только при первом сканировании);
@@ -5513,8 +5628,8 @@ function foodClick(ds){
     return saveFoodPatch({water_goal_ml: v}, v ? TT('Норма воды: {v} л', {v:ltr(v)}) : trn('Норма воды — по весу')); }
   if(a==='goal') return saveFoodPatch({kcal_goal: ds.g}, 'Цель сохранена');
   if(a==='del'){ const id = ds.id;
-    Auth.getClient().from('food_log').delete().eq('id', id).then(({error})=>{ if(error) return toast('Ошибка: '+error.message);
-      State.foodRows = State.foodRows.filter(r=>r.id!==id); renderMain(); });
+    OQ.exec({t:'del', tb:'food_log', id}).then(({error})=>{ if(error) return toast('Ошибка: '+error.message);
+      State.foodRows = State.foodRows.filter(r=>r.id!==id); foodCacheSave(); renderMain(); });
     return; }
   if(a==='add'){ State.modal = {kind:'food', uid: foodUid(), meal: ds.meal, date: foodDate(), q:''}; renderModal(); return; }
   if(a==='edit'){ const r = State.foodRows.find(x=>x.id===ds.id); if(!r) return; const g = +r.grams/100, cat0 = foodByName(r.name);
@@ -5550,8 +5665,8 @@ const PLAN_DEF = {
 };
 const PLAN_FEATS = {
   free:    ['Дневник тренировок и календарь','Шаблоны и свои упражнения','Питание и калории','Друзья и общие тренировки','Базовый прогресс и ачивки'],
-  pro:     ['Программы и упрощённый режим тренировки','Подбор рабочих весов и прогрессия','Советы по тренировке','Своё БЖУ на кг веса','Подробный прогресс и отчёты бота'],
-  trainer: ['Всё из Pro','Тренерский режим: подопечные','Тренировки и питание подопечных','Правка дневника подопечных и уведомления'],
+  pro:     ['Программы и упрощённый режим тренировки','Подбор рабочих весов и прогрессия','Советы, готовность к тренировке и разгрузочная неделя','Своё БЖУ на кг веса','Выводы и отчёт «было → стало»','Месячный отчёт в боте: прогресс, замеры, питание'],
+  trainer: ['Всё из Pro','Тренерский режим: подопечные','Программы для подопечных с приоритетом дней','Тренировки, питание и замеры подопечных','Копия месячного отчёта подопечного','Подопечным Pro-функции бесплатно'],
 };
 function planOf(){
   const s = DB.subscription;
@@ -5568,9 +5683,28 @@ const periodPrice = (id, m) => Math.max(1, Math.round(planPrice(id) * m * (1 - P
 // доступна ли функция уровня pro/trainer; если нет — подсказка и переход к тарифам
 function needPlan(level){
   if(!paywallOn() || isAdmin() || planOf().rank >= PLAN_DEF[level].rank) return true;
+  if(level==='pro' && hasActiveTrainer()) return true;   // подопечный тренера: Pro-функции оплачивает тренер
   toast(TT('Это функция тарифа «{p}» — откройте её в «Профиль → Подписка»', {p:PLAN_DEF[level].name}));
   State.modal = null; renderModal(); State.view = 'settings'; State.setPage = 'plans'; renderMain(); syncBackButton(); return false;
 }
+// Pro без подсказки (для показа замка вместо функции)
+function hasActiveTrainer(){ const me = selfParticipantId(); return (DB.trainerLinks||[]).some(l=>l.trainee_id===me && l.active!==false && (l.status||'accepted')==='accepted'); }
+const proOk = () => !paywallOn() || isAdmin() || planOf().rank >= 1 || hasActiveTrainer();
+const trialAvail = () => planOf().id==='free' && !coach().trialUsed;
+function proLock(what){
+  return `<div class="pro-lock"><div>${ICON('bolt','flat sm')} ${esc(trn(what))} — ${trn('в Pro')}</div>
+    <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">${trialAvail()?`<button class="btn primary sm" data-trial="1">${trn('Попробовать 7 дней бесплатно')}</button>`:''}<button class="btn sm" data-set-page="plans">${trn('Тарифы')}</button></div></div>`;
+}
+async function startTrial(){
+  const c = Auth.getClient(); if(!c) return;
+  const {data, error} = await c.rpc('start_trial');
+  if(error) return toast(/start_trial|function/.test(error.message) ? trn('Пробный период ещё не настроен — запустите stage49') : error.message);
+  if(!data || !data.ok){ if(data && (data.error==='used' || data.error==='active')){ coach().trialUsed = true; saveCoach(); }
+    return toast(trn(({used:'Пробный период уже был использован', active:'У вас уже есть подписка', too_many:'Слишком много попыток — попробуйте позже'})[data&&data.error] || 'Не получилось')); }
+  coach().trialUsed = true; saveCoach(); await loadSubscription();
+  toast(TT('✅ Pro на 7 дней — до {d}', {d:fmtDate(String(data.until).slice(0,10))})); renderMain(); if(State.modal) renderModal();
+}
+document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-trial]'); if(!b) return; e.preventDefault(); e.stopPropagation(); startTrial(); }, true);
 function plansPage(){
   const cur = planOf(), on = paywallOn(), pm = State.planMonths || 1, ref = hasInvited();
   const card = id => { const P = PLAN_DEF[id], mine = cur.id===id;
@@ -5585,6 +5719,7 @@ function plansPage(){
   return `${on?'':`<div class="note-soft">${ICON('star','h3i')} Сейчас все функции открыты бесплатно. Подписка — способ поддержать проект.</div>`}
     <div class="seg pm-seg">${[1,3,6,12].map(m=>`<button class="${pm===m?'on':''}" data-plan-months="${m}">${m===1?trn('Месяц'):TT('{n} мес.', {n:m})}${PERIOD_DISC[m]?`<small>−${String(PERIOD_DISC[m]*100).replace('.',',')}%</small>`:''}</button>`).join('')}</div>
     <div class="note-soft" style="font-size:12.5px">${pm===1?trn('Помесячно: продлевается автоматически, отменить можно в любой момент.'):trn('Оплата сразу за весь срок, без автопродления.')} ${ref?`<b>${trn('−5% за приглашённого друга или ученика уже учтено.')}</b>`:trn('Пригласите друга или ученика — получите ещё −5%.')}</div>
+    ${on && trialAvail() ? `<div class="card trial-card"><b>${trn('Pro бесплатно на 7 дней')}</b><div class="muted" style="margin:4px 0 8px">${trn('Упрощённый режим, подбор весов, советы и отчёты. Без оплаты и без автопродления.')}</div><button class="btn primary" data-trial="1">${trn('Попробовать')}</button></div>` : ''}
     ${['free','pro','trainer'].map(card).join('')}
     <div class="card" style="margin-bottom:10px"><h3>Код подписки</h3>
       <div class="row" style="gap:6px;flex-wrap:nowrap"><input type="text" id="promoInput" placeholder="Например, LW-PRO-7K2Q" style="flex:1;min-width:0;text-transform:uppercase" autocomplete="off"><button class="btn" data-redeem="1">Активировать</button></div>
@@ -5619,6 +5754,45 @@ async function redeemPromo(){
   await loadSubscription(); toast(TT('✅ Тариф «{p}» активен до {d}', {p:PLAN_DEF[data.plan].name, d:fmtDate(String(data.until).slice(0,10))})); renderMain();
 }
 // админ: выпуск кодов подписки (себе и тестерам)
+// выдать подписку по логину Telegram: найти → проверить имя → выдать/продлить (stage50), бот сообщает человеку
+function adminGrantCard(){
+  const g = State.grant || (State.grant = {who:'', plan:'pro', days:30, found:null, err:''});
+  const P = {pro:'Pro', trainer:trn('Тренер'), free:trn('Отменить подписку')};
+  const f = g.found;
+  return `<div class="card"><h3 style="margin:0 0 6px">${trn('Выдать подписку')}</h3>
+    <div class="muted" style="font-size:12.5px;margin-bottom:8px">${trn('Логин Telegram (@имя) или Telegram ID. Человек должен хотя бы раз открыть приложение или написать боту.')}</div>
+    <div class="row" style="gap:6px;flex-wrap:nowrap"><input type="text" id="grWho" placeholder="@username" value="${esc(g.who)}" autocomplete="off" style="flex:1;min-width:0"><button class="btn sm" data-grant="find">${trn('Найти')}</button></div>
+    ${g.err ? `<div class="err-text" style="margin-top:6px">${esc(g.err)}</div>` : ''}
+    ${f ? `<div class="gr-user">${uAva(f.id, f.name, null, 'sm')}<b>${esc(f.name||'—')}</b>${f.username?` <span class="muted">@${esc(f.username)}</span>`:''}<div class="muted" style="font-size:12.5px">${trn('Сейчас')}: ${f.plan==='free'?'Free':P[f.plan]||f.plan}${f.until?' · '+trn('до')+' '+fmtDate(String(f.until).slice(0,10)):''}</div></div>
+      <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">
+        <select id="grPlan">${Object.keys(P).map(k=>`<option value="${k}" ${g.plan===k?'selected':''}>${P[k]}</option>`).join('')}</select>
+        ${g.plan!=='free' ? `<select id="grDays">${[[7,'7 дней'],[30,'1 месяц'],[90,'3 месяца'],[180,'6 месяцев'],[365,'1 год']].map(([d,l])=>`<option value="${d}" ${g.days===d?'selected':''}>${trn(l)}</option>`).join('')}</select>` : ''}
+        <button class="btn primary sm" data-grant="go">${g.plan==='free' ? trn('Отменить') : (f.plan===g.plan && f.until ? trn('Продлить') : trn('Выдать'))}</button></div>` : ''}
+  </div>`;
+}
+async function adminGrant(a){
+  const g = State.grant, c = Auth.getClient(); if(!c) return;
+  const who = (document.getElementById('grWho')||{}).value || g.who; g.who = who.trim();
+  const pl = document.getElementById('grPlan'), dy = document.getElementById('grDays'); if(pl) g.plan = pl.value; if(dy) g.days = +dy.value;
+  g.err = '';
+  const errTxt = e => ({not_found:trn('Не нашёл такого пользователя. Пусть он откроет приложение или напишет боту /start.'), empty:trn('Введите логин или ID'), bad_days:trn('Неверный срок'), bad_plan:trn('Неверный тариф')})[e] || e;
+  if(a==='find'){ g.found = null; const {data, error} = await c.rpc('admin_find_user', {p_who:g.who});
+    if(error) g.err = /admin_find_user|function/.test(error.message) ? trn('Запустите stage50 в SQL Editor') : error.message; else if(!data.ok) g.err = errTxt(data.error); else g.found = data;
+    return renderMain(); }
+  if(a==='go' && g.found){
+    const {data, error} = await c.rpc('admin_grant_plan', {p_who:g.who, p_plan:g.plan, p_days:g.days});
+    if(error){ g.err = error.message; return renderMain(); }
+    if(!data.ok){ g.err = errTxt(data.error); return renderMain(); }
+    g.found = data;
+    toast(data.plan==='free' ? trn('Подписка отменена') : TT('✅ {n}: {p} до {d}', {n:data.name||'', p:data.plan==='trainer'?trn('Тренер'):'Pro', d:fmtDate(String(data.until).slice(0,10))}));
+    if(data.plan!=='free') botCall({action:'grant_notice', user_id:data.id}).catch(()=>{});
+    if(data.id===selfParticipantId()) loadSubscription();
+    renderMain();
+  }
+}
+document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('#main [data-grant]'); if(!b) return; e.preventDefault(); e.stopPropagation(); adminGrant(b.dataset.grant); }, true);
+document.addEventListener('change', e=>{ if(e.target && (e.target.id==='grPlan' || e.target.id==='grDays')){ const g = State.grant; if(e.target.id==='grPlan') g.plan = e.target.value; else g.days = +e.target.value; renderMain(); } });
+document.addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target && e.target.id==='grWho'){ e.preventDefault(); adminGrant('find'); } });
 function adminPromoCard(){
   const A = State.admin, list = A.promos;
   return `<div class="card" style="margin-bottom:10px"><h3>Коды подписки</h3>
@@ -5970,7 +6144,7 @@ document.addEventListener('click', e=>{ const t = e.target.closest('[data-share-
   if(t.dataset.shareSend) sendShare(); });
 // ===== ОФЛАЙН: значок сети =====
 function netBadge(){ let el = document.getElementById('netBadge');
-  const off = isOffline(), pend = window.Storage && Storage.pending;
+  const off = isOffline(), pend = (window.Storage && Storage.pending) || (typeof OQ!=='undefined' && OQ.n > 0);
   if(!off && !pend){ if(el) el.remove(); return; }
   if(!el){ el = document.createElement('div'); el.id = 'netBadge'; document.body.appendChild(el); }
   el.className = off ? 'off' : 'sync';
@@ -6031,7 +6205,7 @@ setInterval(async ()=>{
 // ===== обновления: и мини-приложение в Telegram, и установленное приложение подхватывают новую версию сами =====
 // Номер сборки совпадает с version.json на сайте. При открытии и при возврате в приложение (не чаще раза в 10 минут)
 // сверяемся; если версия новее — сохраняем данные и перезапускаемся, но только когда не открыто окно (тренировка, ввод).
-const APP_BUILD = '2026-12-20.55';
+const APP_BUILD = '2026-12-21.61';
 let updChecked = 0, updPending = false;
 async function checkUpdate(force){
   if(!force && Date.now() - updChecked < 10*60*1000) return; updChecked = Date.now();
@@ -6144,27 +6318,29 @@ function renderPhotoModal(){ const p = State.modal.p, u = PHOTO_URLS[p.id], mine
 // N4 замеры тела (см): видит сам человек, его тренер и администратор
 const MEAS = [['chest','Грудь'],['waist','Талия'],['hips','Бёдра (обхват)'],['glutes','Ягодицы'],['arm','Рука'],['thigh','Бедро'],['calf','Голень']];
 const measRows = uid => (DB.meas||[]).filter(r=>r.user_id===uid).sort((a,b)=>a.date<b.date?-1:1);
+// замеры пишет сам человек или его активный тренер (на сервере — stage48); друзья не видят и не меняют
+const canEditMeas = uid => uid===selfParticipantId() || myTraineeIds().includes(uid);
 function measCard(uid){
-  const mine = uid===selfParticipantId(), rows = measRows(uid);
+  const mine = canEditMeas(uid), rows = measRows(uid);
   if(!mine && !rows.length) return '';
   const fields = [...MEAS, ...[...new Set(rows.map(r=>r.extra_name).filter(Boolean))].map(n=>['x:'+n, n])];
   const val = (r,k) => k.startsWith('x:') ? (r.extra_name===k.slice(2) ? +r.extra : 0) : +r[k];
   const series = fields.map(([k,l])=>({k, l, pts: rows.filter(r=>val(r,k)>0).map(r=>({date:r.date, v:val(r,k)}))})).filter(x=>x.pts.length);
   const sel = series.find(x=>x.k===State.measField && x.pts.length>1) || series.find(x=>x.pts.length>1);
   const tr = l => l.includes(' ') || MEAS.some(m=>m[1]===l) ? trn(l) : esc(l);
-  return `<div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">${trn('Замеры тела')}</h3>${mine?`<button class="btn sm" data-meas="new">+ ${trn('Записать замеры')}</button>`:''}</div>
+  return `<div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">${trn('Замеры тела')}</h3>${mine?`<button class="btn sm" data-meas="new" data-u="${uid}">+ ${trn('Записать замеры')}</button>`:''}</div>
     ${!series.length ? `<div class="muted" style="margin-top:8px">${mine?trn('Записывайте обхваты раз в 2–4 недели, утром, в одном и том же месте — так видно, где уходит жир и растут мышцы. Замеры видите вы и ваш тренер.'):''}</div>` : `
     <div class="meas-list">${series.map(x=>{ const a = x.pts[0].v, b = x.pts[x.pts.length-1].v, d = Math.round((b-a)*10)/10;
       return `<button class="meas-row ${sel&&sel.k===x.k?'on':''}" data-meas="field" data-k="${esc(x.k)}"><span>${tr(x.l)}</span><b data-no-tr>${fmtNum(b)} ${trn('см')}</b><span class="muted" data-no-tr>${x.pts.length>1?(d>0?'+':'')+String(fmtNum(d)).replace('-','−'):''}</span></button>`; }).join('')}</div>
     ${sel ? `<div style="margin-top:8px">${glowChart([{vals:sel.pts.map(p=>p.v-Math.floor(Math.min(...sel.pts.map(q=>q.v))-1)), max:Math.max(...sel.pts.map(p=>p.v))-Math.floor(Math.min(...sel.pts.map(q=>q.v))-1)+0.5, color:'var(--accent)', color2:'var(--accent)', fmt:v=>fmtNum(Math.round((v+Math.floor(Math.min(...sel.pts.map(q=>q.v))-1))*10)/10)+' '+trn('см')}], sel.pts.map(p=>fmtDateShort(p.date)), {H:130, active:sel.pts.length-1})}</div>` : `<div class="muted" style="margin-top:6px">${trn('График появится после второго замера.')}</div>`}
-    ${mine && rows.length ? `<div class="muted" style="margin-top:6px">${trn('Последний замер')}: ${fmtDateShort(rows[rows.length-1].date)} · <a href="#" data-meas="edit" data-d="${rows[rows.length-1].date}">${trn('изменить')}</a></div>` : ''}`}
+    ${mine && rows.length ? `<div class="muted" style="margin-top:6px">${trn('Последний замер')}: ${fmtDateShort(rows[rows.length-1].date)}${(()=>{ const r = rows[rows.length-1], by = r.entered_by; return by && by!==r.user_id ? ' · '+(by===selfParticipantId() ? trn('внесли вы') : trn('внёс тренер')) : ''; })()} · <a href="#" data-meas="edit" data-u="${uid}" data-d="${rows[rows.length-1].date}">${trn('изменить')}</a></div>` : ''}`}
   </div>`;
 }
 function renderMeasModal(){
-  const m = State.modal, rows = measRows(selfParticipantId()), cur = rows.find(r=>r.date===m.date) || {}, last = rows[rows.length-1] || {};
+  const m = State.modal, who = m.uid || selfParticipantId(), rows = measRows(who), cur = rows.find(r=>r.date===m.date) || {}, last = rows[rows.length-1] || {};
   const inp = (k,l) => `<div class="field"><label>${trn(l)}, ${trn('см')}</label><input type="text" inputmode="decimal" data-meas-in="${k}" value="${cur[k]!=null?esc(cur[k]):''}" placeholder="${last[k]!=null?esc(last[k]):''}"></div>`;
   return `<div class="overlay" data-close-overlay="1"><div class="modal" data-stop style="max-width:480px">
-    <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">${trn('Замеры тела')}</h2><button class="btn ghost sm" data-close-modal="1">✕</button></div>
+    <div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="margin:0">${trn('Замеры тела')}${who!==selfParticipantId()?' · '+esc((DB.participants.find(p=>p.id===who)||{}).name||''):''}</h2><button class="btn ghost sm" data-close-modal="1">✕</button></div>
     <div class="field"><label>${trn('Дата')}</label><input type="date" data-meas-in="date" value="${m.date}" max="${dstr(new Date())}"></div>
     <div class="grid2">${MEAS.map(([k,l])=>inp(k,l)).join('')}</div>
     <div class="grid2"><div class="field"><label>${trn('Свой замер')}</label><input type="text" data-meas-in="extra_name" maxlength="30" value="${esc(cur.extra_name||'')}" placeholder="${esc(last.extra_name||trn('например, предплечье'))}"></div>${inp('extra','Значение')}</div>
@@ -6173,9 +6349,9 @@ function renderMeasModal(){
   </div></div>`;
 }
 async function saveMeas(del){
-  const m = State.modal, uid = selfParticipantId(), c = Auth.getClient(), q = id => document.querySelector(`[data-meas-in="${id}"]`);
+  const m = State.modal, uid = canEditMeas(m.uid) ? (m.uid || selfParticipantId()) : selfParticipantId(), c = Auth.getClient(), q = id => document.querySelector(`[data-meas-in="${id}"]`);
   const date = (q('date')||{}).value || m.date;
-  if(del){ const {error} = await c.from('body_measurements').delete().eq('user_id', uid).eq('date', date); if(error) return toast(trn('Не сохранено: ')+error.message);
+  if(del){ const {error} = await OQ.exec({t:'mdel', uid, date}); if(error) return toast(trn('Не сохранено: ')+error.message);
     DB.meas = (DB.meas||[]).filter(r=>!(r.user_id===uid && r.date===date)); State.modal = null; renderModal(); renderMain(); return; }
   const row = {user_id:uid, date}; let bad = false, any = false;
   for(const k of [...MEAS.map(x=>x[0]), 'extra']){ const t = String((q(k)||{}).value||'').trim().replace(',','.'); if(!t){ row[k] = null; continue; }
@@ -6183,13 +6359,14 @@ async function saveMeas(del){
   row.extra_name = String((q('extra_name')||{}).value||'').trim().slice(0,30) || null; if(row.extra!=null && !row.extra_name) row.extra_name = trn('Свой замер');
   if(bad) return toast(trn('Обхват — число от 5 до 300 см'));
   if(!any) return toast(trn('Заполните хотя бы один замер'));
-  const {data, error} = await c.from('body_measurements').upsert(row, {onConflict:'user_id,date'}).select().single();
+  const {data, error} = await OQ.exec({t:'mup', row});
   if(error) return toast(trn('Не сохранено: ')+error.message);
   DB.meas = (DB.meas||[]).filter(r=>!(r.user_id===uid && r.date===date)).concat([data]); State.modal = null; renderModal(); renderMain(); toast(trn('Замеры сохранены'));
 }
 document.addEventListener('click', e=>{ const el = e.target.closest('[data-meas]'); if(!el) return; e.preventDefault(); const a = el.dataset.meas;
-  if(a==='new') { State.modal = {kind:'meas', date:dstr(new Date())}; renderModal(); }
-  else if(a==='edit') { State.modal = {kind:'meas', date:el.dataset.d}; renderModal(); }
+  const u = el.dataset.u && canEditMeas(el.dataset.u) ? el.dataset.u : selfParticipantId();
+  if(a==='new') { State.modal = {kind:'meas', date:dstr(new Date()), uid:u}; renderModal(); }
+  else if(a==='edit') { State.modal = {kind:'meas', date:el.dataset.d, uid:u}; renderModal(); }
   else if(a==='field') { State.measField = el.dataset.k; renderMain(); }
   else if(a==='save') saveMeas(false);
   else if(a==='del') saveMeas(true); });
@@ -6400,7 +6577,7 @@ function viewAdmin(){
   const tab = State.admTab || (A.pending.length ? 'ach' : 'users');
   const tabs = `<div class="adm-tabs">${TABS.map(([id,l])=>`<button class="adm-tab ${tab===id?'on':''}" data-adm-tab="${id}">${l}${id==='ach'&&A.pending.length?` <b class="adm-cnt">${A.pending.length}</b>`:''}</button>`).join('')}</div>`;
   const top = `<div class="topbar"><button class="btn ghost" data-nav="settings">← Настройки</button><h2>Админ-панель</h2></div>${tabs}`;
-  if(tab==='subs') return top + adminPromoCard();
+  if(tab==='subs') return top + adminGrantCard() + adminPromoCard();
   if(tab==='content') return top + adminLinksEditor();
   if(tab==='ach') return top + `  <div class="card" style="margin-bottom:10px">
     <h3>Модерация сертификатов <span class="muted">${A.pending.length}</span></h3>
@@ -7200,6 +7377,11 @@ function nextProgramDayRaw(){
   const done = DB.workouts.filter(w=>w.participantId===me && w.status==='done' && titles.includes(w.name)).sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||'')));
   if(!done.length) return P.days[0];
   const last = done[0], gap = Math.round((new Date() - parseD(last.date))/86400000);
+  // правило тренера: перерыв больше X дней → следующая приоритетная тренировка (по кругу среди приоритетных), даже если последней была она же
+  if(P.gap > 0 && gap > P.gap && P.days.some(d=>d.prio)){
+    const li = titles.indexOf(last.name), n = P.days.length;
+    for(let k=1; k<=n; k++){ const d = P.days[(li+k+n)%n]; if(d.prio) return d; }
+  }
   const focus = (c.program.type==='custom' ? (P.focus||c.program.focus||[]) : (c.program.focus||[]));
   if(gap >= 5 && focus.length){
     const fd = P.days.filter(d=>d.focus.some(f=>focus.includes(f)));
@@ -7282,9 +7464,10 @@ function applyFeel(m, feel, pains){
   const w = m.w, notes = [];
   w.result = FEEL[feel] + (String(w.result||'').includes(' · ') ? ' · '+String(w.result).split(' · ').slice(1).join(' · ') : '');
   const untouched = ex => !(ex.sets||[]).some(setDone);
-  if(feel==='tired'){ (w.blocks||[]).forEach(b=>{ if(isRoundBlock(b)) return; (b.exercises||[]).forEach(ex=>{ const work = ex.sets.filter(x=>!x.warm);
+  const rd = readiness(m); m.light = feel==='tired' || rd==='easy' || rd==='rest' || deloadOn();
+  if(m.light){ (w.blocks||[]).forEach(b=>{ if(isRoundBlock(b)) return; (b.exercises||[]).forEach(ex=>{ const work = ex.sets.filter(x=>!x.warm);
       if(untouched(ex) && work.length>=3) ex.sets.splice(ex.sets.lastIndexOf(work[work.length-1]),1); }); });
-    notes.push(trn('Сегодня облегчённо: вес −10% и на один подход меньше.')); }
+    notes.push(trn(deloadOn() ? 'Разгрузочная неделя: вес −15% и на один подход меньше.' : 'Сегодня облегчённо: вес −10% и на один подход меньше.')); }
   if(feel==='pain' && pains.length){
     const keep = ex => { const info = DB.exercises.find(e=>e.id===ex.exerciseId); return !untouched(ex) || !pains.includes(exZone(info)); };
     const left = (w.blocks||[]).reduce((a,b)=>a+(b.exercises||[]).filter(keep).length,0);
@@ -7297,11 +7480,62 @@ function applyFeel(m, feel, pains){
   if(b.k<3) notes.push(b.k===0 ? TT('Перерыв {d} дн. — сегодня веса на 30% легче, дальше будем прибавлять по 10% за тренировку.', {d:b.gap}) : TT('Возвращаемся после перерыва: веса −{p}%.', {p:Math.round((1-(0.7+0.1*b.k))*100)}));
   m.rec = {}; m.feelNote = notes; guidedSaveW(w);
 }
+// готовность к тренировке: самочувствие + сон + пауза + тяжесть последних тренировок
+const SLEEP = {lt5:'меньше 5 ч', s56:'5–6 ч', s78:'7–8 ч', s9:'9+ ч'};
+function hardWorkout(w){ const hard = ['Тяжело','Предел'].flatMap(x=>[x, trn(x)]).map(x=>x.toLowerCase());
+  const tail = String(w.result||'').split(' · ').slice(1).join(' ').toLowerCase(); if(hard.some(h=>tail.endsWith(': '+h))) return true;
+  const rated = []; (w.blocks||[]).forEach(b=>(b.exercises||[]).forEach(e=>(e.sets||[]).forEach(x=>{ if(x.rpe && !x.warm) rated.push(x.rpe); })));
+  return rated.length>=3 && rated.filter(x=>x==='h'||x==='f').length/rated.length >= 0.5; }
+function readiness(m){
+  if(!m.feel) return null;
+  let sc = {great:3, ok:2, tired:1, pain:0}[m.feel];
+  if(m.sleep==='lt5') sc -= 2; else if(m.sleep==='s56') sc -= 1;
+  const me = m.w.participantId, done = DB.workouts.filter(x=>x.participantId===me && x.id!==m.w.id && x.status==='done').sort((a,b)=>b.date.localeCompare(a.date));
+  const gap = done[0] ? Math.round((parseD(dstr(new Date())) - parseD(done[0].date))/864e5) : 9;
+  if(gap===0) sc -= 1;
+  if(done.slice(0,2).length===2 && done.slice(0,2).every(hardWorkout)) sc -= 1;
+  return sc >= 3 ? 'full' : sc >= 1 ? 'easy' : 'rest';
+}
+const READY_TXT = {
+  full: 'Сегодня можно в полную силу.',
+  easy: 'Сегодня лучше легче: вес −10% и на подход меньше. Дайте отдохнуть ЦНС и организму в целом — так следующая тренировка будет сильнее.',
+  rest: 'Организм и нервная система не восстановились: тяжёлая тренировка сегодня даст мало пользы и повысит риск травмы. Лучше отдых или лёгкая активность — прогулка 30–40 минут, растяжка. Если всё же тренируетесь — только облегчённо.'
+};
+// разгрузочная неделя: 3 последние тренировки тяжёлые (оценка «тяжело/предел»), а рекордов в них нет — предлагаем неделю полегче
+const deloadOn = () => { const u = coach().deloadUntil; return !!u && u >= dstr(new Date()); };
+function deloadNeed(pid){
+  pid = pid || selfParticipantId(); const c = coach(), td = dstr(new Date());
+  if(deloadOn() || (c.deloadAsk && c.deloadAsk > dstr(new Date(Date.now()-14*864e5)))) return false;
+  const since = dstr(new Date(Date.now()-21*864e5));
+  const L = DB.workouts.filter(w=>w.participantId===pid && w.status==='done' && w.date>=since && w.date<=td).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);
+  if(L.length<3 || !L.every(hardWorkout)) return false;
+  // рекорды в этих тренировках
+  for(const w of L) for(const b of w.blocks||[]) for(const e of b.exercises||[]){
+    let best = 0; DB.workouts.forEach(x=>{ if(x.participantId===pid && x.date<w.date) (x.blocks||[]).forEach(bb=>(bb.exercises||[]).forEach(ee=>{ if(ee.exerciseId===e.exerciseId) (ee.sets||[]).forEach(z=>{ best = Math.max(best, prScore(z)); }); })); });
+    if(best && (e.sets||[]).some(z=>prScore(z) > best*1.0001)) return false; }
+  return true;
+}
+function deloadCard(){
+  if(deloadOn()) return `<div class="note-soft dl-card">${ICON('drop','flat sm')} ${TT('Разгрузочная неделя до {d}: веса −15% и на подход меньше.', {d:fmtDateShort(coach().deloadUntil)})} <a href="#" data-deload="off">${trn('Закончить')}</a></div>`;
+  if(!deloadNeed()) return '';
+  return `<div class="card dl-card"><b>${trn('Неделя полегче?')}</b><div class="muted" style="margin:4px 0 8px">${trn('Три последние тренировки были тяжёлыми, а веса не растут. Это признак накопленной усталости. Неделя с весами на 15% легче и на подход меньше даст восстановиться — после неё обычно получается прибавить.')}</div>
+    <div class="row" style="gap:6px"><button class="btn primary sm" data-deload="on">${trn('Да, на 7 дней')}</button><button class="btn sm ghost" data-deload="no">${trn('Не сейчас')}</button></div></div>`;
+}
+document.addEventListener('click', e=>{ const b = e.target.closest && e.target.closest('[data-deload]'); if(!b) return; e.preventDefault(); e.stopPropagation();
+  const c = coach(), a = b.dataset.deload;
+  if(a==='on'){ c.deloadUntil = dstr(new Date(Date.now()+6*864e5)); toast(trn('Разгрузочная неделя включена')); }
+  else if(a==='off'){ c.deloadUntil = null; c.deloadAsk = dstr(new Date()); }
+  else c.deloadAsk = dstr(new Date());
+  saveCoach(); if(State.modal) renderModal(); renderMain(); }, true);
 function feelHtml(m){
   const b = breakInfo(m.w), pains = m.pains||[];
   return `<div class="g-scroll"><h3>${trn('Как самочувствие?')}</h3>
     ${b.gap!=null?`<div class="muted" style="margin-bottom:10px">${b.gap===0?trn('Прошлая тренировка — сегодня.'):TT('С прошлой тренировки прошло {d} дн.', {d:b.gap})}</div>`:''}
     <div class="feel-grid">${Object.keys(FEEL).map(k=>`<button class="btn ${m.feel===k?'primary':''}" data-gm="feel" data-v="${k}">${trn(FEEL[k])}</button>`).join('')}</div>
+    <div class="muted" style="margin:14px 0 6px">${trn('Сколько спали этой ночью?')}</div>
+    <div class="row" style="gap:6px;flex-wrap:wrap">${Object.keys(SLEEP).map(k=>`<button class="btn sm ${m.sleep===k?'primary':''}" data-gm="sleep" data-v="${k}">${trn(SLEEP[k])}</button>`).join('')}</div>
+    ${(()=>{ const r = readiness(m); return r ? `<div class="ready ready-${r}"><b>${trn(r==='full'?'Готовность: высокая':r==='easy'?'Готовность: средняя':'Готовность: низкая')}</b><div>${trn(READY_TXT[r])}</div></div>` : ''; })()}
+    ${deloadCard()}
     ${m.feel==='pain'?`<div style="margin-top:14px"><div class="muted" style="margin-bottom:6px">${trn('Что болит? Упражнения на эти мышцы уберём из сегодняшней тренировки.')}</div>
       <div class="row" style="gap:6px">${PAIN_ZONES.map(z=>`<button class="btn sm ${pains.includes(z)?'primary':''}" data-gm="pain" data-v="${z}">${trn(ZONE_NAME[z])}</button>`).join('')}</div></div>`:''}
   </div><button class="btn primary big-finish" data-gm="feelgo" ${m.feel?'':'disabled'}>${trn('Дальше')}</button>`;
@@ -7309,6 +7543,7 @@ function feelHtml(m){
 // F4 оценка тяжести подхода (≈ запас повторений: 4+ / 2–3 / 1 / 0)
 const RPE = {e:'Легко', n:'Норм', h:'Тяжело', f:'Предел'};
 function startGuided(w){
+  if(!needPlan('pro')) return;
   if(plannedLock(w)){ lockToast(w); return; }
   // без Pro (когда подписка включена): тренировка идёт в обычном редакторе, время начала ставится сейчас
   if(paywallOn() && !isAdmin() && planOf().rank<1){
@@ -7345,7 +7580,7 @@ function gTarget(m, st){
   let weight = s.warm ? (s.ph && s.ph.weight!=null ? s.ph.weight : roundTo((Number(rec.weight)||0)*0.5, wStep(info.name)))
     : prevW!=null ? prevW : (s.ph && s.ph.weight!=null && s.ph.weight!=='' ? Number(s.ph.weight) : rec.weight);
   // после перерыва веса считаем от прежних (до перерыва): 70% → 80% → 90% → как было; «устал» — ещё −10%
-  const B = m.brk || (m.brk = breakInfo(w)), tired = feelOf(w)==='tired' ? 0.9 : 1;
+  const B = m.brk || (m.brk = breakInfo(w)), tired = deloadOn() ? 0.85 : (m.light || feelOf(w)==='tired') ? 0.9 : 1;
   if(prevW==null && !s.warm && Number(weight)>0){
     const pre = B.k<3 ? sessionsOf(ex.exerciseId, w.id, 12).find(x=>x.date<=B.before && x.top>0) : null;
     let p = 1;
@@ -7482,6 +7717,7 @@ function guidedClick(a, el){
   if(a==='exit'){ closeModal(); return; }
   if(a==='classic'){ Rest.stop(true); clearInterval(swTimer); guidedSaveW(w); gFullscreen(false); openWorkoutModal({workoutId:w.id}); return; }
   if(a==='feel'){ m.feel = el.dataset.v; renderModal(); return; }
+  if(a==='sleep'){ m.sleep = m.sleep===el.dataset.v ? null : el.dataset.v; renderModal(); return; }
   if(a==='pain'){ const z = el.dataset.v; m.pains = (m.pains||[]).includes(z) ? m.pains.filter(x=>x!==z) : [...(m.pains||[]), z]; renderModal(); return; }
   if(a==='feelgo'){ if(!m.feel) return; applyFeel(m, m.feel, m.pains||[]); m.brk = null; m.phase = coach().explained ? 'intro' : 'explain'; renderModal(); return; }
   if(a==='rpe'){ m.rpe = m.rpe===el.dataset.v ? null : el.dataset.v; renderModal(); return; }
@@ -7516,6 +7752,7 @@ function guidedClick(a, el){
     s.at = new Date().toISOString();
     if(m.rpe && !s.warm) s.rpe = m.rpe; else delete s.rpe;
     m.rpe = null;
+    if(!cardio && !stat) setTimeout(()=>prCheck(w, T.ex, s), 0);
     if(wv!=null && /^\+/.test(String(wv).trim()) && !isBodyweightEx(info)) T.ex.withBw = true;   // «+4» — свой вес + отягощение
     s.weight = (wv!=null && String(wv).trim().replace(/^\+/,'')!=='') ? toKg(String(wv).trim().replace(/^\+/,''), DB.settings.units) : '';
     if((isBodyweightEx(info) || T.ex.withBw) && (w.bodyWeight==='' || w.bodyWeight==null)){ const bwv = bodyWeightOn(selfParticipantId(), w.date); if(bwv) w.bodyWeight = bwv; }
@@ -7632,7 +7869,8 @@ function dayFromBase(base){
 function registerPrograms(rows){
   Object.keys(PROGRAMS).filter(k=>k.startsWith('custom:')).forEach(k=>delete PROGRAMS[k]);
   (rows||[]).forEach(r=>{ PROGRAMS['custom:'+r.id] = {id:r.id, custom:true, title:r.title, ownerId:r.owner_id, traineeId:r.trainee_id, focus:r.focus||[], updated:r.updated_at,
-    days:(r.days||[]).map((d,i)=>({id:'c'+i+'_'+String(r.id).slice(0,6), title:d.title, focus:d.focus||[], ex:d.ex||[]})).filter(d=>d.ex.length)}; });
+    gap: +(((r.days||[]).find(d=>d.gap)||{}).gap) || 0,
+    days:(r.days||[]).map((d,i)=>({id:'c'+i+'_'+String(r.id).slice(0,6), title:d.title, focus:d.focus||[], ex:d.ex||[], prio:!!d.prio})).filter(d=>d.ex.length)}; });
   DB.programs = rows||[];
 }
 async function loadPrograms(){
@@ -7664,7 +7902,7 @@ function programsCard(){
 function openProgramEditor(id){
   const r = id && (DB.programs||[]).find(x=>x.id===id);
   State.modal = {kind:'progEdit', id: r ? r.id : null, title: r ? r.title : '', trainee: r && r.trainee_id && r.trainee_id!==selfParticipantId() ? r.trainee_id : '',
-    focus: r ? [...(r.focus||[])] : [], days: r ? JSON.parse(JSON.stringify(r.days||[])) : [], back: null};
+    focus: r ? [...(r.focus||[])] : [], days: r ? JSON.parse(JSON.stringify(r.days||[])) : [], gap: r ? (((r.days||[]).find(d=>d.gap)||{}).gap || 0) : 0, back: null};
   renderModal();
 }
 function renderProgramEditor(){
@@ -7682,9 +7920,12 @@ function renderProgramEditor(){
         <button class="btn sm ghost" data-pe-move="${i}.-1" ${i===0?'disabled':''}>↑</button><button class="btn sm ghost" data-pe-move="${i}.1" ${i===m.days.length-1?'disabled':''}>↓</button><button class="btn sm ghost" data-pe-del="${i}">✕</button></div>
       <select data-pe="base.${i}" style="width:100%;margin-top:6px">${opts(d.base||'')}</select>
       <div class="muted" style="font-size:12px;margin-top:6px">${(d.ex||[]).length ? esc(d.ex.map(x=>x[0]).join(', ')) : trn('упражнения появятся после выбора тренировки')}</div>
-      <div class="q-row wrap" style="margin-top:6px">${zchips(d.focus||[], `data-pe-dz="${i}" data-z`)}</div></div>`).join('')}</div>
+      <div class="q-row wrap" style="margin-top:6px">${zchips(d.focus||[], `data-pe-dz="${i}" data-z`)}</div>
+      <button class="q-chip pe-prio ${d.prio?'on':''}" data-pe-prio="${i}" style="margin-top:6px">${d.prio?'★':'☆'} ${trn('Приоритетный день')}</button></div>`).join('')}</div>
     <button class="btn" style="margin:6px 0 12px" data-pe-add="1">+ ${trn('день')}</button>
     <div><b>${trn('Приоритетные группы мышц')}</b><div class="muted" style="font-size:12px">${trn('после перерыва приложение сначала предложит тренировку на эти группы')}</div><div class="q-row wrap">${zchips(m.focus, 'data-pe-pz')}</div></div>
+    ${m.days.some(d=>d.prio) ? `<div class="pe-gap"><b>${trn('Правило перерыва')}</b><div class="muted" style="font-size:12px">${trn('Если с прошлой тренировки прошло больше указанного числа дней — следующей будет приоритетная тренировка, а не следующая по порядку.')}</div>
+      <div class="row" style="gap:8px;margin-top:6px;flex-wrap:nowrap"><span>${trn('Перерыв больше')}</span><input type="text" inputmode="numeric" data-pe="gap" value="${m.gap||''}" placeholder="4" style="width:64px;text-align:center"><span>${trn('дн.')}</span></div></div>` : ''}
     ${m.error?`<div class="muted" style="color:var(--danger);margin-top:8px">${esc(m.error)}</div>`:''}
     <div class="row" style="justify-content:space-between;margin-top:14px">${m.id?`<button class="btn danger" data-pe-remove="1">${trn('Удалить')}</button>`:'<span></span>'}<button class="btn primary" data-pe-save="1">${trn(m.trainee?'Назначить подопечному':'Сохранить')}</button></div>
   </div></div>`;
@@ -7695,7 +7936,7 @@ async function saveProgram(){
   if(!m.title.trim()) { m.error = trn('Укажите название'); renderModal(); return; }
   if(!days.length){ m.error = trn('Добавьте хотя бы один день с тренировкой'); renderModal(); return; }
   if(m.trainee && !needPlan('trainer')) return;
-  const row = {owner_id: me, trainee_id: m.trainee || null, title: m.title.trim().slice(0,80), days: days.map(d=>({title:d.title||'—', base:d.base||'', focus:d.focus||[], ex:d.ex})), focus: m.focus, updated_at: new Date().toISOString()};
+  const row = {owner_id: me, trainee_id: m.trainee || null, title: m.title.trim().slice(0,80), days: days.map(d=>({title:d.title||'—', base:d.base||'', focus:d.focus||[], ex:d.ex, ...(d.prio?{prio:true}:{}), ...(days.some(x=>x.prio) && m.gap ? {gap:m.gap} : {})})), focus: m.focus, updated_at: new Date().toISOString()};
   const c = Auth.getClient();
   const {data, error} = m.id ? await c.from('programs').update(row).eq('id', m.id).select().single() : await c.from('programs').insert(row).select().single();
   if(error){ m.error = /programs|relation/.test(error.message) ? trn('Запустите в Supabase файл stage32_programs.sql') : error.message; renderModal(); return; }
@@ -7705,7 +7946,7 @@ async function saveProgram(){
   State.modal = null; renderModal(); renderMain();
 }
 document.addEventListener('click', e=>{
-  const el = e.target.closest('[data-pg-new],[data-pg-edit],[data-pg-use],#modalRoot [data-pe-preset],#modalRoot [data-pe-move],#modalRoot [data-pe-del],#modalRoot [data-pe-add],#modalRoot [data-pe-dz],#modalRoot [data-pe-pz],#modalRoot [data-pe-save],#modalRoot [data-pe-remove]'); if(!el) return;
+  const el = e.target.closest('[data-pg-new],[data-pg-edit],[data-pg-use],#modalRoot [data-pe-preset],#modalRoot [data-pe-move],#modalRoot [data-pe-del],#modalRoot [data-pe-add],#modalRoot [data-pe-dz],#modalRoot [data-pe-pz],#modalRoot [data-pe-prio],#modalRoot [data-pe-save],#modalRoot [data-pe-remove]'); if(!el) return;
   const ds = el.dataset; e.preventDefault(); e.stopPropagation();
   if(ds.pgNew!==undefined){ if(!needPlan('pro')) return; openProgramEditor(null); return; }
   if(ds.pgEdit!==undefined){ openProgramEditor(ds.pgEdit); return; }
@@ -7716,6 +7957,7 @@ document.addEventListener('click', e=>{
   else if(ds.peDel!==undefined){ m.days.splice(+ds.peDel,1); }
   else if(ds.peAdd!==undefined){ m.days.push({title:'', base:'', focus:[], ex:[]}); }
   else if(ds.peDz!==undefined){ const d = m.days[+ds.peDz], z = ds.z; d.focus = d.focus||[]; d.focus = d.focus.includes(z) ? d.focus.filter(x=>x!==z) : d.focus.concat([z]); }
+  else if(ds.pePrio!==undefined){ const d = m.days[+ds.pePrio]; d.prio = !d.prio; if(d.prio && !m.gap) m.gap = 4; }
   else if(ds.pePz!==undefined){ const z = ds.pePz; m.focus = m.focus.includes(z) ? m.focus.filter(x=>x!==z) : m.focus.concat([z]); }
   else if(ds.peSave!==undefined){ saveProgram(); return; }
   else if(ds.peRemove!==undefined){ Auth.getClient().from('programs').delete().eq('id', m.id).then(({error})=>{ if(error) return toast(error.message);
@@ -7725,11 +7967,12 @@ document.addEventListener('click', e=>{
 document.addEventListener('input', e=>{ const el = e.target.closest('#modalRoot [data-pe]'); const m = State.modal; if(!el || !m || m.kind!=='progEdit') return;
   const [k,i] = el.dataset.pe.split('.');
   if(k==='title') m.title = el.value; else if(k==='dtitle') m.days[+i].title = el.value;
+  else if(k==='gap'){ const v = parseInt(el.value.replace(/\D/g,''),10); m.gap = v>0 ? Math.min(30, v) : 0; }
 }, true);
 document.addEventListener('change', e=>{ const el = e.target.closest('#modalRoot [data-pe]'); const m = State.modal; if(!el || !m || m.kind!=='progEdit') return;
   const [k,i] = el.dataset.pe.split('.');
   if(k==='trainee'){ m.trainee = el.value; renderModalKeep(); }
-  if(k==='base'){ const d = m.days[+i], nd = el.value ? dayFromBase(el.value) : null; if(nd){ const keepTitle = d.title && d.title !== (d.base && (dayFromBase(d.base)||{}).title); m.days[+i] = {...nd, title: keepTitle ? d.title : nd.title}; } renderModalKeep(); }
+  if(k==='base'){ const d = m.days[+i], nd = el.value ? dayFromBase(el.value) : null; if(nd){ const keepTitle = d.title && d.title !== (d.base && (dayFromBase(d.base)||{}).title); m.days[+i] = {...nd, title: keepTitle ? d.title : nd.title, prio: d.prio}; } renderModalKeep(); }
 }, true);
 
 /* ===================== ПЕРВЫЙ ВХОД: короткое знакомство и настройки ===================== */
@@ -7915,7 +8158,9 @@ function workoutAdvice(w){
     }
   }
   // сеть появилась — продлеваем вход и отправляем всё, что накопилось; фото из очереди — в чат с ботом
-  window.addEventListener('online', async ()=>{ netBadge(); try{ await Auth.freshToken(); }catch(e){} Storage.flush(); sendPhotoQueue(); });
+  window.addEventListener('online', async ()=>{ netBadge(); try{ await Auth.freshToken(); }catch(e){} Storage.flush(); sendPhotoQueue(); await OQ.flush(); if(State.foodFromCache){ State.foodFromCache = false; const me = selfParticipantId(); if(State.foodLoaded) delete State.foodLoaded[me]; State.foodRows = (State.foodRows||[]).filter(r=>r.user_id!==me || String(r.id).startsWith('local-')===false); loadFood(dstr(new Date()), me); } refreshToday(true); });
+  setInterval(()=>{ if(OQ.n && !isOffline()) OQ.flush(); }, 60000);
+  setTimeout(()=>{ OQ.list().then(q=>{ OQ.n = q.length; if(q.length) OQ.flush(); }); }, 3000);
   window.addEventListener('offline', ()=>netBadge());
   setTimeout(()=>{ netBadge(); if(!isOffline()) sendPhotoQueue(); }, 1500);
   applyTheme();

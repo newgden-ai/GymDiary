@@ -11,7 +11,13 @@ import android.widget.RemoteViews;
 
 /** Виджет на рабочий стол. Оформление выбирается в настройках самого виджета (долгое нажатие → «Настроить»). */
 public class StepsWidget extends AppWidgetProvider {
-    @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) { for (int id : ids) update(c, m, id); }
+    @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) { for (int id : ids) update(c, m, id); keepAlive(c); }
+    @Override public void onEnabled(Context c) { keepAlive(c); }
+    /** Виджет на рабочем столе — значит, шаги должны считаться всегда: поднимаем службу и страховочную задачу. */
+    static void keepAlive(Context c) {
+        if (!StepStore.prefs(c).getBoolean("enabled", false)) return;
+        StepService.start(c); StepJob.schedule(c);
+    }
 
     @Override public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, Bundle o) { update(c, m, id); }
 

@@ -97,6 +97,7 @@ public class MainActivity extends Activity {
         if (b != null) web.restoreState(b);
         else web.loadUrl(startUrl(getIntent()));
         bg.execute(() -> Updater.check(this, false));
+        if (StepStore.prefs(this).getBoolean("enabled", false)) { StepService.start(this); StepJob.schedule(this); new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(this::askBgOnce, 2500); }   // служба могла быть остановлена системой
     }
 
     private String startUrl(Intent i) {
@@ -134,8 +135,15 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) need.add(Manifest.permission.POST_NOTIFICATIONS);
         if (!need.isEmpty()) { requestPermissions(need.toArray(new String[0]), REQ_STEPS); return; }
         StepStore.prefs(this).edit().putBoolean("enabled", true).apply();
-        StepService.start(this);
+        StepService.start(this); StepJob.schedule(this); askBgOnce();
         web.evaluateJavascript("window.lwStepsChanged && lwStepsChanged()", null);
+    }
+
+    /** Один раз после включения шагов — системное окно «работать в фоне без ограничений батареи». */
+    void askBgOnce() {
+        if (StepStore.prefs(this).getBoolean("bgAsked", false) || Background.exempt(this)) return;
+        StepStore.prefs(this).edit().putBoolean("bgAsked", true).apply();
+        Background.askExempt(this);
     }
 
     @Override public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
@@ -152,7 +160,7 @@ public class MainActivity extends Activity {
                 return;
             }
             StepStore.prefs(this).edit().putBoolean("enabled", true).apply();
-            StepService.start(this);
+            StepService.start(this); StepJob.schedule(this); askBgOnce();
             web.evaluateJavascript("window.lwStepsChanged && lwStepsChanged()", null);
         }
     }

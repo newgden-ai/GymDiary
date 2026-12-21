@@ -41,6 +41,11 @@ public class LWBridge {
             o.put("streak", StepStore.streak(a));
             o.put("floors", StepStore.floorsToday(a));
             o.put("hcOn", p.getBoolean("hcOn", false));
+            o.put("sentAt", p.getLong("sentAt", 0));
+            o.put("jobAt", p.getLong("jobAt", 0));
+            o.put("status", StepStore.status(a));
+            o.put("bg", Background.exempt(a));
+            o.put("autostart", Background.hasAutostart());
             o.put("pin", Build.VERSION.SDK_INT >= 26 && a.getSystemService(AppWidgetManager.class) != null && a.getSystemService(AppWidgetManager.class).isRequestPinAppWidgetSupported());
             o.put("update", p.getLong("updAvail", 0) > Updater.localCode(a));
             JSONArray w = new JSONArray();
@@ -59,6 +64,8 @@ public class LWBridge {
     }
 
     @JavascriptInterface public void enableSteps() { a.runOnUiThread(a::enableSteps); }
+    @JavascriptInterface public void batteryExempt() { a.runOnUiThread(() -> Background.askExempt(a)); }
+    @JavascriptInterface public void autostart() { a.runOnUiThread(() -> Background.openAutostart(a)); }
 
     @JavascriptInterface public void setGoal(int g) {
         if (g < 1000 || g > 50000) return;

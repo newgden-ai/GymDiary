@@ -13,5 +13,6 @@ public class BootReceiver extends BroadcastReceiver {
         if (Build.VERSION.SDK_INT >= 29 && c.checkSelfPermission(Manifest.permission.ACTIVITY_RECOGNITION) != PackageManager.PERMISSION_GRANTED) return;
         if (!StepStore.prefs(c).getBoolean("enabled", false)) return;
         StepService.start(c);
+        StepJob.schedule(c);
     }
 }

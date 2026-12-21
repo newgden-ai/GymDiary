@@ -77,6 +77,7 @@ public class StepService extends Service implements SensorEventListener {
             nm.createNotificationChannel(st);
         }
         h.postDelayed(tick, 60_000L);
+        StepJob.schedule(this);   // страховка, если система остановит службу
     }
 
     /**
@@ -185,7 +186,11 @@ public class StepService extends Service implements SensorEventListener {
                 .build();
     }
 
+    /** Смахнули приложение из списка недавних: некоторые телефоны при этом гасят службу — просим систему поднять нас через минуту. */
+    @Override public void onTaskRemoved(Intent rootIntent) { StepJob.kick(this); super.onTaskRemoved(rootIntent); }
+
     @Override public void onDestroy() {
+        if (StepStore.prefs(this).getBoolean("enabled", false)) StepJob.kick(this);   // остановили не мы — поднимемся при первой возможности
         if (sm != null) { sm.unregisterListener(this); if (baroL != null) sm.unregisterListener(baroL); }
         h.removeCallbacksAndMessages(null);
         net.shutdown();
